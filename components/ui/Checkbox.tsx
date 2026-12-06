@@ -26,7 +26,7 @@ export const Checkbox = React.forwardRef<React.ElementRef<typeof CheckboxPrimiti
         ref={ref}
         disabled={disabled}
         className={`
-          peer shrink-0 rounded border border-input bg-background text-primary"
+          peer shrink-0 rounded border-[1.5px] border-gold-300 bg-white text-primary
           ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground
           data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground

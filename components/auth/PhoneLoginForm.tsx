@@ -1,16 +1,17 @@
 "use client"
 import * as React from "react"
 import { Input } from "../ui/Input"
-import Checkbox from "../ui/Checkbox"
 import { Button } from "../ui/buttons/Button"
 import Toast from "../Toast/Toast"
 import Link from "next/link"
 import { sendOtpApi } from "@/lib/api/auth/authApis"
 
 
+// Consent to the Privacy Policy & Terms is collected once, from new users,
+// on the Create Your Account form (see UserEditProfile). Returning users log
+// in with just their phone number and OTP.
 interface FormType {
   phone: string;
-  accept: boolean;
 }
 
 export default function PhoneLoginForm({ nextStep }: { nextStep: Function }) {
@@ -18,17 +19,12 @@ export default function PhoneLoginForm({ nextStep }: { nextStep: Function }) {
 
   const [form, setForm] = React.useState<FormType>({
     phone: '',
-    accept: false,
   })
 
   const field = {
     value: form.phone,
-    onChange: (val: string | boolean) => {
-      setForm((prev) => ({
-        ...prev,
-        phone: typeof val === 'string' ? val : prev.phone,
-        accept: typeof val === 'boolean' ? val : prev.accept,
-      }))
+    onChange: (val: string) => {
+      setForm((prev) => ({ ...prev, phone: val }))
     },
   }
 
@@ -70,6 +66,8 @@ export default function PhoneLoginForm({ nextStep }: { nextStep: Function }) {
               id="phone"
               placeholder="Enter your phone number"
               inputMode="numeric"
+              autoComplete="tel-national"
+              autoFocus
               value={field.value}
               onChange={(e) => field.onChange(e.target.value.replace(/\D/g, "").slice(0, 10))}
               className="!p-4 w-full !rounded-xl !border-[1.5px] !border-gold-200 focus:!border-brand bg-white placeholder:text-[#CACACA] "
@@ -78,29 +76,10 @@ export default function PhoneLoginForm({ nextStep }: { nextStep: Function }) {
           </div>
         </div>
 
-        <div className="flex items-start gap-3">
-          <Checkbox
-            id="accept"
-            checked={form.accept}
-            onCheckedChange={(v) => field.onChange(Boolean(v))}
-
-          />
-
-          <p className="flex text-sm font-nunito whitespace-nowrap flex-wrap gap-1 text-muted-foreground  ">I accept that I have read & understood{"  "}
-            <a href="/privacy-policy" target="_blank" className="text-brand font-semibold underline underline-offset-2">
-              Privacy Policy
-            </a>{" "}
-            and{" "}
-            <a href="/terms-and-conditions" target="_blank" className="text-brand font-semibold underline underline-offset-2">
-              Terms & Conditions.
-            </a>
-          </p>
-        </div>
-
         <Button
           type="submit"
           variant="brand-solid"
-          disabled={!form.phone || form.phone.length !== 10 || !form.accept || sending}
+          disabled={!form.phone || form.phone.length !== 10 || sending}
           className=" w-full disabled:opacity-60"
         >
           {sending ? "Sending..." : "Send OTP"}

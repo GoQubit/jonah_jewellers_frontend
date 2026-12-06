@@ -17,6 +17,7 @@ import { useDispatch, useSelector } from "react-redux"
 import { useRouter, useSearchParams } from "next/navigation"
 import { RootState } from "@/redux/store"
 import RadioButton from "../ui/RadioButton"
+import Checkbox from "../ui/Checkbox"
 
 
 type FormData = {
@@ -124,6 +125,9 @@ export default function CreateAccountForm() {
   }
 
   const isValid = useMemo(() => Object.keys(validateAll()).length === 0, [form])
+  // New users accept the Privacy Policy & Terms here, once (moved from the login screen).
+  const [acceptedTerms, setAcceptedTerms] = useState(false)
+  const needsConsent = !isEdit
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target as { name: keyof FormData; value: string }
@@ -145,6 +149,10 @@ export default function CreateAccountForm() {
     setTouched(Object.keys(form).reduce((acc, k) => ({ ...acc, [k]: true }), {} as Record<string, boolean>))
 
     if (Object.keys(next).length > 0) return
+    if (needsConsent && !acceptedTerms) {
+      Toast.error('Please accept the Privacy Policy and Terms & Conditions')
+      return
+    }
 
     setSubmitting(true)
     try {
@@ -416,11 +424,33 @@ export default function CreateAccountForm() {
         </div>
       </section>
 
+      {needsConsent && (
+        <div className="flex items-start gap-3 rounded-2xl bg-white border border-gold-100 shadow-card p-4">
+          <Checkbox
+            id="accept-terms"
+            size="lg"
+            checked={acceptedTerms}
+            onCheckedChange={(v) => setAcceptedTerms(Boolean(v))}
+          />
+          <label htmlFor="accept-terms" className="text-sm font-nunito text-muted-foreground leading-relaxed cursor-pointer">
+            I accept that I have read & understood the{" "}
+            <a href="/privacy-policy" target="_blank" className="text-brand font-semibold underline underline-offset-2">
+              Privacy Policy
+            </a>{" "}
+            and{" "}
+            <a href="/terms-and-conditions" target="_blank" className="text-brand font-semibold underline underline-offset-2">
+              Terms & Conditions
+            </a>
+            .
+          </label>
+        </div>
+      )}
+
       <div>
         <Button
           type="submit"
           variant="brand-solid"
-          disabled={!isValid || submitting}
+          disabled={!isValid || submitting || (needsConsent && !acceptedTerms)}
           aria-busy={submitting}
           className=" w-full disabled:opacity-60"
         >
