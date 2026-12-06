@@ -14,8 +14,8 @@ const DashboarStatsView = ({ analyticsData }: { analyticsData: any }) => {
       title: "Total Revenue",
       value: analyticsData?.orderRevenue || 0,
       icon: Wallet,
-      textColor: "text-yellow-500",
-      bgColor: "bg-yellow-50",
+      textColor: "text-brand",
+      bgColor: "bg-gold-100",
       boxBgColor: "!bg-brand !text-white"
     },
     {
@@ -23,8 +23,8 @@ const DashboarStatsView = ({ analyticsData }: { analyticsData: any }) => {
       title: "Total Orders",
       value: analyticsData?.totalOrders || 0,
       icon: ShoppingCart,
-      textColor: "text-green-500",
-      bgColor: "bg-green-50",
+      textColor: "text-brand",
+      bgColor: "bg-gold-100",
       boxBgColor: "!bg-wine !text-white"
     },
     {
@@ -32,8 +32,8 @@ const DashboarStatsView = ({ analyticsData }: { analyticsData: any }) => {
       title: "Total Kitty Members",
       value: analyticsData?.kittyUserCount || 0,
       icon: TbUserShield,
-      textColor: "text-blue-500",
-      bgColor: "bg-blue-50",
+      textColor: "text-brand",
+      bgColor: "bg-gold-100",
       boxBgColor: "!bg-wine-light !text-white"
     },
     {
@@ -41,8 +41,8 @@ const DashboarStatsView = ({ analyticsData }: { analyticsData: any }) => {
       title: "Total Investors",
       value: analyticsData?.investmentUserCount,
       icon: LuUsers,
-      textColor: "text-purple-500",
-      bgColor: "bg-purple-50",
+      textColor: "text-brand",
+      bgColor: "bg-gold-100",
       boxBgColor: "!bg-gold-700 !text-white"
     },
   ]
