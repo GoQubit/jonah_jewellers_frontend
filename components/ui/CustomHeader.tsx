@@ -22,7 +22,7 @@ export const CustomPageHeader = ({ title, onMenuClick }: PageHeaderProps) => {
 
 
   return (
-    <header className=" w-full bg-cream/95 backdrop-blur border-b border-gold-200/70 flex items-center justify-between px-4 py-3 sticky top-0 z-30">
+    <header className=" w-full bg-cream border-b border-gold-200/70 flex items-center justify-between px-4 py-3 sticky top-0 z-30">
       <div className=" wrapper w-full flex items-center justify-between ">
 
         {/* Back Button */}

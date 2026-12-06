@@ -66,7 +66,7 @@ const Header = () => {
 
   return (
     <header
-      className="w-full fixed top-0 left-0 z-50 bg-cream/95 backdrop-blur border-b border-gold-200/70"
+      className="w-full fixed top-0 left-0 z-50 bg-cream border-b border-gold-200/70"
       style={{ paddingTop: "env(safe-area-inset-top)" }}
     >
       {/* Top section */}
