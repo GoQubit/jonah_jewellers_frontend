@@ -60,7 +60,7 @@ const features = [
 
 export function WhyBuyGoldSection() {
   return (
-    <section className="pb-20 md:py-20 px-4 bg-gradient-to-b from-white to-gray-50">
+    <section className="pb-20 md:py-20 px-4 bg-cream">
       <div className="max-w-6xl mx-auto">
         <PageHeader
           title="Why Buy Gold with Jonah Jewels?"

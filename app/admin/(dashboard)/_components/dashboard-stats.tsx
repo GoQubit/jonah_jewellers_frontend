@@ -16,7 +16,7 @@ const DashboarStatsView = ({ analyticsData }: { analyticsData: any }) => {
       icon: Wallet,
       textColor: "text-yellow-500",
       bgColor: "bg-yellow-50",
-      boxBgColor: "!bg-yellow-500 !text-white"
+      boxBgColor: "!bg-brand !text-white"
     },
     {
       key: "totalOrders",
@@ -25,7 +25,7 @@ const DashboarStatsView = ({ analyticsData }: { analyticsData: any }) => {
       icon: ShoppingCart,
       textColor: "text-green-500",
       bgColor: "bg-green-50",
-      boxBgColor: "!bg-green-500 !text-white"
+      boxBgColor: "!bg-wine !text-white"
     },
     {
       key: "totalKittyMembers",
@@ -34,7 +34,7 @@ const DashboarStatsView = ({ analyticsData }: { analyticsData: any }) => {
       icon: TbUserShield,
       textColor: "text-blue-500",
       bgColor: "bg-blue-50",
-      boxBgColor: "!bg-blue-500 !text-white"
+      boxBgColor: "!bg-wine-light !text-white"
     },
     {
       key: "totalInvestors",
@@ -43,7 +43,7 @@ const DashboarStatsView = ({ analyticsData }: { analyticsData: any }) => {
       icon: LuUsers,
       textColor: "text-purple-500",
       bgColor: "bg-purple-50",
-      boxBgColor: "!bg-purple-500 !text-white"
+      boxBgColor: "!bg-gold-700 !text-white"
     },
   ]
 

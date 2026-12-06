@@ -105,14 +105,14 @@ export function PaymentSummary({ paymentData }: PaymentSummaryProps) {
 
       }
 
-      <div className="bg-[#EFF6FF] border border-[#2568C0] rounded-lg p-4">
+      <div className="bg-gold-50 border border-gold-200 rounded-2xl p-4">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-[#2568C0] rounded-full flex items-center justify-center">
-            <span className="text-white text-sm">?</span>
+          <div className="w-8 h-8 bg-wine rounded-full flex items-center justify-center">
+            <span className="text-gold-300 text-sm font-semibold">?</span>
           </div>
           <div>
-            <div className="font-semibold text-[#2568C0] mb-1">Need Help?</div>
-            <div className="text-sm text-[#2568C0]">support@jonahjewels.com</div>
+            <div className="font-semibold text-ink mb-1">Need Help?</div>
+            <div className="text-sm text-brand">support@jonahjewels.com</div>
           </div>
         </div>
       </div>

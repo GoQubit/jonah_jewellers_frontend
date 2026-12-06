@@ -58,7 +58,7 @@ export function CartItem({ item }: any) {
         <img
           src={item.image || "/placeholder.svg"}
           alt={item.name}
-          className="w-[100px] md:w-[200px] max-h-[200px] object-cover rounded-lg bg-gray-100"
+          className="w-[100px] md:w-[200px] max-h-[200px] object-cover rounded-2xl bg-gold-50"
         />
       </div>
 
@@ -83,7 +83,7 @@ export function CartItem({ item }: any) {
                   <select
                     value={ringSize || ""}
                     onChange={(e) => handleRingSizeChange(e.target.value)}
-                    className="border border-gray-300 rounded-lg px-3 py-2 text-gray-700 outline-none focus:border-brand "
+                    className="border-[1.5px] border-gold-200 bg-white rounded-xl px-3 py-2 text-ink outline-none focus:border-brand "
                   >
                     <option value="">Select Size</option>
                     {ringSizes.map((size) => (
@@ -99,14 +99,14 @@ export function CartItem({ item }: any) {
               <div className="flex items-center gap-3 mt-3">
                 <button
                   onClick={decreaseQty}
-                  className="px-2 py-1 border rounded-md text-gray-700 hover:bg-gray-100"
+                  className="w-8 h-8 grid place-items-center border border-gold-200 bg-white rounded-full text-ink hover:bg-gold-50"
                 >
                   -
                 </button>
                 <span className="w-8 text-center">{item.quantity}</span>
                 <button
                   onClick={increaseQty}
-                  className="px-2 py-1 border rounded-md text-gray-700 hover:bg-gray-100"
+                  className="w-8 h-8 grid place-items-center border border-gold-200 bg-white rounded-full text-ink hover:bg-gold-50"
                 >
                   +
                 </button>

@@ -11,8 +11,8 @@ export default function HelpSupportPage() {
           <Card>
             <CardContent className="p-3">
               <div className="flex items-start gap-4">
-                <div className="bg-green-50 p-3 rounded-full">
-                  <Phone className="w-6 h-6 text-green-600" />
+                <div className="bg-gold-100 p-3 rounded-full">
+                  <Phone className="w-6 h-6 text-brand" />
                 </div>
                 <div className="flex-1">
                   <h2 className="text-xl font-semibold mb-1">Call Us</h2>

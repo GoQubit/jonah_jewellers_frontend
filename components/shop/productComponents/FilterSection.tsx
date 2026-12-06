@@ -139,7 +139,7 @@ export default function FilterSection() {
   }, [sortBy])
 
   return (
-    <div className="wrapper bg-white border-b border-gold-100 py-3 md:py-4 relative z-10 mt-6 ">
+    <div className="wrapper bg-transparent border-b border-gold-200/70 py-3 md:py-4 relative z-10 mt-6 ">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         {/* --- FILTER SCROLL SECTION --- */}
         <div className="relative">

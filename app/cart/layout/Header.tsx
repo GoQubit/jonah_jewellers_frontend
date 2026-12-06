@@ -14,7 +14,7 @@ export function CartHeader() {
 
 
   return (
-    <header className="bg-white border-b border-gold-100 px-4 py-6 shadow ">
+    <header className="bg-cream border-b border-gold-200/70 px-4 py-4 ">
       <div className="wrapper flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 text-muted-foreground hover:text-ink transition-colors">
           <MdOutlineKeyboardBackspace size={20} />
@@ -25,7 +25,7 @@ export function CartHeader() {
           isAuth ?
             <button
               onClick={() => setIsSidebarOpen(true)}
-              className="p-2 rounded-md hover:bg-gray-100 transition"
+              className="w-9 h-9 grid place-items-center rounded-full bg-white shadow-soft transition"
             >
               <RxHamburgerMenu className="text-xl text-ink" />
             </button>

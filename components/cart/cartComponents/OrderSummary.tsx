@@ -180,7 +180,7 @@ export function OrderSummary({
             </div>
 
             <Button
-              variant="brand-outline"
+              variant="brand-solid"
               className="w-full !text-lg !font-nunito !p-2 md:!p-3"
               onClick={handlePlaceOrder}
             >

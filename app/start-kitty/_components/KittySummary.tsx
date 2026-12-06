@@ -22,7 +22,7 @@ export function KittySummary({
   return (
     <div className="bg-white rounded-lg border border-gold-100 p-6 h-auto ">
       <div className="flex items-center gap-2 mb-6">
-        <div className="w-5 h-5 bg-gray-100 rounded flex items-center justify-center">
+        <div className="w-5 h-5 bg-gold-100 rounded flex items-center justify-center">
           <TbCalculator size={18} />
         </div>
         <h2 className="text-lg font-medium text-ink font-nunito">Kitty Summary</h2>
@@ -36,7 +36,7 @@ export function KittySummary({
 
         <div className="bg-gold-100 p-4 rounded-2xl">
           <div className="text-sm text-muted-foreground mb-1">Plan Duration</div>
-          <div className="text-lg font-semibold text-purple-600">{planDuration}</div>
+          <div className="text-lg font-semibold text-brand">{planDuration}</div>
         </div>
       </div>
 

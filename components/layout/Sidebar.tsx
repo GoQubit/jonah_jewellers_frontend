@@ -158,8 +158,8 @@ export function Sidebar({ isOpen, onClose }: UserAccountSidebarProps) {
           {/* User Profile Section */}
           <div className="p-6 border-b border-gold-200/70">
             <div className="flex items-center space-x-3">
-              <Avatar className="!h-16 !w-16 bg-brand">
-                <AvatarFallback className="bg-brand text-3xl font-nunito text-white font-semibold">
+              <Avatar className="!h-16 !w-16 bg-wine">
+                <AvatarFallback className="!bg-wine text-2xl font-besley !text-gold-300 font-semibold">
                   {nameInitials}
                 </AvatarFallback>
               </Avatar>

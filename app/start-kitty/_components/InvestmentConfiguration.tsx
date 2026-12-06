@@ -31,7 +31,7 @@ export function InvestmentConfiguration({
   return (
     <div className="bg-white rounded-lg border border-gold-100 p-6">
       <div className="flex items-center gap-2 mb-6">
-        <div className="w-5 h-5 bg-gray-100 rounded flex items-center justify-center">
+        <div className="w-5 h-5 bg-gold-100 rounded flex items-center justify-center">
           <TbCalculator size={18} />
         </div>
         <h2 className="text-lg font-medium text-ink font-nunito">Investment Configuration</h2>

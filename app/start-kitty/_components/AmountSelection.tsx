@@ -59,8 +59,8 @@ export function AmountSelector({ monthlyAmount, setMonthlyAmount }: AmountSelect
               onClick={() => setMonthlyAmount(amount)}
               className={`px-6 py-2 rounded-lg text-sm transition-colors font-nunito ${
                 monthlyAmount === amount
-                  ? "bg-black text-white"
-                  : "text-[#CACACA] hover:bg-gray-100 border"
+                  ? "bg-ink text-white shadow-soft"
+                  : "bg-white text-ink shadow-soft hover:bg-gold-50"
               }`}
             >
               ₹{amount.toLocaleString()}
