@@ -23,14 +23,14 @@ export function InvestmentGoalSelector({ investmentGoal, setInvestmentGoal }: In
 
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-900 mb-2">Investment Goal*</label>
+      <label className="block text-sm font-medium text-ink mb-2">Investment Goal*</label>
 
       <div className="relative font-nunito">
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="w-full px-4 py-3 border border-gray-300 rounded-lg text-left bg-white focus:border-brand outline-none"
         >
-          <span className={investmentGoal ? "text-gray-900" : "text-gray-500"}>
+          <span className={investmentGoal ? "text-ink" : "text-muted-foreground"}>
             {investmentGoal || "What are you saving for?"}
           </span>
           <svg
@@ -52,7 +52,7 @@ export function InvestmentGoalSelector({ investmentGoal, setInvestmentGoal }: In
                   setInvestmentGoal(goal)
                   setIsOpen(false)
                 }}
-                className="w-full px-4 py-3 text-left hover:bg-gray-50 first:rounded-t-lg last:rounded-b-lg"
+                className="w-full px-4 py-3 text-left hover:bg-cream first:rounded-t-lg last:rounded-b-lg"
               >
                 {goal}
               </button>

@@ -28,7 +28,7 @@ export function KittyInvestmentPlanCard({ plan }: KittyInvestmentPlanCardProps) 
     <Card className=" flex flex-col p-6 !gap-4 space-y-1 md:space-y-2">
       <div className="flex items-start justify-between">
         <div>
-          <h3 className="font-medium text-lg text-gray-900 font-nunito">{plan.title}</h3>
+          <h3 className="font-medium text-lg text-ink font-nunito">{plan.title}</h3>
         </div>
         <Badge
           variant={plan?.status === "COMPLETED" ? "default" : "secondary"}
@@ -40,7 +40,7 @@ export function KittyInvestmentPlanCard({ plan }: KittyInvestmentPlanCardProps) 
 
       <div className="space-y-3">
         <div className="flex justify-between text-sm">
-          <span className="text-gray-600">Progress</span>
+          <span className="text-muted-foreground">Progress</span>
           <span className="font-medium">
             {plan.noOfInstallmentsDone}/{plan.planDuration} Months
           </span>
@@ -50,11 +50,11 @@ export function KittyInvestmentPlanCard({ plan }: KittyInvestmentPlanCardProps) 
 
       <div className="flex flex-col gap-2 text-sm text-[#6A6A6A] ">
         <div className="flex justify-between items-center">
-          <p className="text-gray-600">Monthly Amount</p>
+          <p className="text-muted-foreground">Monthly Amount</p>
           <p className="font-semibold">{formatCurrency(plan.monthlyInstallment)}</p>
         </div>
         <div className="flex justify-between items-center">
-          <p className="text-gray-600">Current Balance</p>
+          <p className="text-muted-foreground">Current Balance</p>
           <p className="font-semibold">{formatCurrency(plan.amountPaid)}</p>
         </div>
         {
@@ -65,12 +65,12 @@ export function KittyInvestmentPlanCard({ plan }: KittyInvestmentPlanCardProps) 
           </div>
         }
         <div className="flex justify-between items-center">
-          <p className="text-gray-600">Next Payment</p>
+          <p className="text-muted-foreground">Next Payment</p>
           <p className="font-semibold">{formatDate(plan.nextDueDate)} </p>
         </div>
         {plan.totalAmountToBePaid && (
           <div className="flex justify-between items-center border-t pt-2 mt-2 font-semibold text-base">
-            <p className="text-gray-600">Total Value</p>
+            <p className="text-muted-foreground">Total Value</p>
             <p className="font-semibold">{formatCurrency(plan.totalAmountToBePaid)}</p>
           </div>
         )}

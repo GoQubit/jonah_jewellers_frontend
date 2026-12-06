@@ -52,7 +52,7 @@ export function Sidebar({ isOpen, onClose }: UserAccountSidebarProps) {
         {
           id: "kitty-plan",
           icon: <RiWallet3Line className="w-5 h-5" />,
-          iconStyle: " bg-[#DBEAFE] text-[#2C70CC]",
+          iconStyle: " bg-gold-100 text-brand",
           title: "My Kitty Plan",
           description: "Manage your kitty portfolio",
           onClick: () => {
@@ -63,7 +63,7 @@ export function Sidebar({ isOpen, onClose }: UserAccountSidebarProps) {
         {
           id: "gold-wallet",
           icon: <AiFillGold className="w-5 h-5" />,
-          iconStyle: " bg-[#FEF2DA] text-[#B8860B]",
+          iconStyle: " bg-gold-100 text-brand",
           title: "My Gold Wallet",
           description: "Gold purchases, wallet & withdrawals",
           onClick: () => {
@@ -80,7 +80,7 @@ export function Sidebar({ isOpen, onClose }: UserAccountSidebarProps) {
         {
           id: "dashboard",
           icon: <AiFillGolden className="w-5 h-5" />,
-          iconStyle: " bg-[#FFFBEA] text-[#E8A83E]",
+          iconStyle: " bg-gold-100 text-brand",
           title: "Jonah Seller Dashboard",
           description: "Manage your Gold Investments",
           onClick: () => {
@@ -95,7 +95,7 @@ export function Sidebar({ isOpen, onClose }: UserAccountSidebarProps) {
     {
       id: "orders",
       icon: <FiPackage className="w-5 h-5" />,
-      iconStyle: " bg-[#DCFCE7] text-[#45D777]",
+      iconStyle: " bg-gold-100 text-brand",
       title: "My Orders",
       description: "View order status & history",
       onClick: () => {
@@ -106,7 +106,7 @@ export function Sidebar({ isOpen, onClose }: UserAccountSidebarProps) {
     {
       id: "profile",
       icon: <HiOutlineUser className="w-5 h-5" />,
-      iconStyle: " bg-[#FFE5E5] text-[#CE1414]",
+      iconStyle: " bg-gold-100 text-brand",
       title: "Edit My Profile",
       description: "Edit profile & address",
       onClick: () => {
@@ -117,7 +117,7 @@ export function Sidebar({ isOpen, onClose }: UserAccountSidebarProps) {
     {
       id: "support",
       icon: <MdContactSupport className="w-5 h-5" />,
-      iconStyle: " bg-[#FFEEC6] text-[#E8A83E]",
+      iconStyle: " bg-gold-100 text-brand",
       title: "Help & Support",
       description: "Get assistance & FAQs",
       onClick: () => {
@@ -145,18 +145,18 @@ export function Sidebar({ isOpen, onClose }: UserAccountSidebarProps) {
       <div className="fixed max-h-screen inset-0 bg-black/50 z-40 transition-opacity" onClick={onClose} />
 
       {/* Sidebar */}
-      <div className="fixed right-0 top-0 h-full w-[90%] md:w-[400px] bg-white shadow-2xl z-50 transform transition-transform duration-300 ease-in-out">
+      <div className="fixed right-0 top-0 h-full w-[90%] md:w-[400px] bg-cream shadow-2xl z-50 transform transition-transform duration-300 ease-in-out">
         <div className="flex flex-col h-full">
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-            <h2 className="text-lg font-semibold text-gray-900">My Account</h2>
-            <div onClick={onClose} className=" rounded-lg p-2 cursor-pointer hover:bg-gray-100 text-black ">
-              <IoClose size={20} className=" !text-black" />
+          <div className="flex items-center justify-between px-6 py-4 bg-gradient-wine text-white">
+            <h2 className="text-lg font-semibold text-white">My Account</h2>
+            <div onClick={onClose} className=" rounded-full p-2 cursor-pointer bg-white/10 text-white ">
+              <IoClose size={20} className=" !text-white" />
             </div>
           </div>
 
           {/* User Profile Section */}
-          <div className="p-6 border-b border-gray-100">
+          <div className="p-6 border-b border-gold-200/70">
             <div className="flex items-center space-x-3">
               <Avatar className="!h-16 !w-16 bg-brand">
                 <AvatarFallback className="bg-brand text-3xl font-nunito text-white font-semibold">
@@ -164,8 +164,8 @@ export function Sidebar({ isOpen, onClose }: UserAccountSidebarProps) {
                 </AvatarFallback>
               </Avatar>
               <div className="flex-1 min-w-0">
-                <p className="text-xl font-medium text-gray-900 truncate">{`${user.firstName} ${user.lastName} `}  </p>
-                <p className="text-lg text-[#7B7B7B] truncate">{user.mobileNumber}</p>
+                <p className="text-xl font-medium text-ink truncate">{`${user.firstName} ${user.lastName} `}  </p>
+                <p className="text-lg text-muted-foreground truncate">{user.mobileNumber}</p>
               </div>
             </div>
           </div>
@@ -177,16 +177,16 @@ export function Sidebar({ isOpen, onClose }: UserAccountSidebarProps) {
                 <button
                   key={item.id}
                   onClick={item.onClick}
-                  className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-[#f7c9802a] transition-colors group border "
+                  className="w-full flex items-center justify-between p-3 rounded-2xl bg-white shadow-card hover:bg-gold-50 transition-colors group "
                 >
                   <div className="flex items-center space-x-3">
-                    <div className={`h-12 w-12 text-gray-600 transition-colors rounded-full flex items-center justify-center ${item.iconStyle} `}>{item.icon}
+                    <div className={`h-12 w-12 text-muted-foreground transition-colors rounded-full flex items-center justify-center ${item.iconStyle} `}>{item.icon}
                     </div>
                     <div className="text-left">
-                      <p className="text-base font-medium text-black transition-colors">
+                      <p className="text-base font-medium text-ink transition-colors">
                         {item.title}
                       </p>
-                      <p className="text-sm text-[#7B7B7B]">{item.description}</p>
+                      <p className="text-sm text-muted-foreground">{item.description}</p>
                     </div>
                   </div>
 
@@ -206,14 +206,14 @@ export function Sidebar({ isOpen, onClose }: UserAccountSidebarProps) {
           </div>
 
           {/* Logout Button */}
-          <div className="p-4 border-t border-gray-100 ">
+          <div className="p-4 border-t border-gold-200/70 ">
             <button
               onClick={handleLogout}
               disabled={isLoggingOut}
-              className="w-full flex items-center space-x-3 p-4 rounded-lg bg-[#EFEFEF] hover:bg-red-50 transition-colors group disabled:opacity-50 "
+              className="w-full flex items-center space-x-3 p-4 rounded-2xl bg-white shadow-card hover:bg-red-50 transition-colors group disabled:opacity-50 "
             >
-              <RiLogoutBoxLine className="w-5 h-5 text-gray-600 group-hover:text-red-600 transition-colors" />
-              <span className="text-base font-medium text-gray-900 group-hover:text-red-600 transition-colors">
+              <RiLogoutBoxLine className="w-5 h-5 text-muted-foreground group-hover:text-red-600 transition-colors" />
+              <span className="text-base font-medium text-ink group-hover:text-red-600 transition-colors">
                 {isLoggingOut ? "Logging out..." : "Logout"}
               </span>
             </button>

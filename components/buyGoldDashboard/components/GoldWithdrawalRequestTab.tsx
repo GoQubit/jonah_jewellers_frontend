@@ -151,7 +151,7 @@ export function GoldWithdrawalRequestTab({
 
             <Button
               onClick={onWithdrawalRequest}
-              className="w-full !bg-[#B8860B] hover:!bg-[#a07609] text-white py-3"
+              className="w-full !bg-[#A8741F] hover:!bg-[#8A5E14] text-white py-3"
             >
               Submit New Withdrawal Request
             </Button>
@@ -168,10 +168,10 @@ export function GoldWithdrawalRequestTab({
           </CardHeader>
           <CardContent className="divide-y">
             {withdrawalsList.length === 0 && (
-              <p className="text-center text-gray-500 py-6">No withdrawal requests yet</p>
+              <p className="text-center text-muted-foreground py-6">No withdrawal requests yet</p>
             )}
             {withdrawalsList?.map((withdrawal) => (
-              <div key={withdrawal.id} className="flex items-center justify-between py-2 bg-gray-50">
+              <div key={withdrawal.id} className="flex items-center justify-between py-2 bg-cream">
                 <div className="flex items-center gap-3">
                   {withdrawal?.status === "SUCCESS" ? (
                     <FaCircleCheck className="w-8 h-8 text-green-500" />
@@ -179,8 +179,8 @@ export function GoldWithdrawalRequestTab({
                     <FiAlertCircle className="w-8 h-8 text-brand" />
                   )}
                   <div>
-                    <p className="font-semibold text-gray-900">{withdrawal.goldWeight}g</p>
-                    <p className="text-sm text-gray-500">{formatDate(withdrawal.createdAt)}</p>
+                    <p className="font-semibold text-ink">{withdrawal.goldWeight}g</p>
+                    <p className="text-sm text-muted-foreground">{formatDate(withdrawal.createdAt)}</p>
                   </div>
                 </div>
                 <Badge variant={badgeVariant(withdrawal.status)}>

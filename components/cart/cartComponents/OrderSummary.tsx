@@ -109,7 +109,7 @@ export function OrderSummary({
   return (
     <>
       <div className="bg-[#F8F8F8] rounded-lg shadow-sm">
-        <div className="p-3 md:p-6 border-b border-gray-200">
+        <div className="p-3 md:p-6 border-b border-gold-100">
           <h2 className="text-lg font-normal text-[#585858]">Order Summary</h2>
         </div>
 
@@ -121,12 +121,12 @@ export function OrderSummary({
             <span className="font-medium">{formatPrice(total)}</span>
           </div>
 
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-muted-foreground">
             Tax included and shipping calculated at checkout
           </p>
 
           {appliedPromo && (
-            <div className="flex items-center justify-between text-sm font-nunito text-blue-600">
+            <div className="flex items-center justify-between text-sm font-nunito text-brand">
               <span>
                 Promo Applied (<strong>{appliedPromo.code}</strong>)
               </span>

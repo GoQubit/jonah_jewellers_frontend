@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: 'JONAH JEWELS | Jewellery E-commerce App',
   description: 'Premium Jewellery Store, your one-stop shop for everything',
   manifest: "/manifest.json",
-  themeColor: "#E8A83E",
+  themeColor: "#3A0B16",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",

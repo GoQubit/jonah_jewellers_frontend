@@ -30,12 +30,12 @@ export default function BuyGoldDashboard() {
   const handleRefresh = () => setRefreshKey((k) => k + 1)
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-cream">
       <main className="max-w-7xl mx-auto px-4 py-6">
         <div className="flex w-full items-center justify-end">
           <Button
             variant="brand-solid"
-            className="self-end !p-3 !bg-[#B8860B] hover:!bg-[#a07609]"
+            className="self-end !p-3 !bg-[#A8741F] hover:!bg-[#8A5E14]"
             onClick={() => router.push('/buy-gold')}
           >
             <FaPlus /> Buy More Gold

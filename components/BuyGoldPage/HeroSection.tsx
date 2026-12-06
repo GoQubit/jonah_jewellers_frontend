@@ -10,10 +10,10 @@ export function BuyGoldHeroSection() {
   return (
     <section className="bg-[#FDFBE8] py-10 md:py-20 px-4">
       <div className="max-w-4xl mx-auto text-center">
-        <h1 className="text-2xl md:text-4xl text-gray-800 mb-4 text-balance font-medium">
+        <h1 className="text-2xl md:text-4xl text-ink mb-4 text-balance font-medium">
           Buy Pure Gold, Anytime
           <br />
-          <span className="text-[#B8860B] font-besley">Save it for the Big Day</span>
+          <span className="text-[#A8741F] font-besley">Save it for the Big Day</span>
         </h1>
         <p className="text-base md:text-lg text-[#898989] mb-8 max-w-3xl mx-auto font-nunito font-light">
           Buy 24K pure gold today at today's rate and keep it safely in your Jonah Jewels wallet.
@@ -23,7 +23,7 @@ export function BuyGoldHeroSection() {
         <Button
           variant="brand-solid"
           onClick={handleBuyClick}
-          className="px-12 py-3 text-lg shadow-lg hover:shadow-xl !bg-[#B8860B] hover:!bg-[#a07609]"
+          className="px-12 py-3 text-lg shadow-lg hover:shadow-xl !bg-[#A8741F] hover:!bg-[#8A5E14]"
         >
           Buy Gold Now
         </Button>

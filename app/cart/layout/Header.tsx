@@ -14,9 +14,9 @@ export function CartHeader() {
 
 
   return (
-    <header className="bg-white border-b border-gray-200 px-4 py-6 shadow ">
+    <header className="bg-white border-b border-gold-100 px-4 py-6 shadow ">
       <div className="wrapper flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 text-gray-600 hover:text-gray-800 transition-colors">
+        <Link href="/" className="flex items-center gap-2 text-muted-foreground hover:text-ink transition-colors">
           <MdOutlineKeyboardBackspace size={20} />
           <span>Continue Shopping</span>
         </Link>
@@ -27,11 +27,11 @@ export function CartHeader() {
               onClick={() => setIsSidebarOpen(true)}
               className="p-2 rounded-md hover:bg-gray-100 transition"
             >
-              <RxHamburgerMenu className="text-xl text-gray-900" />
+              <RxHamburgerMenu className="text-xl text-ink" />
             </button>
             :
-            <div className="flex items-center gap-4 text-sm text-gray-600">
-              <Link href="/login?redirect=cart" className="hover:text-gray-800 transition-colors">
+            <div className="flex items-center gap-4 text-sm text-muted-foreground">
+              <Link href="/login?redirect=cart" className="hover:text-ink transition-colors">
                 Login
               </Link>
               {/* <span>|</span>

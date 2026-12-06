@@ -68,7 +68,7 @@ export function GoldWithdrawalModal({
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-2">
           <AiFillGold size={20} />
-          <h2 className="text-xl font-semibold text-gray-900">Gold Withdrawal Request</h2>
+          <h2 className="text-xl font-semibold text-ink">Gold Withdrawal Request</h2>
         </div>
       </div>
 
@@ -85,7 +85,7 @@ export function GoldWithdrawalModal({
             required
             className="w-full !p-4"
           />
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-muted-foreground">
             *Maximum: {availableGoldWeight.toFixed(3)}g available for withdrawal
           </p>
         </div>
@@ -112,7 +112,7 @@ export function GoldWithdrawalModal({
           </Button>
           <Button
             type="submit"
-            className="flex-1 !bg-[#B8860B] hover:!bg-[#a07609]"
+            className="flex-1 !bg-[#A8741F] hover:!bg-[#8A5E14]"
             disabled={isSubmitting}
           >
             {isSubmitting ? "Submitting..." : "Submit Request"}

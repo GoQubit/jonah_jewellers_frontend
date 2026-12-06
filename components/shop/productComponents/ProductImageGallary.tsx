@@ -21,7 +21,7 @@ export default function ProductImageGallery({
   return (
     <div className="space-y-4">
       {/* Main Image Swiper */}
-      <div className="relative bg-gray-50 rounded-lg overflow-hidden">
+      <div className="relative bg-gold-50 rounded-3xl shadow-card overflow-hidden">
         <Swiper
           modules={[Navigation, Pagination, Autoplay]}
           loop={true}
@@ -51,10 +51,10 @@ export default function ProductImageGallery({
 
         {/* Custom Navigation Buttons */}
         <button className="swiper-button-prev-custom absolute left-2 top-1/2 -translate-y-1/2 rounded-full p-1 bg-white/80 hover:bg-white shadow-md z-10">
-          <BiChevronLeft className="h-6 w-6 text-[#986238]" />
+          <BiChevronLeft className="h-6 w-6 text-brand" />
         </button>
         <button className="swiper-button-next-custom absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 bg-white/80 hover:bg-white shadow-md z-10">
-          <BiChevronRight className="h-6 w-6 text-[#986238]" />
+          <BiChevronRight className="h-6 w-6 text-brand" />
         </button>
       </div>
 
@@ -67,7 +67,7 @@ export default function ProductImageGallery({
             className={`max-w-[120px] max-h-[120px] rounded-lg overflow-hidden border-2 transition-all duration-300 ${
               selectedImage === index
                 ? "border-amber-500 scale-105"
-                : "border-gray-200"
+                : "border-gold-100"
             }`}
           >
             <img

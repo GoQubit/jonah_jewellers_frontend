@@ -34,7 +34,7 @@ export function PlanDurationSelector({ selectedPlan, setSelectedPlan }: PlanDura
 
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-900 mb-4">Plan Duration*</label>
+      <label className="block text-sm font-medium text-ink mb-4">Plan Duration*</label>
 
       <div className="space-y-2 flex flex-col gap-1">
         {plans.map((plan) => (
@@ -44,7 +44,7 @@ export function PlanDurationSelector({ selectedPlan, setSelectedPlan }: PlanDura
               onClick={() => setSelectedPlan(plan.id)}
               className={`w-full p-4 rounded-lg border text-left transition-colors ${selectedPlan === plan.id
                 ? "bg-orange-100 border-orange-300"
-                : "bg-white border-gray-200 hover:border-gray-300"
+                : "bg-white border-gold-100 hover:border-gray-300"
                 }`}
             >
               <div className=" text-base text-[#333333]">{plan.title}</div>

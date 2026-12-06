@@ -70,13 +70,13 @@ const CategoryNavigationBar = () => {
 
 
   return (
-    <div className="w-full bg-gradient-to-r from-yellow-600 to-yellow-700 relative">
+    <div className="w-full bg-gradient-to-r from-wine-light to-wine relative">
       <div className="w-full mx-auto px-4 py-3">
         <nav className="relative">
           {showScrollLeft && (
             <button
               onClick={handleScrollLeft}
-              className="absolute top-0 left-0 h-full w-10 z-10 flex items-center justify-start bg-gradient-to-r from-yellow-600 to-transparent md:hidden"
+              className="absolute top-0 left-0 h-full w-10 z-10 flex items-center justify-start bg-gradient-to-r from-wine-light to-transparent md:hidden"
             >
               <LuChevronRight className="text-white text-xl rotate-180" />
             </button>
@@ -89,7 +89,7 @@ const CategoryNavigationBar = () => {
               onClick={() => {
                 dispatch(resetFilters());
               }}
-              className="flex items-center gap-1 text-white hover:text-yellow-200"
+              className="flex items-center gap-1 text-gold-100 hover:text-gold-300"
             >
               <GiEmeraldNecklace />
               <span>All Jewellery</span>
@@ -97,7 +97,7 @@ const CategoryNavigationBar = () => {
 
             <div
               onClick={() => handleCategoryClick("GOLD")}
-              className="flex items-center gap-1 text-white hover:text-yellow-200 cursor-pointer"
+              className="flex items-center gap-1 text-gold-100 hover:text-gold-300 cursor-pointer"
             >
               <AiFillGold />
               <span>Gold</span>
@@ -105,7 +105,7 @@ const CategoryNavigationBar = () => {
 
             <div
               onClick={() => handleCategoryClick("DIAMOND")}
-              className="flex items-center gap-1 text-white hover:text-yellow-200 cursor-pointer"
+              className="flex items-center gap-1 text-gold-100 hover:text-gold-300 cursor-pointer"
             >
               <IoDiamondOutline />
               <span>Diamond</span>
@@ -113,7 +113,7 @@ const CategoryNavigationBar = () => {
 
             <div
               onClick={() => handleCategoryClick("SILVER")}
-              className="flex items-center gap-1 text-white hover:text-yellow-200 cursor-pointer"
+              className="flex items-center gap-1 text-gold-100 hover:text-gold-300 cursor-pointer"
             >
               <FaRing />
               <span>Silver</span>
@@ -121,21 +121,21 @@ const CategoryNavigationBar = () => {
 
             <div
               onClick={() => handleOccasionClick("wedding")}
-              className="flex items-center gap-1 text-white hover:text-yellow-200 cursor-pointer"
+              className="flex items-center gap-1 text-gold-100 hover:text-gold-300 cursor-pointer"
             >
               <span>Wedding</span>
             </div>
 
             <div
               onClick={() => handleGenderClick("MALE")}
-              className="flex items-center gap-1 text-white hover:text-yellow-200 cursor-pointer"
+              className="flex items-center gap-1 text-gold-100 hover:text-gold-300 cursor-pointer"
             >
               <span>Men's Special</span>
             </div>
 
             <div
               onClick={() => router.push("/kitty-plan")}
-              className="flex items-center gap-1 text-white hover:text-yellow-200 cursor-pointer"
+              className="flex items-center gap-1 text-gold-100 hover:text-gold-300 cursor-pointer"
             >
               <span>11+1 Monthly Plans</span>
             </div>
@@ -145,7 +145,7 @@ const CategoryNavigationBar = () => {
           {showScrollRight && (
             <button
               onClick={handleScrollRight}
-              className="absolute top-0 right-0 h-full w-10 z-10 flex items-center justify-end bg-gradient-to-l from-yellow-700 to-transparent md:hidden"
+              className="absolute top-0 right-0 h-full w-10 z-10 flex items-center justify-end bg-gradient-to-l from-wine to-transparent md:hidden"
             >
               <LuChevronRight className="text-white text-xl" />
             </button>

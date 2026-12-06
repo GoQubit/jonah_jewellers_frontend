@@ -21,15 +21,15 @@ export function TermsAndConditions({ termsAccepted, setTermsAccepted }: TermsAnd
       </div>
 
       <div className="text-sm">
-        {/* <label htmlFor="terms" className="font-medium text-gray-900">
+        {/* <label htmlFor="terms" className="font-medium text-ink">
           Terms and Conditions
         </label> */}
-        <p className="text-gray-600">
+        <p className="text-muted-foreground">
           I agree to the{" "}
-          <a href="/terms-and-conditions" target="_blank" className="text-blue-600 hover:underline">
+          <a href="/terms-and-conditions" target="_blank" className="text-brand hover:underline">
             Terms & Conditions
           </a> and {" "} 
-           <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline" >Privacy Policy</a>
+           <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-brand hover:underline" >Privacy Policy</a>
           . I understand the payment schedule, benefits, and cancellation policy.
         </p>
       </div>

@@ -56,7 +56,7 @@ export default function GlobalError({
           style={{
             padding: "8px 24px",
             borderRadius: 6,
-            background: "#E8A83E",
+            background: "#A8741F",
             color: "#fff",
             fontWeight: 500,
             border: "none",

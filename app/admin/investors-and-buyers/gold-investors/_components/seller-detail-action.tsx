@@ -14,7 +14,7 @@ const initialDetail: DetailState = { isLoading: false, data: null, error: null }
 const statusColor = (status?: string) => {
   if (!status) return "#6B7280";
   if (["SUCCESS", "ACTIVE", "COMPLETED"].includes(status)) return "#14863D";
-  if (["PENDING", "AWAITING_COMPLETION"].includes(status)) return "#E8A83E";
+  if (["PENDING", "AWAITING_COMPLETION"].includes(status)) return "#A8741F";
   if (["FAILED"].includes(status)) return "#FF0000";
   return "#6B7280";
 };

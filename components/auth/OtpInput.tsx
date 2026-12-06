@@ -136,7 +136,7 @@ export default function OtpInput({ value, onChange, length = 6, disabled, onComp
   }, [disabled])
 
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex items-center gap-2.5 md:gap-4">
       {values.map((char, i) => (
         <input
           key={i}
@@ -155,7 +155,7 @@ export default function OtpInput({ value, onChange, length = 6, disabled, onComp
           onKeyDown={(e) => handleKeyDown(e, i)}
           onPaste={(e) => handlePaste(e, i)}
           disabled={disabled}
-          className="h-12 w-12 rounded-md border focus:border-brand border-input bg-background text-center font-nunito text-lg font-normal text-foreground outline-none transition disabled:cursor-not-allowed disabled:opacity-50"
+          className="h-12 w-11 md:w-12 rounded-xl border-[1.5px] focus:border-brand border-gold-200 bg-white font-semibold text-center font-nunito text-lg font-normal text-foreground outline-none transition disabled:cursor-not-allowed disabled:opacity-50"
           aria-label={`Digit ${i + 1}`}
         />
       ))}

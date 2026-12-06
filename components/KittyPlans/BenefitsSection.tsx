@@ -23,8 +23,8 @@ export default function BenefitsSection() {
     <section className="px-6 py-16 bg-white">
       <div className="wrapper">
         <div className="text-center mb-12">
-        <h2 className="text-3xl lg:text-4xl font-medium text-gray-800 mb-4">Why Choose Our Kitty Plan?</h2>
-        <p className="text-gray-600 font-besley">Get more for the perfect blend of smart planning and investment rewards</p>
+        <h2 className="text-3xl lg:text-4xl font-medium text-ink mb-4">Why Choose Our Kitty Plan?</h2>
+        <p className="text-muted-foreground font-besley">Get more for the perfect blend of smart planning and investment rewards</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">
@@ -33,8 +33,8 @@ export default function BenefitsSection() {
               <div className="bg-brand w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg text-white ">
                 {benefit.icon}
               </div>
-              <h3 className="text-xl font-bold text-gray-800 mb-4">{benefit.title}</h3>
-              <p className="text-gray-600 leading-relaxed">{benefit.description}</p>
+              <h3 className="text-xl font-bold text-ink mb-4">{benefit.title}</h3>
+              <p className="text-muted-foreground leading-relaxed">{benefit.description}</p>
             </div>
           ))}
         </div>

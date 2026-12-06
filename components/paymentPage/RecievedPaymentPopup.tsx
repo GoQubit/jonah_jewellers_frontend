@@ -15,7 +15,7 @@ const RecievedPaymentPopup = ({ planCategory }: { planCategory: string }) => {
         Payment Received 🎉
       </h2>
 
-      <p className="text-gray-600 mb-6 font-nunito font-normal">
+      <p className="text-muted-foreground mb-6 font-nunito font-normal">
         Thanks for your payment! It’s been verified automatically and your
         plan is now active.
       </p>

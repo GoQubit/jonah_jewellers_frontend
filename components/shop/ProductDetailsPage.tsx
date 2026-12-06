@@ -75,7 +75,7 @@ export default function ProductDetailsPage({ productId }: { productId: string })
   const producCategory = productDetails?.category === "GOLD" ? "gold" : productDetails?.category === "SILVER" ? "silver" : "diamond"
 
   return (
-    <div className="min-h-screen bg-background py-[16px] md:py-[40px] ">
+    <div className="min-h-screen bg-cream pt-[16px] pb-24 md:py-[40px] ">
       <AddToCartToast show={showToast} onClose={() => setShowToast(false)} customButtonId="blog_view_product_cart" />
       <main className="wrapper">
         {/* Product Section */}

@@ -53,7 +53,7 @@ export function InvestmentPlansSection({ activeTab, setActiveTab }: InvestmentPl
     <div className="">
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="flex flex-wrap items-center justify-between mb-6">
-          <h2 className="text-xl font-medium text-gray-900 flex items-center gap-2  font-nunito">
+          <h2 className="text-xl font-medium text-ink flex items-center gap-2  font-nunito">
             <PiCalculator size={20} />
             Your Investment Plans</h2>
           <TabsList className="grid w-auto grid-cols-2 mt-4 md:mt-0">
@@ -81,7 +81,7 @@ export function InvestmentPlansSection({ activeTab, setActiveTab }: InvestmentPl
         </TabsContent>
 
         <TabsContent value="transactions" className="space-y-4">
-          <div className="text-center text-gray-500">
+          <div className="text-center text-muted-foreground">
             <TransectionHistorySection />
           </div>
         </TabsContent>

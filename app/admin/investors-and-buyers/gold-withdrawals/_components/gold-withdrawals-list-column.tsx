@@ -50,7 +50,7 @@ export const getGoldWithdrawalsTableColumns = (onActionComplete: () => void) => 
         row.original?.status === "SUCCESS"
           ? "#14863D"
           : row.original?.status === "PENDING_ADMIN"
-            ? "#E8A83E"
+            ? "#A8741F"
             : row.original?.status === "PENDING_USER"
               ? "#2568C0"
               : "#FF0000";

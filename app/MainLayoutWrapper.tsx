@@ -1,6 +1,7 @@
 "use client"
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
+import BottomNav from '@/components/layout/BottomNav';
 import { usePathname } from 'next/navigation';
 import React from 'react'
 import { ToastContainer } from 'react-toastify'
@@ -18,6 +19,17 @@ const excludeHeaderPathRegex = [
   /^\/gold-wallet.*?$/,
 ]
 const excludeFooterPathRegex = [/^\/admin.*?$/]
+// Mobile bottom navigation is hidden on admin, auth, checkout/payment flows
+// and the product page (which has its own add-to-cart actions).
+const excludeBottomNavPathRegex = [
+  /^\/admin.*?$/,
+  /^\/login.*?$/,
+  /^\/signup.*?$/,
+  /^\/cart.*?$/,
+  /^\/checkout.*?$/,
+  /^\/payment.*?$/,
+  /^\/shop\/product.*?$/,
+]
 
 const MainLayoutWrapper = ({ children }: { children: any }) => {
   const pathname = usePathname();
@@ -31,8 +43,10 @@ const MainLayoutWrapper = ({ children }: { children: any }) => {
 
   const isHeaderExcluded = excludeHeaderPathRegex.find(pattern => pathname.match(pattern))
 
+  const showBottomNav = !excludeBottomNavPathRegex.find(pattern => pathname.match(pattern))
+
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className={`min-h-screen flex flex-col ${showBottomNav ? 'pb-[calc(64px+env(safe-area-inset-bottom))] md:pb-0' : ''}`}>
 
       {
         !isHeaderExcluded &&
@@ -63,6 +77,8 @@ const MainLayoutWrapper = ({ children }: { children: any }) => {
         !excludeFooterPathRegex.find(pattern => pathname.match(pattern)) &&
         <Footer />
       }
+
+      {showBottomNav && <BottomNav />}
     </div>
   )
 }

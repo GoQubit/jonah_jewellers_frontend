@@ -11,7 +11,7 @@ const CartItems = () => {
 
   return (
     <div className="bg-white rounded-lg shadow-sm">
-      <div className="p-3 md:p-6 border-b border-gray-200">
+      <div className="p-3 md:p-6 border-b border-gold-100">
         <h2 className="text-lg font-besley text-[#585858]">
           My Shopping Cart ({items.length} Item{items.length !== 1 ? "s" : ""})
         </h2>
@@ -19,7 +19,7 @@ const CartItems = () => {
 
       <div className="divide-y divide-gray-200">
         {items.length === 0 ? (
-          <p className="p-6 text-gray-500">Your cart is empty</p>
+          <p className="p-6 text-muted-foreground">Your cart is empty</p>
         ) : (
           items.map((item) => (
             <CartItem

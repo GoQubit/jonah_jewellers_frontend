@@ -19,7 +19,7 @@ import { RootState } from "@/redux/store";
 import { getMaterialPriceApi } from "@/lib/api/material/materialApis";
 import { setMaterials } from "@/redux/Features/materialSlice/materialSlice";
 import { Avatar, AvatarFallback } from "../ui/Avatar";
-import { FaHamburger } from "react-icons/fa";
+import { HiOutlineBars3 } from "react-icons/hi2";
 
 const Header = () => {
   const { items } = useSelector((state: RootState) => state.cart);
@@ -66,11 +66,11 @@ const Header = () => {
 
   return (
     <header
-      className="w-full fixed top-0 left-0 z-50 bg-white shadow-md"
+      className="w-full fixed top-0 left-0 z-50 bg-cream/95 backdrop-blur border-b border-gold-200/70"
       style={{ paddingTop: "env(safe-area-inset-top)" }}
     >
       {/* Top section */}
-      <div className="w-full bg-white h-[80px] px-0 md:px-4 border-b">
+      <div className="w-full h-[80px] px-0 md:px-4">
         <div className="wrapper flex items-center h-full justify-between gap-4">
           <div className="flex items-center gap-2">
             {/* Back button - only inside the native app (Android/iOS shell),
@@ -80,9 +80,9 @@ const Header = () => {
               <button
                 onClick={() => router.back()}
                 aria-label="Go back"
-                className="p-2 -ml-2 rounded-full hover:bg-gray-100 text-grayDark hover:text-brand shrink-0"
+                className="w-9 h-9 -ml-1 grid place-items-center rounded-full bg-white shadow-soft text-ink hover:text-brand shrink-0"
               >
-                <IoArrowBackOutline className="w-6 h-6" />
+                <IoArrowBackOutline className="w-5 h-5" />
               </button>
             )}
 
@@ -98,28 +98,28 @@ const Header = () => {
           </div>
 
           {/* Right Icons */}
-          <div className="flex items-center gap-4 md:gap-4 flex-shrink-0">
+          <div className="flex items-center gap-2.5 md:gap-3 flex-shrink-0">
             {/* Today’s Price */}
-            <div className="flex text-xs  font-medium font-nunito items-center gap-2 p-1 px-2 rounded-md bg-[#ffefca] text-brand">
+            <div className="flex text-[11px] font-semibold font-nunito items-center gap-1.5 py-1.5 px-3 rounded-full bg-gradient-wine text-gold-300 shadow-soft">
               {/* <span className="w-2 h-2 rounded-full bg-red-600"></span> */}
-              <AiFillGold className="text-brand w-4 h-4 " />
-              <span className="hidden sm:block">Today&apos;s Price:</span>
+              <AiFillGold className="text-gold-300 w-4 h-4 " />
+              <span className="hidden sm:block text-white/80">Today&apos;s Gold:</span>
               <span>₹ {gold?.price ?? "--"}/10gm</span>
             </div>
 
             {/* Search icon for mobile */}
             <button
-              className="md:hidden rounded-full "
+              className="md:hidden w-9 h-9 grid place-items-center rounded-full bg-white shadow-soft"
               onClick={() => setShowSearchBar((prev) => !prev)}
             >
-              <AiOutlineSearch className="w-6 h-6 text-grayDark hover:text-brand " />
+              <AiOutlineSearch className="w-5 h-5 text-ink hover:text-brand " />
             </button>
 
             {/* Cart */}
             <Link href={"/cart"}>
-              <div className="relative">
-                <PiShoppingCartSimple className="w-6 h-6 text-grayDark hover:text-brand" />
-                <span className="absolute -top-2 -right-2 bg-brand text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center">
+              <div className="relative w-9 h-9 grid place-items-center rounded-full bg-white shadow-soft">
+                <PiShoppingCartSimple className="w-5 h-5 text-ink hover:text-brand" />
+                <span className="absolute -top-1 -right-1 bg-wine-light text-white text-[10px] font-semibold rounded-full w-4 h-4 flex items-center justify-center">
                   {total_item}
                 </span>
               </div>
@@ -127,6 +127,7 @@ const Header = () => {
 
             {/* User */}
             <div
+              className="w-9 h-9 grid place-items-center rounded-full bg-white shadow-soft cursor-pointer"
               onClick={() => {
                 if (isAuth) {
                   setIsSidebarOpen(true);
@@ -137,9 +138,9 @@ const Header = () => {
             >
               {
                 isAuth ? (
-                  <FaHamburger className="w-5 h-5 text-brand cursor-pointer" />
+                  <HiOutlineBars3 className="w-5 h-5 text-ink" />
                 ) : (
-                  <HiOutlineUser className="w-6 h-6 text-grayDark hover:text-brand cursor-pointer" />
+                  <HiOutlineUser className="w-5 h-5 text-ink hover:text-brand" />
                 )
               }
             </div>
@@ -152,7 +153,7 @@ const Header = () => {
       {/* Floating Searchbar for Mobile */}
       {showSearchBar && (
         <div
-          className="absolute left-0 w-full bg-[#ffffffb0] shadow-md drop-shadow-xl z-50 p-3 pr-0 md:hidden flex items-center"
+          className="absolute left-0 w-full bg-cream/95 shadow-md drop-shadow-xl z-50 p-3 pr-0 md:hidden flex items-center"
           style={{ top: "calc(80px + env(safe-area-inset-top))" }}
         >
           <ProductSearch />

@@ -3,7 +3,7 @@ import { IoIosArrowDown } from 'react-icons/io'
 
 const DownArrow = ({ isOpen, className }: { isOpen: boolean, className?: string }) => {
   return (
-    <IoIosArrowDown className={` text-gray-500 transition-all duration-300 ${isOpen ? 'rotate-180' : ''} ${className} `} />
+    <IoIosArrowDown className={` text-muted-foreground transition-all duration-300 ${isOpen ? 'rotate-180' : ''} ${className} `} />
   )
 }
 

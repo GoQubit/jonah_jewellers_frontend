@@ -55,12 +55,12 @@ export function TransectionHistorySection() {
                 <AiFillGolden className="h-5 w-5 text-brand" />
               </div>
               <div className="min-w-0">
-                <h3 className="font-medium text-start text-gray-900 truncate">Installment #{transaction.installmentNumber}</h3>
+                <h3 className="font-medium text-start text-ink truncate">Installment #{transaction.installmentNumber}</h3>
                 <p className="font-semibold text-brand truncate">{transaction.razorpayPaymentId || "Pending"}</p>
               </div>
             </div>
             <div className="flex items-center justify-between pl-11 sm:pl-0 sm:justify-end sm:gap-6">
-              <p className="text-sm text-left text-gray-500">
+              <p className="text-sm text-left text-muted-foreground">
                 {formatDate(transaction.createdAt || '')}
               </p>
               <p className={cn("font-semibold", statusStyles[transaction.status] || "text-brand")}>

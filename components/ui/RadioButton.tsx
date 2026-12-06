@@ -51,7 +51,7 @@ const CustomRadio: React.FC<CustomRadioProps> = ({
       </span>
 
       {/* Label */}
-      <span className="text-gray-800">{label}</span>
+      <span className="text-ink">{label}</span>
     </label>
   );
 };

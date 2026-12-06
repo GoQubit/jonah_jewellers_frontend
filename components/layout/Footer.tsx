@@ -8,8 +8,7 @@ import { IoMailOutline } from "react-icons/io5";
 export default function Footer() {
   return (
     <div>
-      <img src="/images/propsImgs/curve_vetor_footer.png" alt="" />
-      <footer className="bg-black text-white py-6 md:py-12 px-4 md:px-6">
+      <footer className="bg-gradient-wine text-white py-8 md:py-12 px-4 md:px-6 rounded-t-[32px] mt-10 relative overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 md:gap-8 mb-8">
             {/* Logo and Brand Description */}
@@ -18,7 +17,7 @@ export default function Footer() {
               <Link href={"/"} className='flex self-start items-start ' >
                 <Image src={"/images/logo2.png"} alt="logo" width={100} height={80} />
               </Link>
-              <p className="text-gray-300 text-sm leading-relaxed">
+              <p className="text-white/75 text-sm leading-relaxed">
                 Jonah Jewels is a jewellery brand that deals in certified gold and diamond jewellery. Known for
                 blending elegance with modern design, Jonah offers timeless pieces crafted with authenticity and
                 precision.
@@ -27,30 +26,30 @@ export default function Footer() {
 
             {/* Customer Service */}
             <div className="lg:col-span-1">
-              <h3 className="text-lg font-semibold mb-4 md:mb-6">Customer Service</h3>
+              <h3 className="text-lg font-semibold mb-4 md:mb-6 text-gold-300">Customer Service</h3>
               <ul className="space-y-1 md:space-y-3">
                 <li>
-                  <Link href="/orders" className="text-gray-300 hover:text-white transition-colors text-sm">
+                  <Link href="/orders" className="text-white/75 hover:text-white transition-colors text-sm">
                     Where's My Order?
                   </Link>
                 </li>
                 <li>
-                  <Link href="/orders" className="text-gray-300 hover:text-white transition-colors text-sm">
+                  <Link href="/orders" className="text-white/75 hover:text-white transition-colors text-sm">
                     Track your order
                   </Link>
                 </li>
                 {/* <li>
-                  <a href="#" className="text-gray-300 hover:text-white transition-colors text-sm">
+                  <a href="#" className="text-white/75 hover:text-white transition-colors text-sm">
                     Fraud Warning Disclaimer
                   </a>
                 </li> */}
                 <li>
-                  <Link href="/terms-and-conditions" className="text-gray-300 hover:text-white transition-colors text-sm">
+                  <Link href="/terms-and-conditions" className="text-white/75 hover:text-white transition-colors text-sm">
                     Terms of services
                   </Link>
                 </li>
                 <li>
-                  <Link href="/privacy-policy" className="text-gray-300 hover:text-white transition-colors text-sm">
+                  <Link href="/privacy-policy" className="text-white/75 hover:text-white transition-colors text-sm">
                     Privacy Policy
                   </Link>
                 </li>
@@ -59,15 +58,15 @@ export default function Footer() {
 
             {/* Information */}
             <div className="lg:col-span-1">
-              <h3 className="text-lg font-semibold mb-4 md:mb-6">Information</h3>
+              <h3 className="text-lg font-semibold mb-4 md:mb-6 text-gold-300">Information</h3>
               <ul className="space-y-1 md:space-y-3">
                 <li>
-                  <Link href="/kitty-plan" className="text-gray-300 hover:text-white transition-colors text-sm">
+                  <Link href="/kitty-plan" className="text-white/75 hover:text-white transition-colors text-sm">
                     Kitty Information
                   </Link>
                 </li>
                 <li>
-                  <Link href="/invest-in-gold" className="text-gray-300 hover:text-white transition-colors text-sm">
+                  <Link href="/invest-in-gold" className="text-white/75 hover:text-white transition-colors text-sm">
                     Investment Details
                   </Link>
                 </li>
@@ -76,12 +75,12 @@ export default function Footer() {
 
             {/* Contact Us */}
             <div className="lg:col-span-1">
-              <h3 className="text-lg font-semibold mb-4 md:mb-6">Contact Us</h3>
+              <h3 className="text-lg font-semibold mb-4 md:mb-6 text-gold-300">Contact Us</h3>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <BiPhone className="w-5 h-5 text-gray-300 mt-1 flex-shrink-0" />
+                  <BiPhone className="w-5 h-5 text-white/75 mt-1 flex-shrink-0" />
                   <div>
-                    <p className="text-gray-300 text-sm">Reach out to us Mon - Sat (10 AM - 7 PM)</p>
+                    <p className="text-white/75 text-sm">Reach out to us Mon - Sat (10 AM - 7 PM)</p>
                     <a
                       href="tel:+919391008801"
                       className="text-lg font-medium text-brand hover:text-brandDark transition-colors"
@@ -94,7 +93,7 @@ export default function Footer() {
                 <div className="flex items-start gap-3">
                   <BsWhatsapp className="w-5 h-5 mt-1 flex-shrink-0 " />
                   <div>
-                    <p className="text-gray-300 text-sm">
+                    <p className="text-white/75 text-sm">
                       Reach out to us Mon - Sat (10 AM - 7 PM)
                     </p>
                     <a
@@ -109,9 +108,9 @@ export default function Footer() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <IoMailOutline className="w-5 h-5 text-gray-300 mt-1 flex-shrink-0" />
+                  <IoMailOutline className="w-5 h-5 text-white/75 mt-1 flex-shrink-0" />
                   <div>
-                    <p className="text-gray-300 text-sm">Email Us at</p>
+                    <p className="text-white/75 text-sm">Email Us at</p>
                     <a
                       href="mailto:support@jonah.com"
                       className="text-lg font-medium text-brand hover:text-brandDark transition-colors"
@@ -126,16 +125,16 @@ export default function Footer() {
 
           {/* Bottom Section */}
           <div className="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-400 text-sm mb-4 md:mb-0">© 2025 Jonah Jewels . All Rights Reserved.</p>
+            <p className="text-white/60 text-sm mb-4 md:mb-0">© 2025 Jonah Jewels . All Rights Reserved.</p>
 
             <div className="flex gap-4">
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              <a href="#" className="text-white/60 hover:text-white transition-colors">
                 <BsInstagram className="w-5 h-5" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              <a href="#" className="text-white/60 hover:text-white transition-colors">
                 <FaFacebook className="w-5 h-5" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              <a href="#" className="text-white/60 hover:text-white transition-colors">
                 <BsYoutube className="w-5 h-5" />
               </a>
             </div>

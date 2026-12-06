@@ -139,7 +139,7 @@ export default function FilterSection() {
   }, [sortBy])
 
   return (
-    <div className="wrapper bg-white border-b border-gray-200 py-3 md:py-4 relative z-10 mt-6 ">
+    <div className="wrapper bg-white border-b border-gold-100 py-3 md:py-4 relative z-10 mt-6 ">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         {/* --- FILTER SCROLL SECTION --- */}
         <div className="relative">
@@ -187,7 +187,7 @@ export default function FilterSection() {
 
         {/* --- SORT DROPDOWN (RIGHT SIDE) --- */}
         <div className="flex items-center justify-start md:justify-end gap-2 mt-2 md:mt-0 relative z-30">
-          <span className="text-sm text-gray-600 whitespace-nowrap">
+          <span className="text-sm text-muted-foreground whitespace-nowrap">
             Sort By:
           </span>
           <GenericDropdown

@@ -13,7 +13,7 @@ const features = [
     title: "100% Pure Gold",
     subtitle: "24K Certified",
     description: "Every gram you buy is real, certified 24K gold — not a discount coupon or points.",
-    bgColor: "bg-[#B8860B]",
+    bgColor: "bg-[#A8741F]",
     iconColor: "text-white",
   },
   {
@@ -21,7 +21,7 @@ const features = [
     title: "Safely Stored",
     subtitle: "In Your Wallet",
     description: "Your gold is stored safely in your Jonah Jewels wallet until you're ready to collect it.",
-    bgColor: "bg-[#B8860B]",
+    bgColor: "bg-[#A8741F]",
     iconColor: "text-white",
   },
   {
@@ -29,7 +29,7 @@ const features = [
     title: "Ready for Occasions",
     subtitle: "Weddings & Festivals",
     description: "Buy a little each month and have it ready for weddings, festivals, or any big day.",
-    bgColor: "bg-[#B8860B]",
+    bgColor: "bg-[#A8741F]",
     iconColor: "text-white",
   },
   {
@@ -37,7 +37,7 @@ const features = [
     title: "Collect at Our Store",
     subtitle: "Anytime",
     description: "Walk into any Jonah Jewels store and redeem your gold for jewellery whenever you like.",
-    bgColor: "bg-[#B8860B]",
+    bgColor: "bg-[#A8741F]",
     iconColor: "text-white",
   },
   {
@@ -45,7 +45,7 @@ const features = [
     title: "100% Safe",
     subtitle: "Secure & Transparent",
     description: "Every purchase is verified and tracked in your wallet, with a full transaction history.",
-    bgColor: "bg-[#B8860B]",
+    bgColor: "bg-[#A8741F]",
     iconColor: "text-white",
   },
   {
@@ -53,7 +53,7 @@ const features = [
     title: "Today's Rate",
     subtitle: "Locked In",
     description: "Buy at today's live gold rate and lock in your grams before prices rise.",
-    bgColor: "bg-[#B8860B]",
+    bgColor: "bg-[#A8741F]",
     iconColor: "text-white",
   },
 ]

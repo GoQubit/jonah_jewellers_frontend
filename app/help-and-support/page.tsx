@@ -3,7 +3,7 @@ import { ArrowLeft, Phone, Mail, Menu } from "lucide-react"
 
 export default function HelpSupportPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-cream">
       {/* Support Cards */}
       <main className="wrapper mx-auto px-4 py-16">
         <div className="grid md:grid-cols-2 gap-6">
@@ -32,8 +32,8 @@ export default function HelpSupportPage() {
           <Card>
             <CardContent className="p-3">
               <div className="flex items-start gap-4">
-                <div className="bg-blue-50 p-3 rounded-full">
-                  <Mail className="w-6 h-6 text-blue-600" />
+                <div className="bg-gold-100 p-3 rounded-full">
+                  <Mail className="w-6 h-6 text-brand" />
                 </div>
                 <div className="flex-1">
                   <h2 className="text-xl font-semibold mb-1">Email Support</h2>

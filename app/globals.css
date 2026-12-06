@@ -100,6 +100,8 @@
 
 body {
   font-family: 'Nunito Sans', sans-serif;
+  background-color: #FBF6EC;
+  color: #2B1B12;
   box-sizing: border-box;
   overflow-x: hidden;
   /* font-family: Arial, Helvetica, sans-serif; */
@@ -119,8 +121,9 @@ textarea {
 h1,
 h2,
 h3 {
-  font-family: 'Besley', sans-serif;
-  font-weight: 500;
+  font-family: 'Besley', serif;
+  font-weight: 600;
+  color: inherit;
 }
 
 .smooth {
@@ -225,7 +228,7 @@ body::-webkit-scrollbar {
 }
 
 .swiper-pagination-bullet-active {
-  background: #E8A83E !important;
+  background: #A8741F !important;
 }
 
 /* input number spiner */
@@ -233,4 +236,46 @@ body::-webkit-scrollbar {
 .input-number-spin-none::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
+}
+
+/* ---------- Jonah Jewels wine + gold design system ---------- */
+:root {
+  --jj-wine: #3A0B16;
+  --jj-wine-light: #5E1528;
+  --jj-gold: #C9973A;
+  --jj-gold-light: #E9C77B;
+  --jj-btn: #A8741F;
+  --jj-cream: #FBF6EC;
+  --jj-ink: #2B1B12;
+  --jj-muted: #8A7663;
+}
+
+@layer components {
+  .jj-card {
+    @apply bg-white rounded-2xl shadow-card;
+  }
+  .jj-btn {
+    @apply bg-gradient-button text-white font-semibold rounded-xl px-5 py-3 text-center transition active:scale-[0.98] disabled:opacity-60;
+  }
+  .jj-btn-outline {
+    @apply bg-white text-brand border-[1.5px] border-brand font-semibold rounded-xl px-5 py-3 text-center transition active:scale-[0.98];
+  }
+  .jj-chip {
+    @apply px-4 py-2 rounded-full bg-white text-ink text-xs font-medium shadow-soft whitespace-nowrap;
+  }
+  .jj-chip-active {
+    @apply bg-ink text-white;
+  }
+  .jj-eyebrow {
+    @apply text-[10px] tracking-[0.2em] font-semibold uppercase;
+  }
+  .jj-hero-wine {
+    @apply bg-gradient-wine text-white rounded-3xl relative overflow-hidden;
+  }
+  .jj-hero-gold {
+    @apply bg-gradient-gold text-ink rounded-3xl relative overflow-hidden;
+  }
+  .jj-section-title {
+    @apply font-besley font-semibold text-lg md:text-2xl text-ink;
+  }
 }

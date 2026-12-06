@@ -86,7 +86,7 @@ export default function ProductTabs({ details, description, priceBreakup }: Prod
             <div className="border rounded-lg overflow-hidden">
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-gray-50">
+                  <TableRow className="bg-cream">
                     <TableHead className="font-semibold text-gray-700">Product Details</TableHead>
                     <TableHead className="font-semibold text-gray-700">Rate</TableHead>
                     <TableHead className="font-semibold text-gray-700">Weight</TableHead>
@@ -98,14 +98,14 @@ export default function ProductTabs({ details, description, priceBreakup }: Prod
                   {priceBreakup.map((item, index) => (
                     <TableRow
                       key={index}
-                      className={item.item === "Grand Total" ? "bg-gray-50 font-semibold border-t-2" : ""}
+                      className={item.item === "Grand Total" ? "bg-cream font-semibold border-t-2" : ""}
                     >
                       <TableCell className={item.item === "Grand Total" ? "font-bold" : "font-medium"}>
                         {item.item}
                       </TableCell>
-                      <TableCell className="text-gray-600">{item.rate}</TableCell>
-                      <TableCell className="text-gray-600">{item.weight}</TableCell>
-                      <TableCell className="text-gray-600">{item.discount}</TableCell>
+                      <TableCell className="text-muted-foreground">{item.rate}</TableCell>
+                      <TableCell className="text-muted-foreground">{item.weight}</TableCell>
+                      <TableCell className="text-muted-foreground">{item.discount}</TableCell>
                       <TableCell
                         className={`text-right ${item.item === "Grand Total" ? "font-bold text-lg" : "font-medium"}`}
                       >

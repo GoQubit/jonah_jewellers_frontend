@@ -23,13 +23,13 @@ export function QRCodeSection({ onPaymentMade }: QRCodeSectionProps) {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border p-6">
+    <div className="bg-white rounded-2xl shadow-card border border-gold-100 p-6">
       <div className="flex items-center gap-2 mb-1">
         <MdOutlineQrCodeScanner size={20} />
-        <h2 className="text-lg font-medium text-gray-900 font-nunito">Scan QR Code</h2>
+        <h2 className="text-lg font-medium text-ink font-nunito">Scan QR Code</h2>
       </div>
 
-      <p className="text-[#7D7D7D] mb-6 font-nunito">Scan. Pay. Done. UPI — India’s fastest way to pay!</p>
+      <p className="text-muted-foreground mb-6 font-nunito">Scan. Pay. Done. UPI — India’s fastest way to pay!</p>
 
       <div className="flex justify-center mb-6">
         <div className="relative">
@@ -38,9 +38,9 @@ export function QRCodeSection({ onPaymentMade }: QRCodeSectionProps) {
       </div>
 
       <div className="flex items-center justify-center gap-2 mb-6">
-        <span className="text-gray-600">Pay to: {paymentId}</span>
+        <span className="text-muted-foreground">Pay to: {paymentId}</span>
         <button onClick={copyPaymentId} className="p-1 hover:bg-gray-100 rounded">
-          <BiCopy className="w-4 h-4 text-gray-500" />
+          <BiCopy className="w-4 h-4 text-muted-foreground" />
         </button>
         <NotificationPopup
           message="Copied UPI id"
@@ -50,13 +50,13 @@ export function QRCodeSection({ onPaymentMade }: QRCodeSectionProps) {
 
       </div>
 
-      <div className="bg-blue-50 rounded-lg p-4 mb-6">
+      <div className="bg-gold-50 border border-gold-200 rounded-2xl p-4 mb-6">
         <div className="flex items-center gap-2 mb-3">
           <RiQrScan2Line />
 
-          <h3 className="font-medium text-gray-900 font-nunito">How to pay</h3>
+          <h3 className="font-medium text-ink font-nunito">How to pay</h3>
         </div>
-        <ol className="text-sm text-[#7D7D7D] space-y-1 font-nunito ">
+        <ol className="text-sm text-muted-foreground space-y-1 font-nunito ">
           <li>1. Open your UPI app (Google Pay, PhonePe, etc.)</li>
           <li>2. Tap "Scan & Pay" or QR scanner</li>
           <li>3. Scan the QR code above</li>

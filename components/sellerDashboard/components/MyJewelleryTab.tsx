@@ -55,7 +55,7 @@ const MyJewelleryTab = () => {
   return (
     <div>
       <div className="mb-6">
-        <h2 className="text-xl font-medium font-nunito text-gray-900 mb-2">
+        <h2 className="text-xl font-medium font-nunito text-ink mb-2">
           Jewelry Made From Your Gold
         </h2>
       </div>

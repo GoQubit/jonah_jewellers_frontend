@@ -53,7 +53,7 @@ export function WithdrawalModal({ isOpen, onClose, availableToWithdraw }: Withdr
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-2">
           <MdOutlinePayments size={20} />
-          <h2 className="text-xl font-semibold text-gray-900">Cash Withdrawal Request</h2>
+          <h2 className="text-xl font-semibold text-ink">Cash Withdrawal Request</h2>
         </div>
       </div>
 
@@ -69,7 +69,7 @@ export function WithdrawalModal({ isOpen, onClose, availableToWithdraw }: Withdr
             required
             className="w-full !p-4"
           />
-          <p className="text-xs text-gray-500">*Maximum: ₹{availableToWithdraw} for Withdrawal</p>
+          <p className="text-xs text-muted-foreground">*Maximum: ₹{availableToWithdraw} for Withdrawal</p>
         </div>
 
         <div className="space-y-2">

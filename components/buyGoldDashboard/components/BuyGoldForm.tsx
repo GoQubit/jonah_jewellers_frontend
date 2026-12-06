@@ -58,12 +58,12 @@ export function BuyGoldForm() {
   const isValidAmount = amount && Number.parseFloat(amount) >= 100
 
   return (
-    <Card className="max-w-2xl mx-auto p-6">
+    <Card className="max-w-2xl mx-auto p-5 md:p-6 jj-card !border-0">
       <div className="pb-6">
-        <div className="flex items-center gap-2 text-lg font-medium font-nunito text-gray-800">
+        <div className="flex items-center gap-2 text-lg font-semibold font-besley text-ink">
           <AiFillGold size={20} className="text-brand" /> Buy Pure Gold
         </div>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="text-sm text-muted-foreground mt-1">
           Buy gold today at today's rate. It's stored safely in your wallet until you're ready to redeem it at our store.
         </p>
       </div>
@@ -82,30 +82,30 @@ export function BuyGoldForm() {
             className="w-full text-lg py-3"
             min="100"
           />
-          <p className="text-sm text-gray-500 mt-1">*Minimum purchase: ₹100</p>
+          <p className="text-sm text-muted-foreground mt-1">*Minimum purchase: ₹100</p>
           {amountError && <p className="text-red-600 text-xs mt-1">{amountError}</p>}
         </div>
 
-        <div className="bg-amber-50 p-4 rounded-lg">
-          <p className="text-lg font-medium text-[#818181] font-nunito">
+        <div className="bg-gold-50 border border-gold-200 p-4 rounded-2xl">
+          <p className="text-lg font-medium text-muted-foreground font-nunito">
             You'll get: <span className="text-brand">{goldQuantity.toFixed(3)} Gram</span>
           </p>
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-muted-foreground mt-1">
             Based on today's rate of ₹{GOLD_RATE_PER_10_GRAM.toLocaleString()}/10gram
           </p>
         </div>
 
         <div>
-          <p className="text-sm font-medium text-[#818181] mb-3">Quick select popular amounts:</p>
+          <p className="text-sm font-medium text-muted-foreground mb-3">Quick select popular amounts:</p>
           <div className="flex gap-3 flex-wrap">
             {quickAmounts.map((value) => (
               <button
                 key={value}
                 onClick={() => handleQuickSelect(value)}
-                className={`px-6 py-2 rounded-lg text-sm transition-colors font-nunito ${
+                className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors font-nunito shadow-soft ${
                   +amount === value
-                    ? "!bg-black text-white"
-                    : "text-[#CACACA] hover:bg-gray-100 border"
+                    ? "!bg-ink text-white"
+                    : "bg-white text-ink hover:bg-gold-50"
                 }`}
               >
                 ₹{value.toLocaleString()}
@@ -118,7 +118,7 @@ export function BuyGoldForm() {
           variant="brand-solid"
           onClick={handleBuySubmit}
           disabled={!isValidAmount || isSubmitting}
-          className="w-full !bg-[#B8860B] hover:!bg-[#a07609]"
+          className="w-full"
         >
           {isSubmitting ? "Processing..." : "Buy Gold"}
         </Button>
@@ -126,7 +126,7 @@ export function BuyGoldForm() {
 
       <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)}>
         <div className="text-center p-4">
-          <p className="text-lg font-semibold text-gray-800">Please log in first to buy gold.</p>
+          <p className="text-lg font-semibold text-ink">Please log in first to buy gold.</p>
           <div className="mt-4">
             <Button
               variant="brand-solid"

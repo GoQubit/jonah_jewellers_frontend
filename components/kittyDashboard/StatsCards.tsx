@@ -45,20 +45,36 @@ export function StatsCards({ data }: StatsCardsProps) {
     },
   ]
 
+  const [hero, ...rest] = statsCards
+  const HeroIcon = hero.icon
+
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:mt-8">
-      {statsCards.map((card, index) => {
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 md:mt-8">
+      {/* Highlight card (wine + gold design) */}
+      <div className="col-span-2 lg:col-span-1 jj-hero-wine p-5 md:p-6">
+        <div className="absolute -right-14 -top-14 w-48 h-48 mandala-bg opacity-20 pointer-events-none" />
+        <div className="relative flex items-start justify-between">
+          <div>
+            <p className="jj-eyebrow text-gold-300">My Kitty</p>
+            <p className="text-xs md:text-sm mt-2 text-white/75 font-nunito">{hero.title}</p>
+            <p className="text-3xl md:text-3xl font-semibold font-besley mt-1 text-white">{hero.value}</p>
+          </div>
+          <span className="w-11 h-11 rounded-full bg-white/10 grid place-items-center text-gold-300">
+            <HeroIcon className="h-5 w-5" />
+          </span>
+        </div>
+      </div>
+
+      {rest.map((card, index) => {
         const Icon = card.icon
         return (
-          <Card key={index} className={`${card.bgColor} ${card.textColor} p-2 md:p-6 border-0`}>
-            <div className="flex md:flex-row flex-col items-center justify-center md:justify-between text-white">
-              <div className="order-2 md:order-1">
-                <p className=" text-xs md:text-sm mb-1 font-nunito">{card.title}</p>
-                <p className=" text-lg md:text-2xl font-medium font-besley">{card.value}</p>
-              </div>
-              <div className="order-1 md:order-2 mb-2 md:mb-0">
-                <Icon className=" h-5 w-5 md:h-8 md:w-8  " />
-              </div>
+          <Card key={index} className={`jj-card !border-0 p-4 md:p-6 ${index === 2 ? "col-span-2 lg:col-span-1" : ""}`}>
+            <div className="flex flex-col gap-2">
+              <span className="w-9 h-9 rounded-full bg-gold-100 grid place-items-center text-brand">
+                <Icon className="h-4 w-4" />
+              </span>
+              <p className="text-xs md:text-sm font-nunito text-muted-foreground">{card.title}</p>
+              <p className="text-lg md:text-2xl font-semibold font-besley text-ink">{card.value}</p>
             </div>
           </Card>
         )

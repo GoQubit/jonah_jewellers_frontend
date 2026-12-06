@@ -24,10 +24,10 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
       <div className=" text-center max-w-[400px] ">
-        <h3 className="text-lg font-semibold mb-2 text-gray-800">
+        <h3 className="text-lg font-semibold mb-2 text-ink">
           {title}
         </h3>
-        <p className="text-gray-600 mb-4">{description}</p>
+        <p className="text-muted-foreground mb-4">{description}</p>
 
         <div className="flex justify-center gap-4">
           <button

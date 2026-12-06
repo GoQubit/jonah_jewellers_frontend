@@ -3,8 +3,8 @@ import React from "react";
 
 const TermsAndConditionsPage = () => {
   return (
-    <div className="wrapper px-6 py-12 text-gray-800">
-      <h1 className="text-3xl font-bold mb-8 text-center text-gray-900">
+    <div className="wrapper px-6 py-12 text-ink">
+      <h1 className="text-3xl font-bold mb-8 text-center text-ink">
         Terms & Conditions
       </h1>
 
@@ -66,7 +66,7 @@ const TermsAndConditionsPage = () => {
           contact our support team promptly at{" "}
           <a
             href="mailto:support@jonahjewels.com"
-            className="text-blue-600 underline"
+            className="text-brand underline"
           >
             support@jonahjewels.com
           </a>{" "}
@@ -196,7 +196,7 @@ const TermsAndConditionsPage = () => {
           📧{" "}
           <a
             href="mailto:support@jonahjewels.com"
-            className="text-blue-600 underline"
+            className="text-brand underline"
           >
             support@jonahjewels.com
           </a>

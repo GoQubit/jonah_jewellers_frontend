@@ -99,10 +99,10 @@ const VerifyOTP = ({ nextStep, backStep }: { nextStep: Function, backStep: Funct
     <div className="wrapper space-y-6 py-10">
       <div className='max-w-[450px] mx-auto flex flex-col gap-8 justify-center items-center '>
         <div className=" flex flex-col text-center gap-2 ">
-          <h2 className="text-3xl font-medium ">Verify Your Phone Number</h2>
-          <p className="text-base font-nunito text-brand text-muted-foreground">
+          <h2 className="text-2xl md:text-3xl font-semibold text-ink">Verify Your Phone Number</h2>
+          <p className="text-sm md:text-base font-nunito text-muted-foreground">
             We've sent a 6-digit verification code to {storedPhonenumber}.{" "}
-            <button type="button" onClick={editNumber} className="text-blue-600 underline underline-offset-2">
+            <button type="button" onClick={editNumber} className="text-brand font-semibold underline underline-offset-2">
               Edit number
             </button>
           </p>

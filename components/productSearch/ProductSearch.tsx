@@ -77,7 +77,7 @@ const ProductSearch = () => {
 
       {/* No results */}
       {showDropdown && results.length === 0 && (
-        <div className="absolute mt-2 w-full bg-white shadow-lg rounded-lg border p-2 sm:p-3 text-xs sm:text-sm text-gray-500 text-center ">
+        <div className="absolute mt-2 w-full bg-white shadow-lg rounded-lg border p-2 sm:p-3 text-xs sm:text-sm text-muted-foreground text-center ">
           No products found
         </div>
       )}

@@ -9,15 +9,15 @@ const SectionHeading = ({ title, Subtitle, size = 'lg' }: { title: string, Subti
     <div className="w-full max-w-full mx-auto py-6 md:py-8">
       <div className="text-center">
         {/* Main heading */}
-        <h2 className="text-2xl 500:text-3xl  md:text-[44px] !font-besley text-black mb-3 tracking-wide  font-medium ">{title}</h2>
+        <h2 className="text-2xl 500:text-3xl  md:text-[44px] !font-besley text-ink mb-2 font-semibold ">{title}</h2>
 
         {/* Subtitle */}
-        <p className="text-brand text-base md:text-xl mb-3 font-light font-nunito ">{Subtitle}</p>
+        <p className="text-brand text-sm md:text-lg mb-3 font-semibold tracking-wide font-nunito ">{Subtitle}</p>
 
         {/* Decorative divider section */}
         <div className="flex items-center justify-center mb-4">
           {/* Left line */}
-          <div className={`flex-1 h-[2px] bg-[#F4B41A] ${lineSize} `}></div>
+          <div className={`flex-1 h-[2px] bg-gradient-to-r from-transparent to-gold-400 ${lineSize} `}></div>
 
           {/* Decorative ornament */}
           <div className="mx-3">
@@ -27,7 +27,7 @@ const SectionHeading = ({ title, Subtitle, size = 'lg' }: { title: string, Subti
             />
           </div>
           {/* Right line */}
-          <div className={`flex-1 h-[2px] bg-[#F4B41A] ${lineSize} `}></div>
+          <div className={`flex-1 h-[2px] bg-gradient-to-l from-transparent to-gold-400 ${lineSize} `}></div>
         </div>
       </div>
     </div>

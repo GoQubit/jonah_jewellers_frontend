@@ -30,8 +30,8 @@ export default function HowItWorksSection() {
     >
       <div className="wrapper">
         <div className="text-center mb-12">
-          <h2 className="text-3xl lg:text-4xl font-medium text-gray-800 mb-4">How It Works</h2>
-          <p className="text-gray-600 font-besley">Three simple steps to start your Kitty Investment Journey</p>
+          <h2 className="text-3xl lg:text-4xl font-medium text-ink mb-4">How It Works</h2>
+          <p className="text-muted-foreground font-besley">Three simple steps to start your Kitty Investment Journey</p>
         </div>
 
         <div className="space-y-8 flex flex-col items-center">

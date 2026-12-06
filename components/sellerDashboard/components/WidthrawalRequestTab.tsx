@@ -83,7 +83,7 @@ export function WithdrawalRequestTab({ onWithdrawalRequest, availableToWithdraw 
         <CardContent className=" divide-y" >
           {
             withdrawalsList?.map((withdrawal, index) => (
-              <div key={index} className="flex items-center justify-between py-2 bg-gray-50">
+              <div key={index} className="flex items-center justify-between py-2 bg-cream">
                 <div className="flex items-center gap-3">
                   {
                     withdrawal?.status === 'PENDING' ?
@@ -92,8 +92,8 @@ export function WithdrawalRequestTab({ onWithdrawalRequest, availableToWithdraw 
                       <FaCircleCheck className="w-8 h-8 text-green-500" />
                   }
                   <div>
-                    <p className="font-semibold text-gray-900">₹{withdrawal.amount}</p>
-                    <p className="text-sm text-gray-500">{formatDate(withdrawal.createdAt)}</p>
+                    <p className="font-semibold text-ink">₹{withdrawal.amount}</p>
+                    <p className="text-sm text-muted-foreground">{formatDate(withdrawal.createdAt)}</p>
                   </div>
                 </div>
                 <Badge variant={withdrawal?.status === "SUCCESS"

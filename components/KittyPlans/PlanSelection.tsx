@@ -98,10 +98,10 @@ export default function PlanSelection() {
     <section className="px-6 py-16 bg-white">
       <div className="wrapper">
         <div className="text-center mb-12">
-          <h2 className="text-3xl lg:text-4xl font-medium text-gray-800 mb-4">
+          <h2 className="text-3xl lg:text-4xl font-medium text-ink mb-4">
             Choose Your Plan
           </h2>
-          <p className="text-gray-600 font-besley">
+          <p className="text-muted-foreground font-besley">
             Select the plan duration and monthly investment amount
           </p>
         </div>
@@ -110,7 +110,7 @@ export default function PlanSelection() {
           {plans.map((plan) => (
             <div
               key={plan.id}
-              className={`relative bg-white border-2 rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow ${plan.popular ? "border-yellow-400" : "border-gray-200"
+              className={`relative bg-white border-2 rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow ${plan.popular ? "border-yellow-400" : "border-gold-100"
                 }`}
             >
               {plan.popular && (
@@ -125,7 +125,7 @@ export default function PlanSelection() {
                 <div className="mb-4 text-center flex justify-center items-center ">
                   {plan.icon}
                 </div>
-                <h3 className="text-lg font-nunito text-gray-800">
+                <h3 className="text-lg font-nunito text-ink">
                   {plan.name}
                 </h3>
                 <p className="text-[#989898] text-base mb-4">
@@ -159,7 +159,7 @@ export default function PlanSelection() {
                 {plan.features.map((feature, index) => (
                   <div key={index} className="flex items-start gap-2">
                     <IoMdCheckmarkCircleOutline className="text-green-500 mt-1 flex-shrink-0" />
-                    <span className="text-sm text-gray-600">{feature}</span>
+                    <span className="text-sm text-muted-foreground">{feature}</span>
                   </div>
                 ))}
               </div>
@@ -184,7 +184,7 @@ export default function PlanSelection() {
         onClose={() => setShowPopup(false)}
       >
         <div className="text-center space-y-4">
-          <p className="text-lg font-semibold text-gray-800">{popupMessage}</p>
+          <p className="text-lg font-semibold text-ink">{popupMessage}</p>
           <div className="mt-4">
             {popupMessage.includes("kitty plan") ? (
               <Button

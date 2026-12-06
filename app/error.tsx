@@ -35,7 +35,7 @@ export default function ErrorBoundary({
         <h2 className="text-xl font-semibold text-grayDark">
           Something went wrong
         </h2>
-        <p className="text-sm text-[#757575] max-w-sm">
+        <p className="text-sm text-muted-foreground max-w-sm">
           We couldn&apos;t load this page. This is usually a slow or
           temporary connection issue - please check your internet and try
           again.

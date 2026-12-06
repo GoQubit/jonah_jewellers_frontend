@@ -225,7 +225,7 @@ export default function CreateAccountForm() {
             Phone Number*
           </label>
           <div className="flex">
-            <span className="inline-flex items-center rounded-l-md border border-r-0 border-gray-300 bg-gray-50 px-3 text-sm text-gray-700">
+            <span className="inline-flex items-center rounded-l-md border border-r-0 border-gray-300 bg-cream px-3 text-sm text-gray-700">
               +91
             </span>
             <input

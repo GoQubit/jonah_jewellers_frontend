@@ -65,10 +65,10 @@ export function CartItem({ item }: any) {
       <div className="flex-1 min-w-0">
         <div className="flex items-start justify-between">
           <div>
-            <h3 className="text-sm md:text-lg font-medium text-gray-900 mb-1">{item.name}</h3>
+            <h3 className="text-sm md:text-lg font-medium text-ink mb-1">{item.name}</h3>
 
             <div className="flex items-center gap-2 mb-4 font-nunito">
-              <span className="text-base md:text-xl font-semibold text-gray-900">
+              <span className="text-base md:text-xl font-semibold text-ink">
                 {formatPrice(item.price)}
               </span>
             </div>

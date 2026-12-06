@@ -57,7 +57,7 @@ export function GoldInvestmentsTab({ refreshKey }: { refreshKey: number }) {
       <CardContent className="px-4">
         <div className="w-full overflow-x-auto">
           <div className="min-w-[600px]">
-            <div className="grid grid-cols-5 text-gray-700 border-b border-gray-200 py-4">
+            <div className="grid grid-cols-5 text-gray-700 border-b border-gold-100 py-4">
               <p className="font-semibold">Title</p>
               <p className="text-center font-semibold">Date</p>
               <p className="text-center font-semibold">Gold Assigned</p>
@@ -72,11 +72,11 @@ export function GoldInvestmentsTab({ refreshKey }: { refreshKey: number }) {
               >
                 <p>Gold Purchase-{index + 1}</p>
 
-                <p className="text-center text-gray-800 font-medium">
+                <p className="text-center text-ink font-medium">
                   {formatDate(investment.createdAt)}
                 </p>
 
-                <p className="text-center text-gray-800 font-medium">
+                <p className="text-center text-ink font-medium">
                   {investment.goldAssigned?.toFixed(3)}gm
                 </p>
 

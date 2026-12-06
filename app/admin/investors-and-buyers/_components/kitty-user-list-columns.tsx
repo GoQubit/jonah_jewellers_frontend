@@ -66,7 +66,7 @@ export const kittyUserListColumns = [
     cell: ({ row }: { row: any }) => {
       const approved = row.original.isApproved;
       const label = approved ? "Approved" : "Pending";
-      const color = approved ? "#14863D" : "#E8A83E";
+      const color = approved ? "#14863D" : "#A8741F";
       return (
         <span className="border rounded-md px-2 py-1 text-xs" style={{ color }}>
           {label}

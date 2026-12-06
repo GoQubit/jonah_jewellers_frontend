@@ -70,7 +70,7 @@ export default function ProductGrid() {
       <div className="h-96 w-full flex flex-col justify-center items-center text-center">
         <LuPackageSearch className="w-16 h-16 text-gray-400 mb-4" />
         <h2 className="text-xl font-semibold text-gray-700">No Products Found</h2>
-        <p className="text-gray-500 mt-2">Try adjusting your filters or check back later.</p>
+        <p className="text-muted-foreground mt-2">Try adjusting your filters or check back later.</p>
       </div>
     )
   }

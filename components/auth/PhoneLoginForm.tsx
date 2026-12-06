@@ -61,7 +61,7 @@ export default function PhoneLoginForm({ nextStep }: { nextStep: Function }) {
           <div className=" w-full flex items-stretch gap-3">
             <div
               aria-hidden="true"
-              className="flex w-[60px] shrink-0 items-center justify-center rounded-md border bg-muted text-sm text-foreground text-[#CACACA]"
+              className="flex w-[64px] shrink-0 items-center justify-center rounded-xl border-[1.5px] border-gold-200 bg-white text-sm font-semibold text-ink"
             >
               +91
             </div>
@@ -72,7 +72,7 @@ export default function PhoneLoginForm({ nextStep }: { nextStep: Function }) {
               inputMode="numeric"
               value={field.value}
               onChange={(e) => field.onChange(e.target.value.replace(/\D/g, "").slice(0, 10))}
-              className="!p-4 w-full placeholder:text-[#CACACA] "
+              className="!p-4 w-full !rounded-xl !border-[1.5px] !border-gold-200 focus:!border-brand bg-white placeholder:text-[#CACACA] "
             />
 
           </div>
@@ -86,12 +86,12 @@ export default function PhoneLoginForm({ nextStep }: { nextStep: Function }) {
 
           />
 
-          <p className="flex text-sm font-nunito whitespace-nowrap flex-wrap gap-1 text-[#727272]  ">I accept that I have read & understood{"  "}
-            <a href="/privacy-policy" target="_blank" className="text-blue-600 underline underline-offset-2">
+          <p className="flex text-sm font-nunito whitespace-nowrap flex-wrap gap-1 text-muted-foreground  ">I accept that I have read & understood{"  "}
+            <a href="/privacy-policy" target="_blank" className="text-brand font-semibold underline underline-offset-2">
               Privacy Policy
             </a>{" "}
             and{" "}
-            <a href="/terms-and-conditions" target="_blank" className="text-blue-600 underline underline-offset-2">
+            <a href="/terms-and-conditions" target="_blank" className="text-brand font-semibold underline underline-offset-2">
               Terms & Conditions.
             </a>
           </p>

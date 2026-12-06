@@ -28,21 +28,21 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
       code: "KITTYFREE12",
       title: "Free Investment",
       description: "12 Month investment free",
-      bgColor: "bg-green-500",
+      bgColor: "bg-wine-light",
       textColor: "text-white",
     },
     {
       code: "KITTYSAVE30",
       title: "Super Saver",
       description: "30% off on making charges",
-      bgColor: "bg-blue-500",
+      bgColor: "bg-brand",
       textColor: "text-white",
     },
     {
       code: "KITTYSAVE20",
       title: "Quick Save",
       description: "20% off on making charges",
-      bgColor: "bg-purple-500",
+      bgColor: "bg-gold-700",
       textColor: "text-white",
     },
   ]
@@ -64,8 +64,8 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
       <div className="bg-white rounded-xl max-w-md w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex flex-col border-b pb-2">
-          <h2 className="text-xl font-medium text-gray-900 font-nunito">My Coupons</h2>
-          <p className="text-sm text-gray-600">Apply coupon codes for discounts</p>
+          <h2 className="text-xl font-medium text-ink font-nunito">My Coupons</h2>
+          <p className="text-sm text-muted-foreground">Apply coupon codes for discounts</p>
         </div>
 
         {/* Coupon Cards */}

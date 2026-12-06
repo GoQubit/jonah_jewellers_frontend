@@ -37,36 +37,37 @@ export default function ProductInfo({
       {/* Product Title & Price */}
       <div>
         <div className="mb-2 md:mb-6">
-          <h1 className="text-xl md:text-2xl font-medium text-gray-900 mb-2">{name}</h1>
-          <p className=" text-sm md:text-base font-besley text-brand">
+          <p className="jj-eyebrow text-brand mb-1">{productCategory}</p>
+          <h1 className="text-2xl md:text-3xl font-besley font-semibold text-ink mb-2">{name}</h1>
+          <p className=" text-sm md:text-base font-nunito text-muted-foreground">
             {metalQualityStr} {metalDetails?.grossWeight} Gram
           </p>
         </div>
 
         <div className="flex items-center gap-3 font-besley">
-          <span className="text-xl md:text-3xl font-medium text-gray-900">₹ {price}</span>
+          <span className="text-2xl md:text-3xl font-semibold text-brand">₹ {price}</span>
         </div>
       </div>
 
       {/* Ring Size Dropdown — only if hasRingSize is true */}
       {
         hasRingSize && (
-          <div className="mt-2 md:mt-4 flex gap-1 items-center">
-            <label className="block text-sm font-medium text-gray-800 mb-2">
-              Ring Size
+          <div className="mt-2 md:mt-4">
+            <label className="block text-sm font-semibold text-ink mb-3">
+              Select ring size
             </label>
-            <select
-              value={ringSize}
-              onChange={(e) => setRingSize(e.target.value)}
-              className="border border-gray-300 rounded-lg px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#e19924]"
-            >
-              <option value="">Select Size</option>
+            <div className="flex gap-2 overflow-x-auto pb-1">
               {ringSizes.map((size) => (
-                <option key={size} value={size}>
+                <button
+                  type="button"
+                  key={size}
+                  onClick={() => setRingSize(String(size))}
+                  className={`jj-chip shrink-0 min-w-[44px] ${String(ringSize) === String(size) ? "jj-chip-active" : ""}`}
+                >
                   {size}
-                </option>
+                </button>
               ))}
-            </select>
+            </div>
           </div>
         )}
 
@@ -74,7 +75,7 @@ export default function ProductInfo({
 
         {/* Delivery Section */}
         {/* <div className="mt-4 md:mt-12 max-w-[400px]">
-          <h3 className="font-medium text-xl font-barlow text-gray-900 mb-2">
+          <h3 className="font-medium text-xl font-barlow text-ink mb-2">
             Estimated Delivery Time
           </h3>
           <div className="flex">
@@ -94,18 +95,24 @@ export default function ProductInfo({
 
         {/* Add to Cart */}
         <div className="mt-6">
-          <Button
-            onClick={() => addToCartHandler?.(ringSize)} // 👈 pass ring size
-            variant="brand-solid"
-            className="!w-[200px] text-base md:text-lg font-medium bg-[#e19924] !py-3"
+          {/* On mobile the action sits in a sticky bar at the bottom, like the app design */}
+          <div
+            className="fixed md:static bottom-0 left-0 right-0 z-30 bg-cream/95 md:bg-transparent backdrop-blur md:backdrop-blur-0 border-t md:border-0 border-gold-200 px-4 pt-3 md:p-0"
+            style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}
           >
-            Add To Cart
-          </Button>
+            <Button
+              onClick={() => addToCartHandler?.(ringSize)} // 👈 pass ring size
+              variant="brand-solid"
+              className="!w-full md:!w-[240px] text-base md:text-lg !py-3.5"
+            >
+              Add To Cart
+            </Button>
+          </div>
 
 
-          <p className="text-lg font-nunito text-gray-600 mt-4">
+          <p className="text-sm md:text-base font-nunito text-muted-foreground mt-4">
             Any Questions? Please feel free to reach us at{" "}
-            <span className="text-blue-600">1800413006</span>
+            <span className="text-brand font-semibold">1800413006</span>
           </p>
         </div>
       </div>

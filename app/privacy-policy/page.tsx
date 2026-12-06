@@ -4,8 +4,8 @@ import React from "react"
 
 const PrivacyPolicyPage = () => {
   return (
-    <div className="wrapper bg-white text-gray-800 px-6 py-12 leading-relaxed">
-      <h1 className="text-3xl font-bold text-center mb-8 text-gray-900">
+    <div className="wrapper bg-white text-ink px-6 py-12 leading-relaxed">
+      <h1 className="text-3xl font-bold text-center mb-8 text-ink">
         Privacy Policy
       </h1>
 
@@ -77,7 +77,7 @@ const PrivacyPolicyPage = () => {
           completely secure. Please contact us immediately at{" "}
           <a
             href="mailto:support@jonahjewels.com"
-            className="text-blue-600 underline"
+            className="text-brand underline"
           >
             support@jonahjewels.com
           </a>{" "}
@@ -93,7 +93,7 @@ const PrivacyPolicyPage = () => {
           consent. To exercise these rights, contact us at{" "}
           <a
             href="mailto:support@jonahjewels.com"
-            className="text-blue-600 underline"
+            className="text-brand underline"
           >
             support@jonahjewels.com
           </a>.
@@ -157,7 +157,7 @@ const PrivacyPolicyPage = () => {
           📧{" "}
           <a
             href="mailto:support@jonahjewels.com"
-            className="text-blue-600 underline"
+            className="text-brand underline"
           >
             support@jonahjewels.com
           </a>

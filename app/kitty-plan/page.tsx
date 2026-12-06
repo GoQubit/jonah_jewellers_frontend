@@ -7,7 +7,7 @@ import PlanSelection from '@/components/KittyPlans/PlanSelection'
 
 const page = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-pink-50 to-pink-100">
+    <div className="min-h-screen bg-cream">
       <HeroSection />
       <PlanSelection />
       <BenefitsSection />

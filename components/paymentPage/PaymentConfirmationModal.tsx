@@ -90,7 +90,7 @@ export function PaymentConfirmationModal({ amount, onConfirm, onCancel }: Paymen
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-2">
           <MdOutlinePayments size={20} />
-          <h2 className="text-xl font-semibold text-gray-900">Confirm Your Payment</h2>
+          <h2 className="text-xl font-semibold text-ink">Confirm Your Payment</h2>
         </div>
       </div>
 
@@ -118,13 +118,13 @@ export function PaymentConfirmationModal({ amount, onConfirm, onCancel }: Paymen
         <label htmlFor="attachment">Upload Image*</label>
         <div
           onClick={!file ? handleUploadClick : undefined}
-          className={`border-2 border-dashed border-gray-200 rounded-lg p-2 mb-4 flex flex-col items-center justify-center cursor-pointer ${!file ? "hover:bg-gray-50" : "hidden"}`}
+          className={`border-2 border-dashed border-gold-100 rounded-lg p-2 mb-4 flex flex-col items-center justify-center cursor-pointer ${!file ? "hover:bg-cream" : "hidden"}`}
         >
           <div className="bg-gray-100 p-2 rounded-full mb-3">
             <AiOutlineCloudUpload size={20} />
           </div>
           <p className="text-logo text-sm font-medium mb-1">Click to upload</p>
-          <p className="text-gray-500 text-xs">Only image files are accepted</p>
+          <p className="text-muted-foreground text-xs">Only image files are accepted</p>
           <input
             type="file"
             ref={fileInputRef}
@@ -137,19 +137,19 @@ export function PaymentConfirmationModal({ amount, onConfirm, onCancel }: Paymen
 
       {/* File preview */}
       {file && (
-        <div className="border border-gray-200 rounded-lg p-3 mb-4 flex items-center justify-between">
+        <div className="border border-gold-100 rounded-lg p-3 mb-4 flex items-center justify-between">
           <div className="flex items-center">
-            <div className="bg-blue-100 p-2 rounded mr-3">
+            <div className="bg-gold-100 p-2 rounded-lg mr-3">
               <div className="bg-yellow-300 w-8 h-8 flex items-center justify-center rounded">
                 <span className="text-xs font-bold bg-blue-600 text-white px-1 rounded">IMG</span>
               </div>
             </div>
             <div className="max-w-[160px]">
               <p className="font-medium truncate">{file.name}</p>
-              <p className="text-gray-500 text-sm">{file.size}</p>
+              <p className="text-muted-foreground text-sm">{file.size}</p>
             </div>
           </div>
-          <button onClick={handleRemoveFile} className="text-gray-400 hover:text-gray-600">
+          <button onClick={handleRemoveFile} className="text-gray-400 hover:text-muted-foreground">
             <IoClose size={20} />
           </button>
         </div>
@@ -158,7 +158,7 @@ export function PaymentConfirmationModal({ amount, onConfirm, onCancel }: Paymen
       <div className="flex gap-3">
         <button
           onClick={onCancel}
-          className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+          className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-cream transition-colors"
           disabled={isUploading}
         >
           Cancel

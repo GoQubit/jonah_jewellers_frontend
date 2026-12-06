@@ -57,7 +57,7 @@ const CategorySection = () => {
                   circle instead of spilling out over the rest of the row. If the
                   photo fails to load we just hide the broken-image icon and leave
                   the grey circle as a graceful placeholder. */}
-              <div className='w-[120px] h-[120px] md:w-[190px] md:h-[190px] rounded-full overflow-hidden bg-gray-100 shrink-0 '>
+              <div className='w-[120px] h-[120px] md:w-[190px] md:h-[190px] rounded-full overflow-hidden bg-gold-100 ring-2 ring-gold-300 ring-offset-2 ring-offset-cream shrink-0 '>
                 <img
                   src={subCategory.photo}
                   alt={`${subCategory.name} category`}
@@ -67,13 +67,13 @@ const CategorySection = () => {
                   }}
                 />
               </div>
-              <span className='text-center font-medium text-lg md:text-[22px] font-besley '>{subCategory.name}</span>
+              <span className='text-center font-semibold text-base md:text-[22px] font-besley text-ink '>{subCategory.name}</span>
             </div>
           ))
         }
       </div>
 
-      <div className='w-full text-center font-besley mt-6 md:mt-12 text-[#757575] '>
+      <div className='w-full text-center font-besley mt-6 md:mt-12 text-brand '>
         <Link href={'/shop/jewellery'}
           className=' flex gap-1 items-center justify-center font-medium text-lg md:text-[22px] hover:underline hover:text-brand cursor-pointer smooth  '
         >

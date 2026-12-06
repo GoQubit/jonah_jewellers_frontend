@@ -33,7 +33,7 @@ export function GoldDashboardTabs({ onWithdrawalRequest, goldWalletInfo, refresh
       className="w-full"
     >
       <div className="flex flex-wrap items-center justify-between mb-6 mt-6">
-        <h2 className="order-2 md:order-1 text-xl font-medium text-gray-900 flex items-center gap-2 font-nunito">
+        <h2 className="order-2 md:order-1 text-xl font-medium text-ink flex items-center gap-2 font-nunito">
           <PiCalculator size={20} />
           {activeTab === "investments" && "My Gold Investments"}
           {activeTab === "withdrawal" && "Withdrawal Request"}

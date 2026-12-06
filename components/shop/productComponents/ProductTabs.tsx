@@ -53,7 +53,7 @@ export default function ProductTabs({ metalDetails, description, priceBreakup, p
                 <div className=" flex justify-between items-center cursor-pointer"
                   onClick={() => setActiveDetailsTab("metal")}
                 >
-                  <span className="text-lg font-nunito flex items-center gap-3 "><AiFillGold color="#e8a83e" />
+                  <span className="text-lg font-nunito flex items-center gap-3 "><AiFillGold color="#A8741F" />
                     Metal Details</span>
                   <IoChevronDown color="gray" className={` ${activeDetailsTab === 'metal' ? 'rotate-180' : ''} `} />
                 </div>
@@ -69,7 +69,7 @@ export default function ProductTabs({ metalDetails, description, priceBreakup, p
                 <div className=" flex justify-between items-center cursor-pointer"
                   onClick={() => setActiveDetailsTab("description")}
                 >
-                  <span className="text-lg font-nunito flex items-center gap-3 "><AiFillGold color="#e8a83e" />
+                  <span className="text-lg font-nunito flex items-center gap-3 "><AiFillGold color="#A8741F" />
                     Description</span>
                   <IoChevronDown color="gray" className={` ${activeDetailsTab === 'description' ? 'rotate-180' : ''} `} />
                 </div>
@@ -87,7 +87,7 @@ export default function ProductTabs({ metalDetails, description, priceBreakup, p
             <div className="border rounded-lg overflow-hidden font-nunito">
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-gray-50 ">
+                  <TableRow className="bg-cream ">
                     <TableHead className=" ">Product Details</TableHead>
                     <TableHead className=" ">Rate</TableHead>
                     <TableHead className=" ">Weight</TableHead>
@@ -99,14 +99,14 @@ export default function ProductTabs({ metalDetails, description, priceBreakup, p
                   {priceBreakup.map((item, index) => (
                     <TableRow
                       key={index}
-                      className={item.item === "Grand Total" ? "bg-gray-50 font-medium border-t-2" : ""}
+                      className={item.item === "Grand Total" ? "bg-cream font-medium border-t-2" : ""}
                     >
                       <TableCell className={item.item === "Grand Total" ? "font-bold" : "font-medium"}>
                         {item.item}
                       </TableCell>
-                      <TableCell className="text-gray-600">{item.rate}</TableCell>
-                      <TableCell className="text-gray-600">{item.weight}</TableCell>
-                      <TableCell className="text-gray-600"> - </TableCell>
+                      <TableCell className="text-muted-foreground">{item.rate}</TableCell>
+                      <TableCell className="text-muted-foreground">{item.weight}</TableCell>
+                      <TableCell className="text-muted-foreground"> - </TableCell>
                       <TableCell
                         className={`text-right ${item.item === "Grand Total" ? "font-bold text-lg" : "font-medium"}`}
                       >

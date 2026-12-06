@@ -27,12 +27,12 @@ export function AmountSelector({ monthlyAmount, setMonthlyAmount }: AmountSelect
 
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-900 mb-2">
+      <label className="block text-sm font-medium text-ink mb-2">
         Monthly Kitty Account*
       </label>
 
       <div className="relative mb-4 font-nunito">
-        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
+        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">
           ₹
         </span>
         <input
@@ -44,12 +44,12 @@ export function AmountSelector({ monthlyAmount, setMonthlyAmount }: AmountSelect
         />
       </div>
 
-      <p className="text-sm text-gray-500 mb-4 font-nunito">
+      <p className="text-sm text-muted-foreground mb-4 font-nunito">
         *Minimum investment: ₹2000 per month
       </p>
 
       <div>
-        <p className="text-sm text-[#818181] mb-2 font-nunito">
+        <p className="text-sm text-muted-foreground mb-2 font-nunito">
           Quick select popular amounts:
         </p>
         <div className="flex gap-2 md:gap-4">

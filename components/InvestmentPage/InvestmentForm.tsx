@@ -80,7 +80,7 @@ export function InvestmentForm() {
       <div className="max-w-2xl mx-auto">
         <div className="shadow-xl bg-white/80 backdrop-blur-sm p-6 rounded-md border">
           <div className="pb-6">
-            <div className="flex items-center gap-2 text-lg font-medium font-nunito text-gray-800">
+            <div className="flex items-center gap-2 text-lg font-medium font-nunito text-ink">
               <AiFillGold size={20} className="text-brand" /> Invest in Gold
             </div>
           </div>
@@ -100,19 +100,19 @@ export function InvestmentForm() {
                 className="w-full text-lg py-3"
                 min="10000"
               />
-              <p className="text-sm text-gray-500 mt-1">*Minimum investment: ₹10,000 per month</p>
+              <p className="text-sm text-muted-foreground mt-1">*Minimum investment: ₹10,000 per month</p>
             </div>
 
             {/* Gold Quantity */}
             <div className="bg-amber-50 p-4 rounded-lg">
-              <p className="text-lg font-medium text-[#818181] font-nunito">
+              <p className="text-lg font-medium text-muted-foreground font-nunito">
                 Gold Quantity: <span className="text-brand">{goldQuantity.toFixed(3)} Gram</span>
               </p>
             </div>
 
             {/* Quick amounts */}
             <div>
-              <p className="text-sm font-medium text-[#818181] mb-3">Quick select popular amounts:</p>
+              <p className="text-sm font-medium text-muted-foreground mb-3">Quick select popular amounts:</p>
               <div className="flex gap-3 flex-wrap">
                 {quickAmounts.map((amount) => (
                   <button
@@ -155,7 +155,7 @@ export function InvestmentForm() {
       {/* ✅ Modal */}
       <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)}>
         <div className="text-center p-4">
-          <p className="text-lg font-semibold text-gray-800">{modalMessage}</p>
+          <p className="text-lg font-semibold text-ink">{modalMessage}</p>
           <div className="mt-4">
             {modalMessage.includes("log in") ? (
               <Button

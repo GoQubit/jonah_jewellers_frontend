@@ -22,8 +22,8 @@ export function TransactionHistoryTab() {
                   <div className="w-6 h-6 bg-amber-500 rounded-sm"></div>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">{transaction.title}</h3>
-                  <p className="text-sm text-gray-500">{transaction.date}</p>
+                  <h3 className="font-semibold text-ink">{transaction.title}</h3>
+                  <p className="text-sm text-muted-foreground">{transaction.date}</p>
                 </div>
               </div>
               <div className="text-right">

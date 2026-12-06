@@ -38,7 +38,7 @@ const JewelleryAssuranceSection = () => {
         {/* Content overlay */}
         <div className='relative w-full p-4 py-16  md:p-12 md:px-16 z-10 flex flex-col justify-center'>
           <div className='flex flex-col justify-center items-center'>
-            <h2 className="text-2xl 500:text-3xl md:text-[44px] !font-besley text-black mb-3 tracking-wide text-center font-medium">
+            <h2 className="text-2xl 500:text-3xl md:text-[44px] !font-besley text-ink mb-3 tracking-wide text-center font-medium">
               JONAH Jewellery Assurance
             </h2>
             {/* Subtitle */}

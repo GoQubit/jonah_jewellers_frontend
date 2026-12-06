@@ -46,14 +46,17 @@ const NewestProductSection = () => {
   if (!products.length) return null;
 
   return (
-    <section className="py-10">
+    <section className="py-2 md:py-10">
       <div className="wrapper">
         {/* 🔹 Header */}
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl md:text-3xl font-semibold">Latest Jewellery</h2>
+          <div>
+            <span className="jj-eyebrow text-brand">Just in</span>
+            <h2 className="text-xl md:text-3xl font-semibold text-ink">Latest Jewellery</h2>
+          </div>
           <Link
             href="/shop/jewellery"
-            className="text-logo font-medium hover:underline"
+            className="text-brand text-sm font-semibold hover:underline"
           >
             View All
           </Link>
@@ -62,7 +65,7 @@ const NewestProductSection = () => {
         {/* 🔹 Horizontal Scroll */}
         <div className="flex gap-4 md:gap-6 overflow-x-auto scrollbar-hide pb-2">
           {products.map((product) => (
-            <div key={product._id} className="min-w-[300px]">
+            <div key={product._id} className="min-w-[230px] md:min-w-[300px]">
               <ProductCard
                 id={product._id}
                 name={product.name}

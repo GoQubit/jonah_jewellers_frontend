@@ -19,7 +19,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, isShowCloseBtn = true, c
         {isShowCloseBtn &&
           <button
             onClick={onClose}
-            className="absolute -top-10 left-1/2 transform -translate-x-1/2 text-gray-500 hover:text-gray-700 bg-white rounded-full p-1 "
+            className="absolute -top-10 left-1/2 transform -translate-x-1/2 text-muted-foreground hover:text-gray-700 bg-white rounded-full p-1 "
           >
             <IoClose size={20} />
           </button>

@@ -7,7 +7,7 @@ import { useState } from "react";
 import { Sidebar } from "../layout/Sidebar";
 import Link from "next/link";
 import useIsAuth from "@/hooks/useIsAuth";
-import { FaHamburger } from "react-icons/fa";
+import { HiOutlineBars3 } from "react-icons/hi2";
 
 interface PageHeaderProps {
   title: string;
@@ -22,16 +22,18 @@ export const CustomPageHeader = ({ title, onMenuClick }: PageHeaderProps) => {
 
 
   return (
-    <header className=" w-full border-b bg-white flex items-center justify-between px-4 py-3">
+    <header className=" w-full bg-cream/95 backdrop-blur border-b border-gold-200/70 flex items-center justify-between px-4 py-3 sticky top-0 z-30">
       <div className=" wrapper w-full flex items-center justify-between ">
 
         {/* Back Button */}
         <button
           onClick={() => router.back()}
-          className="flex items-center gap-2 text-gray-900 font-medium hover:text-black transition"
+          className="flex items-center gap-3 text-ink font-semibold transition"
         >
-          <IoArrowBackOutline className="text-xl" />
-          <span>{title}</span>
+          <span className="w-9 h-9 rounded-full bg-white shadow-soft grid place-items-center">
+            <IoArrowBackOutline className="text-lg" />
+          </span>
+          <span className="font-besley text-lg">{title}</span>
         </button>
 
         {/* Menu / Sidebar Button */}
@@ -39,12 +41,12 @@ export const CustomPageHeader = ({ title, onMenuClick }: PageHeaderProps) => {
           isAuth ?
             <button
               onClick={() => setIsSidebarOpen(true)}
-              className="p-2 rounded-md hover:bg-gray-100 transition"
+              className="w-9 h-9 rounded-full bg-white shadow-soft grid place-items-center transition"
             >
-              <FaHamburger className="text-xl text-gray-900" />
+              <HiOutlineBars3 className="text-lg text-ink" />
             </button>
             : pathname !== '/login' ?
-              <Link href={'/login'} >
+              <Link href={'/login'} className="text-brand font-semibold text-sm">
                 Login
               </Link> : ''
         }
