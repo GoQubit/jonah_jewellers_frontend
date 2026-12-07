@@ -152,9 +152,11 @@ export default function FilterSection() {
   ].filter(Boolean) as { key: string; label: string; clear: () => void }[]
 
   return (
-    <div className="wrapper relative z-10 mt-6">
+    // Same gap (20px) between banner -> metal pills -> filter card.
+    <div className="pt-5 relative z-10">
+    <div className="wrapper">
       {/* Shop by metal: quick pills */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-2 px-1 -mx-1 -my-1">
         {categoryOptions.map((opt) => {
           const active = (category || "") === opt.value
           return (
@@ -163,7 +165,7 @@ export default function FilterSection() {
               onClick={() => dispatch(setCategory(opt.value))}
               className={`shrink-0 flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 ${
                 active
-                  ? "bg-gradient-wine text-white shadow-[0_8px_20px_-8px_rgba(58,11,22,0.6)]"
+                  ? "bg-gradient-wine text-white shadow-[0_2px_8px_-2px_rgba(58,11,22,0.25)]"
                   : "bg-white text-ink border border-gold-100 shadow-soft hover:border-gold-300"
               }`}
             >
@@ -181,7 +183,7 @@ export default function FilterSection() {
         })}
       </div>
 
-      <div className="mt-4 rounded-3xl bg-white/70 border border-gold-100 p-3 md:p-4 shadow-soft">
+      <div className="mt-5 rounded-3xl bg-white/70 border border-gold-100 p-3 md:p-4 shadow-soft">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div className="flex items-center gap-3 overflow-x-auto no-scrollbar pb-1 md:pb-0">
             <span className="hidden md:flex items-center gap-1.5 text-sm font-semibold text-brand shrink-0">
@@ -245,6 +247,7 @@ export default function FilterSection() {
           </div>
         )}
       </div>
+    </div>
     </div>
   )
 }
