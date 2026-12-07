@@ -125,7 +125,10 @@ export default function Footer() {
 
           {/* Bottom Section */}
           <div className="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center">
-            <p className="text-white/60 text-sm mb-4 md:mb-0">© 2025 Jonah Jewels . All Rights Reserved.</p>
+            {/* Year updates automatically; suppressHydrationWarning covers a page cached across New Year */}
+            <p className="text-white/60 text-sm mb-4 md:mb-0" suppressHydrationWarning>
+              © {new Date().getFullYear()} Jonah Jewels. All Rights Reserved.
+            </p>
 
             <div className="flex gap-4">
               <a href="#" className="text-white/60 hover:text-white transition-colors">
