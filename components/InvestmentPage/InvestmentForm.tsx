@@ -76,7 +76,7 @@ export function InvestmentForm() {
   const isValidAmount = investmentAmount && Number.parseFloat(investmentAmount) >= 10000;
 
   return (
-    <section id="investment-form" className="py-12 md:py-16 px-4 scroll-mt-28">
+    <section id="investment-form" className="pt-5 pb-12 md:py-16 px-4 scroll-mt-28">
       <div className="max-w-2xl mx-auto">
         <div className="jj-card border border-gold-100 p-5 md:p-6">
           <div className="pb-6">

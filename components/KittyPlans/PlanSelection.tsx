@@ -95,7 +95,7 @@ export default function PlanSelection() {
   };
 
   return (
-    <section id="kitty-plans" className="px-4 md:px-6 py-12 md:py-16 scroll-mt-28">
+    <section id="kitty-plans" className="px-4 md:px-6 pt-8 pb-12 md:py-16 scroll-mt-28">
       <div className="wrapper">
         <div className="text-center mb-10 md:mb-12">
           <p className="jj-eyebrow text-brand">Kitty plans</p>

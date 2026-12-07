@@ -40,7 +40,7 @@ export default function PageHero({
     <section className="pt-4 md:pt-6">
       <div className="wrapper">
         <div
-          className={`relative overflow-hidden rounded-3xl px-6 py-10 md:px-14 md:py-14 ${
+          className={`relative overflow-hidden rounded-3xl px-5 py-6 md:px-14 md:py-14 ${
             wine
               ? "bg-gradient-wine text-white shadow-[0_24px_50px_-24px_rgba(58,11,22,0.6)]"
               : "bg-gradient-gold text-ink shadow-[0_24px_50px_-24px_rgba(168,116,31,0.6)]"
@@ -54,30 +54,30 @@ export default function PageHero({
           />
           <div
             aria-hidden="true"
-            className={`absolute -left-20 -bottom-28 w-72 h-72 rounded-full ${wine ? "bg-gold-300/10" : "bg-white/25"}`}
+            className={`hidden md:block absolute -left-20 -bottom-28 w-72 h-72 rounded-full ${wine ? "bg-gold-300/10" : "bg-white/25"}`}
           />
 
-          <div className={`relative flex flex-col ${aside ? "lg:flex-row lg:items-center lg:justify-between" : "items-center text-center"} gap-8 md:gap-10`}>
-            <div className={`${aside ? "lg:max-w-[560px] text-center lg:text-left" : "max-w-3xl"} jj-fade-up`}>
+          <div className={`relative flex flex-col ${aside ? "lg:flex-row lg:items-center lg:justify-between" : "items-center text-center"} gap-6 md:gap-10`}>
+            <div className={`w-full min-w-0 ${aside ? "lg:max-w-[560px] text-center lg:text-left" : "max-w-3xl"} jj-fade-up`}>
               <p className={`jj-eyebrow ${wine ? "text-gold-300" : "text-wine/80"}`}>{eyebrow}</p>
-              <h1 className={`mt-3 font-besley font-semibold text-[28px] leading-tight md:text-[44px] ${wine ? "!text-white" : "!text-ink"}`}>
+              <h1 className={`mt-2 md:mt-3 font-besley font-semibold text-[22px] leading-snug md:text-[44px] md:leading-tight ${wine ? "!text-white" : "!text-ink"}`}>
                 {title}
                 {highlight && (
-                  <span className={`block mt-1 font-besley font-semibold ${wine ? "text-gold-300" : "text-wine"}`}>{highlight}</span>
+                  <span className={`block md:mt-1 font-besley font-semibold ${wine ? "text-gold-300" : "text-wine"}`}>{highlight}</span>
                 )}
               </h1>
               {description && (
-                <p className={`mt-4 text-sm md:text-lg leading-relaxed font-nunito ${wine ? "text-white/75" : "text-ink/75"}`}>
+                <p className={`mt-2 md:mt-4 text-[13px] md:text-lg leading-relaxed font-nunito line-clamp-2 md:line-clamp-none ${wine ? "text-white/75" : "text-ink/75"}`}>
                   {description}
                 </p>
               )}
 
               {chips.length > 0 && (
-                <div className={`mt-6 flex flex-wrap gap-2 ${aside ? "justify-center lg:justify-start" : "justify-center"}`}>
+                <div className={`mt-4 md:mt-6 -mx-5 px-5 md:mx-0 md:px-0 flex flex-nowrap md:flex-wrap gap-2 overflow-x-auto no-scrollbar ${aside ? "justify-start md:justify-center lg:justify-start" : "justify-start md:justify-center"}`}>
                   {chips.map((c, i) => (
                     <span
                       key={i}
-                      className={`flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs md:text-sm font-semibold ${
+                      className={`shrink-0 whitespace-nowrap flex items-center gap-2 rounded-full px-3 py-1.5 md:px-3.5 text-xs md:text-sm font-semibold ${
                         wine ? "bg-white/10 text-white ring-1 ring-white/15" : "bg-white/40 text-ink ring-1 ring-white/50"
                       }`}
                     >
@@ -91,7 +91,7 @@ export default function PageHero({
               {ctaLabel && (
                 <button
                   onClick={scroll}
-                  className={`mt-8 inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm md:text-base font-semibold transition-all duration-300 hover:gap-3 active:scale-[0.98] ${
+                  className={`mt-8 hidden md:inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm md:text-base font-semibold transition-all duration-300 hover:gap-3 active:scale-[0.98] ${
                     wine
                       ? "bg-gradient-gold text-wine shadow-[0_10px_24px_-10px_rgba(201,151,58,0.9)]"
                       : "bg-wine text-white shadow-[0_10px_24px_-10px_rgba(58,11,22,0.8)]"
@@ -102,7 +102,8 @@ export default function PageHero({
               )}
             </div>
 
-            {aside && <div className="relative shrink-0 flex justify-center jj-fade-up" style={{ animationDelay: "120ms" }}>{aside}</div>}
+            {/* the picture is hidden on phones so the form below stays in view */}
+            {aside && <div className="relative shrink-0 hidden md:flex justify-center jj-fade-up" style={{ animationDelay: "120ms" }}>{aside}</div>}
           </div>
         </div>
       </div>

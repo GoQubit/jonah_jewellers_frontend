@@ -13,6 +13,7 @@ export default function HeroSection() {
       highlight="Investment Plan"
       description={<>Pay 11 instalments and enjoy 100% savings on the 12th month. ( हर महीने बचत, गहनों का सपना पूरा )</>}
       chips={[
+        { icon: <span className="font-besley font-bold">11+1</span>, label: "Months plan" },
         { icon: <LuCalendarCheck />, label: "Pay monthly" },
         { icon: <FaGift />, label: "12th month on us" },
         { icon: <RiWallet3Line />, label: "Redeem for jewellery" },
