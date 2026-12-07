@@ -279,3 +279,16 @@ body::-webkit-scrollbar {
     @apply font-besley font-semibold text-lg md:text-2xl text-ink;
   }
 }
+
+/* Staggered fade-up used inside opening panels (e.g. product Jewellery Details) */
+@keyframes jj-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.jj-fade-up {
+  opacity: 0;
+  animation: jj-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jj-fade-up { animation: none; opacity: 1; }
+}
