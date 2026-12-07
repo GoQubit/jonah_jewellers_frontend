@@ -4,9 +4,9 @@ import { WhyBuyGoldSection } from "@/components/BuyGoldPage/WhyBuyGoldSection";
 
 export default function BuyGoldPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-amber-50 to-white">
+    <main className="min-h-screen bg-cream">
       <BuyGoldHeroSection />
-      <section id="buy-gold-form" className="py-16 px-4 bg-white">
+      <section id="buy-gold-form" className="py-12 md:py-16 px-4 scroll-mt-28">
         <div className="max-w-2xl mx-auto">
           <BuyGoldForm />
         </div>

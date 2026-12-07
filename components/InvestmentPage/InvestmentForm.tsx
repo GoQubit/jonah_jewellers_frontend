@@ -76,11 +76,11 @@ export function InvestmentForm() {
   const isValidAmount = investmentAmount && Number.parseFloat(investmentAmount) >= 10000;
 
   return (
-    <section id="investment-form" className="py-16 px-4 bg-white">
+    <section id="investment-form" className="py-12 md:py-16 px-4 scroll-mt-28">
       <div className="max-w-2xl mx-auto">
-        <div className="shadow-xl bg-white/80 backdrop-blur-sm p-6 rounded-md border">
+        <div className="jj-card border border-gold-100 p-5 md:p-6">
           <div className="pb-6">
-            <div className="flex items-center gap-2 text-lg font-medium font-nunito text-ink">
+            <div className="flex items-center gap-2 text-lg font-semibold font-besley text-ink">
               <AiFillGold size={20} className="text-brand" /> Invest in Gold
             </div>
           </div>
@@ -88,7 +88,7 @@ export function InvestmentForm() {
           <div className="space-y-6">
             {/* Investment input */}
             <div>
-              <label htmlFor="investment-amount" className="block text-sm font-semibold text-gray-700 mb-2">
+              <label htmlFor="investment-amount" className="block text-sm font-semibold text-ink mb-2">
                 Investment Amount*
               </label>
               <Input
@@ -104,7 +104,7 @@ export function InvestmentForm() {
             </div>
 
             {/* Gold Quantity */}
-            <div className="bg-amber-50 p-4 rounded-lg">
+            <div className="bg-gold-50 border border-gold-200 p-4 rounded-2xl">
               <p className="text-lg font-medium text-muted-foreground font-nunito">
                 Gold Quantity: <span className="text-brand">{goldQuantity.toFixed(3)} Gram</span>
               </p>
@@ -118,7 +118,7 @@ export function InvestmentForm() {
                   <button
                     key={amount}
                     onClick={() => handleQuickSelect(amount)}
-                    className={`px-6 py-2 rounded-lg text-sm transition-colors font-nunito ${+investmentAmount === amount
+                    className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors font-nunito ${+investmentAmount === amount
                       ? "bg-ink text-white shadow-soft"
                       : "bg-white text-ink shadow-soft hover:bg-gold-50"
                       }`}
@@ -144,7 +144,7 @@ export function InvestmentForm() {
           </div>
         </div>
 
-        <div className="rounded-lg mt-2">
+        <div className="mt-4 rounded-2xl border border-wine/15 bg-wine/5 px-4 py-3">
           <p className="text-red-600 font-medium text-sm">*Limited Time Opportunity!</p>
           <p className="text-red-600 text-sm">
             Gold prices are surging. Analysts predict 20%+ growth in next 12 months. Lock in today's rate!

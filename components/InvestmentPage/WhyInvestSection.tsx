@@ -15,54 +15,54 @@ const features = [
     title: "Investment in Gold",
     subtitle: "Secure Asset",
     description: "Your money goes directly into physical gold",
-    bgColor: "bg-brand",
-    iconColor: "text-white",
+    bgColor: "bg-gradient-gold shadow-[0_10px_24px_-10px_rgba(201,151,58,0.9)]",
+    iconColor: "text-wine",
   },
   {
     icon: FaMoneyBillTrendUp,
     title: "Profit on Sales",
     subtitle: "Earn Returns",
     description: "Every time the gold product is sold, you receive a profit share.",
-    bgColor: "bg-brand",
-    iconColor: "text-white",
+    bgColor: "bg-gradient-gold shadow-[0_10px_24px_-10px_rgba(201,151,58,0.9)]",
+    iconColor: "text-wine",
   },
   {
     icon: VscWorkspaceTrusted,
     title: "Trusted Model",
     subtitle: "Transparent Process",
     description: "Clear, trackable, and reliable investment plans.",
-    bgColor: "bg-brand",
-    iconColor: "text-white",
+    bgColor: "bg-gradient-gold shadow-[0_10px_24px_-10px_rgba(201,151,58,0.9)]",
+    iconColor: "text-wine",
   },
   {
     icon: BsFillShieldLockFill,
     title: "100% Safe",
     subtitle: "Secure Investment",
     description: "Backed by physical gold",
-    bgColor: "bg-brand",
-    iconColor: "text-white",
+    bgColor: "bg-gradient-gold shadow-[0_10px_24px_-10px_rgba(201,151,58,0.9)]",
+    iconColor: "text-wine",
   },
   {
     icon: FaArrowTrendUp,
     title: "Guaranteed",
     subtitle: "Fixed Profit",
     description: "As per our investment plans",
-    bgColor: "bg-brand",
-    iconColor: "text-white",
+    bgColor: "bg-gradient-gold shadow-[0_10px_24px_-10px_rgba(201,151,58,0.9)]",
+    iconColor: "text-wine",
   },
   {
     icon: MdLockClock,
     title: "6 Months",
     subtitle: "Lock-in Period",
     description: "Minimum investment duration",
-    bgColor: "bg-brand",
-    iconColor: "text-white",
+    bgColor: "bg-gradient-gold shadow-[0_10px_24px_-10px_rgba(201,151,58,0.9)]",
+    iconColor: "text-wine",
   },
 ]
 
 export function WhyInvestSection() {
   return (
-    <section className="pb-20 md:py-20 px-4 bg-gradient-to-b from-white to-gray-50">
+    <section className="pb-20 md:py-20 px-4 bg-cream">
       <div className="max-w-6xl mx-auto">
 
         <PageHeader

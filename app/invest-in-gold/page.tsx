@@ -5,7 +5,7 @@ import { WhyInvestSection } from "@/components/InvestmentPage/WhyInvestSection";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-amber-50 to-white">
+    <main className="min-h-screen bg-cream">
       <HeroSection />
       <InvestmentForm />
       <WhyInvestSection />

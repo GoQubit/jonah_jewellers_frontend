@@ -10,7 +10,7 @@ interface FeatureCardProps {
 
 export function FeatureCard({ icon: Icon, title, subtitle, description, bgColor, iconColor }: FeatureCardProps) {
   return (
-    <div className="group transition-all duration-300 border border-gold-100 bg-white rounded-3xl shadow-card ">
+    <div className="group transition-all duration-500 border border-gold-100 bg-white rounded-3xl shadow-card hover:-translate-y-1 hover:border-gold-200 ">
       <div className="p-8 text-center">
         <div
           className={`w-16 h-16 ${bgColor} rounded-full flex items-center justify-center mx-auto mb-6`}
