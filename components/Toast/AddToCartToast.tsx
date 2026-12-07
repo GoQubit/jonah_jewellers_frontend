@@ -17,12 +17,12 @@ const AddToCartToast = ({ show, onClose, customButtonId }: { show: boolean, onCl
 
 
   return (
-    <div className={`z-[9999999] fixed top-4 left-1/2 transform -translate-x-1/2 p-4 bg-white rounded-lg shadow-lg transition-all duration-300 opacity-0 ${show ? 'translate-y-[20px] opacity-100' : 'translate-y-[-75px]'} px-4 py-3 flex gap-4 w-[calc(100%-2rem)] max-w-[360px] items-center`}>
-      <FaCircleCheck size={24} color='#40ce24' className={`${show ? 'scale-2' : 'scale-0'}`} />
-      <p className='text-[#5F5F5F] font-medium text-base'>Item Added to Cart</p>
-      <Link href={'/cart'}>
+    <div className={`z-[9999999] fixed top-4 left-1/2 transform -translate-x-1/2 bg-white rounded-2xl border border-gold-100 shadow-[0_16px_40px_-12px_rgba(58,11,22,0.3)] transition-all duration-300 opacity-0 ${show ? 'translate-y-[20px] opacity-100' : 'translate-y-[-75px] invisible pointer-events-none'} px-3 py-3 flex gap-3 w-[calc(100vw-2rem)] max-w-[360px] items-center`}>
+      <FaCircleCheck size={22} color='#2E8B4E' className={`shrink-0 transition-transform ${show ? 'scale-100' : 'scale-0'}`} />
+      <p className='min-w-0 flex-1 text-ink font-semibold text-sm'>Added to cart</p>
+      <Link href={'/cart'} className='shrink-0'>
         <button id={customButtonId || 'product-view-cart-button'}
-          className='bg-brandLight flex justify-center items-center w-[120px] h-[36px] rounded-lg font-medium text-white underline-logo'>View Cart</button>
+          className='bg-gradient-button flex justify-center items-center px-4 h-[36px] rounded-full font-semibold text-sm text-white'>View Cart</button>
       </Link>
 
     </div>

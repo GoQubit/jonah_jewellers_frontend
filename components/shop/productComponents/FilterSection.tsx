@@ -9,7 +9,10 @@ import {
   setOccasion,
   setShopFor,
   setSortBy,
+  resetFilters,
 } from "@/redux/Features/filterSlice/filterSlice"
+import { IoClose } from "react-icons/io5"
+import { HiOutlineAdjustmentsHorizontal } from "react-icons/hi2"
 import { useAppDispatch, useAppSelector } from "@/redux/hooks"
 import { getSubCategoriesApi } from "@/lib/api/category/productCategoriesApis"
 
@@ -138,66 +141,109 @@ export default function FilterSection() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sortBy])
 
+  // Chips for the filters that are currently applied, each removable on its own.
+  const labelOf = (opts: any[], val: string, labelKey = "label", valueKey = "value") =>
+    opts.find((o) => String(o[valueKey]) === String(val))?.[labelKey] || val
+  const activeChips = [
+    category && { key: "category", label: labelOf(categoryOptions, category), clear: () => dispatch(setCategory("")) },
+    subCategory && { key: "subCategory", label: labelOf(subCategoryData, subCategory, "name", "id"), clear: () => dispatch(setSubCategory("")) },
+    occasion && { key: "occasion", label: labelOf(occasionOptions, occasion), clear: () => dispatch(setOccasion("")) },
+    targetGender && { key: "shopFor", label: labelOf(shopForOptions, targetGender), clear: () => dispatch(setShopFor("")) },
+  ].filter(Boolean) as { key: string; label: string; clear: () => void }[]
+
   return (
-    <div className="wrapper bg-transparent border-b border-gold-200/70 py-3 md:py-4 relative z-10 mt-6 ">
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        {/* --- FILTER SCROLL SECTION --- */}
-        <div className="relative">
-          <div
-            className="flex md:flex-wrap md:justify-start gap-3 md:gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-1"
-            style={{
-              WebkitOverflowScrolling: "touch",
-              overflowY: "visible",
-            }}
-          >
-            <div className="flex flex-nowrap md:flex-wrap gap-3 md:gap-4 relative z-20">
-              <GenericDropdown
-                options={categoryOptions}
-                value={category}
-                onChange={(val) => dispatch(setCategory(val))}
-                placeholder="Select Category"
-                className="min-w-[140px] flex-shrink-0"
+    <div className="wrapper relative z-10 mt-6">
+      {/* Shop by metal: quick pills */}
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        {categoryOptions.map((opt) => {
+          const active = (category || "") === opt.value
+          return (
+            <button
+              key={opt.value || "all"}
+              onClick={() => dispatch(setCategory(opt.value))}
+              className={`shrink-0 flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 ${
+                active
+                  ? "bg-gradient-wine text-white shadow-[0_8px_20px_-8px_rgba(58,11,22,0.6)]"
+                  : "bg-white text-ink border border-gold-100 shadow-soft hover:border-gold-300"
+              }`}
+            >
+              <span
+                className={`w-2.5 h-2.5 rounded-full ${
+                  opt.value === "GOLD" ? "bg-gradient-to-br from-gold-200 to-gold-600"
+                  : opt.value === "SILVER" ? "bg-gradient-to-br from-slate-100 to-slate-400"
+                  : opt.value === "DIAMOND" ? "bg-gradient-to-br from-sky-100 to-sky-400"
+                  : active ? "bg-gold-300" : "bg-gold-400"
+                }`}
               />
-              <GenericDropdown
-                options={subCategoryData}
-                value={subCategory}
-                labelField="name"
-                valueField="id"
-                onChange={(val) => dispatch(setSubCategory(val))}
-                placeholder="Select Sub Category"
-                className="min-w-[160px] flex-shrink-0"
-              />
-              <GenericDropdown
-                options={occasionOptions}
-                value={occasion}
-                onChange={(val) => dispatch(setOccasion(val))}
-                placeholder="Select Occasion"
-                className="min-w-[140px] flex-shrink-0"
-              />
-              <GenericDropdown
-                options={shopForOptions}
-                value={targetGender}
-                onChange={(val) => dispatch(setShopFor(val))}
-                placeholder="Shop For"
-                className="min-w-[120px] flex-shrink-0"
-              />
-            </div>
+              {opt.value ? opt.label : "All Jewellery"}
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="mt-4 rounded-3xl bg-white/70 border border-gold-100 p-3 md:p-4 shadow-soft">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div className="flex items-center gap-3 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+            <span className="hidden md:flex items-center gap-1.5 text-sm font-semibold text-brand shrink-0">
+              <HiOutlineAdjustmentsHorizontal className="w-4 h-4" /> Filters
+            </span>
+            <GenericDropdown
+              options={subCategoryData}
+              value={subCategory}
+              labelField="name"
+              valueField="id"
+              onChange={(val) => dispatch(setSubCategory(val))}
+              placeholder="Type"
+              className="min-w-[150px] flex-shrink-0"
+            />
+            <GenericDropdown
+              options={occasionOptions}
+              value={occasion}
+              onChange={(val) => dispatch(setOccasion(val))}
+              placeholder="Select Occasion"
+              className="min-w-[140px] flex-shrink-0"
+            />
+            <GenericDropdown
+              options={shopForOptions}
+              value={targetGender}
+              onChange={(val) => dispatch(setShopFor(val))}
+              placeholder="Shop For"
+              className="min-w-[120px] flex-shrink-0"
+            />
+          </div>
+
+          <div className="flex items-center gap-2 relative z-30">
+            <span className="text-sm text-muted-foreground whitespace-nowrap">Sort by</span>
+            <GenericDropdown
+              options={sortOptions}
+              value={sortBy}
+              onChange={(val) => dispatch(setSortBy(val))}
+              className="min-w-[150px]"
+              placeholder="Sort by"
+            />
           </div>
         </div>
 
-        {/* --- SORT DROPDOWN (RIGHT SIDE) --- */}
-        <div className="flex items-center justify-start md:justify-end gap-2 mt-2 md:mt-0 relative z-30">
-          <span className="text-sm text-muted-foreground whitespace-nowrap">
-            Sort By:
-          </span>
-          <GenericDropdown
-            options={sortOptions}
-            value={sortBy}
-            onChange={(val) => dispatch(setSortBy(val))}
-            className="min-w-[140px]"
-            placeholder="Sort by"
-          />
-        </div>
+        {activeChips.length > 0 && (
+          <div className="mt-3 pt-3 border-t border-gold-100 flex flex-wrap items-center gap-2">
+            {activeChips.map((c) => (
+              <button
+                key={c.key}
+                onClick={c.clear}
+                className="jj-fade-up flex items-center gap-1.5 rounded-full bg-gold-50 border border-gold-200 pl-3 pr-2 py-1 text-xs font-semibold text-brand hover:bg-gold-100 transition-colors"
+              >
+                {c.label}
+                <IoClose className="w-3.5 h-3.5" />
+              </button>
+            ))}
+            <button
+              onClick={() => dispatch(resetFilters())}
+              className="text-xs font-semibold text-wine underline underline-offset-2 ml-1"
+            >
+              Clear all
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )

@@ -6,6 +6,7 @@ import { BiChevronLeft, BiChevronRight, } from "react-icons/bi"
 import { IoIosRocket } from "react-icons/io";
 import { AiFillTag } from "react-icons/ai"
 import { FaHeart, FaRegHeart } from "react-icons/fa"
+import { PiShoppingCartSimple } from "react-icons/pi"
 import AddToCartToast from "@/components/Toast/AddToCartToast";
 import { useDispatch } from "react-redux";
 import { addToCart } from "@/redux/Features/cartSlice/cartSlice";
@@ -78,7 +79,7 @@ export default function ProductCard({
   return (
     <>
       <AddToCartToast show={showToast} onClose={closeToast} customButtonId="blog_view_product_cart" />
-      <div className="bg-white rounded-2xl shadow-card overflow-hidden group">
+      <div className="h-full flex flex-col bg-white rounded-2xl shadow-card overflow-hidden group border border-transparent transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-gold-200 hover:shadow-[0_18px_40px_-18px_rgba(58,11,22,0.4)]">
         {/* Image Section */}
 
         <div
@@ -96,7 +97,7 @@ export default function ProductCard({
           )}
 
           {/* Product Image */}
-          <Image src={images?.[currentImageIndex] || "/placeholder.svg"} alt={name} fill className="object-cover" />
+          <Image src={images?.[currentImageIndex] || "/placeholder.svg"} alt={name} fill className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
 
           {/* Navigation Arrows */}
           {images.length > 1 && (
@@ -132,11 +133,11 @@ export default function ProductCard({
         </div>
 
         {/* Product Info */}
-        <div className="p-3 md:p-4 font-besley">
-          <h3 className="text-base md:text-lg font-semibold text-ink mb-1 line-clamp-2 font-besley">{name}</h3>
+        <div className="p-3 md:p-4 font-besley flex flex-col flex-1">
+          <h3 className="text-sm md:text-lg font-semibold text-ink mb-1 line-clamp-2 font-besley min-h-[2.5em] md:min-h-0">{name}</h3>
 
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-base md:text-lg font-semibold text-brand font-nunito">{formatPrice(price)}</span>
+            <span className="text-sm md:text-lg font-bold text-brand font-nunito">{formatPrice(price)}</span>
             {/* {originalPrice && <span className="text-sm text-muted-foreground line-through">{formatPrice(originalPrice)}</span>} */}
           </div>
           
@@ -144,9 +145,9 @@ export default function ProductCard({
             isShowAddToCartBtn &&
             <button
               onClick={handleAddToCart}
-              className="w-full bg-white border-[1.5px] border-brand text-brand hover:bg-brand hover:text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition-colors duration-200 font-nunito "
+              className="mt-auto w-full flex items-center justify-center gap-1.5 bg-white border-[1.5px] border-brand text-brand hover:bg-gradient-button hover:text-white hover:border-transparent text-xs md:text-sm font-semibold py-2 md:py-2.5 px-3 rounded-xl transition-all duration-300 font-nunito active:scale-[0.97]"
             >
-              Add to Cart
+              <PiShoppingCartSimple className="w-4 h-4" /> Add to Cart
             </button>
           }
         </div>

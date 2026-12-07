@@ -71,7 +71,7 @@ const GenericDropdown: React.FC<DropdownProps> = ({
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className={`flex w-full gap-2 items-center justify-between rounded-md border px-3 py-2 text-sm shadow-sm bg-white hover:border-gray-400 ${triggerClassName}`}
+        className={`flex w-full gap-2 items-center justify-between rounded-full border border-gold-200 px-4 py-2.5 text-sm font-medium text-ink shadow-soft bg-white transition-colors hover:border-brand ${open ? "border-brand ring-2 ring-gold-100" : ""} ${triggerClassName}`}
       >
         <span>{selectedLabel}</span>
         <DownArrow isOpen={open} />
@@ -82,7 +82,7 @@ const GenericDropdown: React.FC<DropdownProps> = ({
         menuPos &&
         createPortal(
           <ul
-            className={`dropdown-menu-portal absolute z-[9999] rounded-md border bg-white shadow-lg max-h-60 overflow-y-auto scroller ${menuClassName}`}
+            className={`dropdown-menu-portal absolute z-[9999] mt-1 rounded-2xl border border-gold-100 bg-white p-1 shadow-[0_16px_40px_-12px_rgba(58,11,22,0.25)] max-h-60 overflow-y-auto scroller jj-fade-up ${menuClassName}`}
             style={{
               top: menuPos.top,
               left: menuPos.left,
@@ -100,9 +100,9 @@ const GenericDropdown: React.FC<DropdownProps> = ({
                     setOpen(false);
                   }
                 }}
-                className={`px-3 py-2 cursor-pointer text-sm ${
-                  opt.disabled ? "opacity-50 cursor-not-allowed" : "hover:bg-gray-100"
-                } ${itemClassName}`}
+                className={`px-3 py-2 rounded-xl cursor-pointer text-sm transition-colors ${
+                  opt.disabled ? "opacity-50 cursor-not-allowed" : "hover:bg-gold-50 hover:text-brand"
+                } ${String(opt[valueField]) === String(value ?? "") ? "bg-gold-50 text-brand font-semibold" : "text-ink"} ${itemClassName}`}
               >
                 {opt[labelField]}
               </li>
