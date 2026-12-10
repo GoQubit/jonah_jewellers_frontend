@@ -7,6 +7,8 @@ interface AmountSelectorProps {
 
 export function AmountSelector({ monthlyAmount, setMonthlyAmount }: AmountSelectorProps) {
   const popularAmounts = [2000, 3000, 5000]
+  // TEMP for live autopay testing: set back to 2000 after the test.
+  const MIN_KITTY_AMOUNT = 1
 
   // 🧠 Handle input with validation
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -18,7 +20,7 @@ export function AmountSelector({ monthlyAmount, setMonthlyAmount }: AmountSelect
 
     const num = Number(value)
 
-    // ✅ Restrict range 2000–100000
+    // ✅ Restrict range MIN_KITTY_AMOUNT–100000
     if (num < 0) return // ignore negatives
     if (num > 100000) return // ignore above 1 lakh
 
@@ -45,7 +47,7 @@ export function AmountSelector({ monthlyAmount, setMonthlyAmount }: AmountSelect
       </div>
 
       <p className="text-sm text-muted-foreground mb-4 font-nunito">
-        *Minimum investment: ₹2000 per month
+        *Minimum investment: ₹{MIN_KITTY_AMOUNT} per month
       </p>
 
       <div>
@@ -70,9 +72,9 @@ export function AmountSelector({ monthlyAmount, setMonthlyAmount }: AmountSelect
       </div>
 
       {/* ⚠️ Optional hint for user */}
-      {monthlyAmount > 0 && monthlyAmount < 2000 && (
+      {monthlyAmount > 0 && monthlyAmount < MIN_KITTY_AMOUNT && (
         <p className="text-red-500 text-sm mt-2 font-nunito">
-          Minimum amount should be ₹2000
+          Minimum amount should be ₹{MIN_KITTY_AMOUNT}
         </p>
       )}
       {monthlyAmount > 100000 && (
