@@ -56,6 +56,10 @@ export default function PaymentGatewayPage() {
   // them instead of asking the backend to create a second, conflicting one.
   const prebuiltRazorpayOrderId = searchParams.get("razorpayOrderId") || ""
   const prebuiltKeyId = searchParams.get("keyId") || ""
+  // UPI Autopay: present when the prebuilt order is a mandate order, so one
+  // payment pays the instalment and approves autopay in the UPI app.
+  const autopayCustomerId = searchParams.get("customerId") || ""
+  const isAutopay = Boolean(autopayCustomerId && searchParams.get("recurring"))
 
   const amount =
     planCategory === "kitty" ? paymentData.monthlyAmount : paymentData.investmentAmount
@@ -68,11 +72,16 @@ export default function PaymentGatewayPage() {
       name: "Jonah Jewels",
       description:
         planCategory === "kitty"
-          ? "Kitty Installment Payment"
+          ? isAutopay
+            ? "Kitty instalment + monthly autopay"
+            : "Kitty Installment Payment"
           : planCategory === "gold"
           ? "Buy Pure Gold"
           : "Gold Investment",
       order_id: razorpayOrder.id,
+      ...(isAutopay && planCategory === "kitty"
+        ? { customer_id: autopayCustomerId, recurring: "1" }
+        : {}),
       handler: async (response: any) => {
         try {
           const verifyRes = await verifyRazorpayPaymentApi({
@@ -189,6 +198,7 @@ export default function PaymentGatewayPage() {
 
         <div className="grid lg:grid-cols-2 gap-8 mt-8">
           <RazorpayPaySection
+            autopay={isAutopay && planCategory === "kitty"}
             amount={amount}
             isProcessing={isProcessing}
             onPay={handlePayNow}

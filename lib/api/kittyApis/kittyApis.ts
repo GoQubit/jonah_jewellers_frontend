@@ -7,7 +7,9 @@ import axiosInstance from "@/lib/axiosInstances/axiosInstance"
 export interface kittyEnrollmentData {
   description?: string,
   monthlyInstallment: number,
-  planDuration: number
+  planDuration: number,
+  // default true on the backend: first instalment also sets up UPI Autopay
+  autopay?: boolean
 }
 
 export const kittyEnrollmentApi = async (payload: kittyEnrollmentData) => {

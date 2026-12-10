@@ -4,12 +4,13 @@ import { MdOutlinePayments } from "react-icons/md"
 import { RiShieldCheckLine } from "react-icons/ri"
 
 interface RazorpayPaySectionProps {
+  autopay?: boolean
   amount: number
   isProcessing: boolean
   onPay: () => void
 }
 
-export function RazorpayPaySection({ amount, isProcessing, onPay }: RazorpayPaySectionProps) {
+export function RazorpayPaySection({ amount, isProcessing, onPay, autopay = false }: RazorpayPaySectionProps) {
   return (
     <div className="bg-white rounded-2xl shadow-card border border-gold-100 p-6">
       <div className="flex items-center gap-2 mb-1">
@@ -34,9 +35,19 @@ export function RazorpayPaySection({ amount, isProcessing, onPay }: RazorpayPayS
           <h3 className="font-medium text-ink font-nunito">How it works</h3>
         </div>
         <ol className="text-sm text-muted-foreground space-y-1 font-nunito">
-          <li>1. Click "Pay Now" below</li>
-          <li>2. Complete the payment on the Razorpay checkout window</li>
-          <li>3. Your payment is verified automatically — no manual steps needed</li>
+          {autopay ? (
+            <>
+              <li>1. Click &quot;Pay Now&quot; and choose your UPI app</li>
+              <li>2. Approve the payment and the monthly UPI Autopay in one step</li>
+              <li>3. Done! Next instalments are paid automatically on the due date</li>
+            </>
+          ) : (
+            <>
+              <li>1. Click &quot;Pay Now&quot; below</li>
+              <li>2. Complete the payment on the Razorpay checkout window</li>
+              <li>3. Your payment is verified automatically — no manual steps needed</li>
+            </>
+          )}
         </ol>
       </div>
 

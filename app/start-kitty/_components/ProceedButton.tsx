@@ -22,7 +22,8 @@ export function ProceedButton({ termsAccepted, investmentGoal, monthlyAmount, se
 
     const payload: kittyEnrollmentData = {
       monthlyInstallment: monthlyAmount,
-      planDuration: +duration
+      planDuration: +duration,
+      autopay: true, // pay the 1st instalment + approve UPI Autopay in one step
     }
 
     setIsSubmitting(true)
@@ -48,6 +49,11 @@ export function ProceedButton({ termsAccepted, investmentGoal, monthlyAmount, se
         razorpayOrderId,
         keyId: keyId || "",
       })
+      // Backend returns these when the first payment is a UPI Autopay mandate.
+      if (res?.data?.autopay && res?.data?.customerId) {
+        params.set("customerId", String(res.data.customerId))
+        params.set("recurring", String(res.data.recurring || "1"))
+      }
       router.push(`/payment?${params.toString()}`)
     } else {
       Toast.error("Failed to start kitty. Please try again.")

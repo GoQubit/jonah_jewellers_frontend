@@ -8,7 +8,7 @@ import { RiWallet3Line } from "react-icons/ri"
 import { InvestmentPlan } from "./InvestmentPlansSection"
 import { useRouter } from "next/navigation"
 import { formatDate } from "@/utils/formatDate"
-import { KittyAutopaySection } from "./KittyAutopaySection"
+import { KittyAutopayStatus, useKittyAutopay } from "./KittyAutopaySection"
 
 interface KittyInvestmentPlanCardProps {
   plan: InvestmentPlan
@@ -22,6 +22,7 @@ export function KittyInvestmentPlanCard({ plan, onChanged = () => {} }: KittyInv
   const router = useRouter()
   const autopayStatus = plan.autopayStatus || "OFF"
   const showAutopay = plan?.status === "ACTIVE" && !allInstallmentsDone
+  const { busy, payWithAutopay, turnOff } = useKittyAutopay(plan, onChanged)
 
 
   const payNowHandler = () => {
@@ -80,7 +81,7 @@ export function KittyInvestmentPlanCard({ plan, onChanged = () => {} }: KittyInv
         )}
       </div>
 
-      {showAutopay && <KittyAutopaySection plan={plan} onChanged={onChanged} />}
+      {showAutopay && <KittyAutopayStatus plan={plan} onChanged={onChanged} busy={busy} turnOff={turnOff} />}
 
       <div className="flex gap-2 pt-2 w-full self-center ">
         {plan?.status === "COMPLETED" ? (
@@ -96,16 +97,25 @@ export function KittyInvestmentPlanCard({ plan, onChanged = () => {} }: KittyInv
           <p className="flex-1 text-center text-sm text-green-600 font-medium py-2">
             All installments paid
           </p>
-        ) : autopayStatus === "PENDING_AUTH" ? null : (
-          // With autopay ON this stays as a backup (e.g. if a debit failed).
-          <Button size="sm"
-            variant={autopayStatus === "ACTIVE" ? "brand-outline" : "brand-solid"}
-            className="flex-1"
-            onClick={payNowHandler}
-          >
-            <RiWallet3Line className="h-4 w-4 mr-2" />
-            {autopayStatus === "ACTIVE" ? "Pay manually" : "Pay Now"}
-          </Button>
+        ) : autopayStatus === "PENDING_AUTH" ? null : autopayStatus === "ACTIVE" ? (
+          // Autopay pays automatically; manual payment stays available as a backup.
+          <button onClick={payNowHandler} className="flex-1 text-center text-xs font-semibold text-muted-foreground underline underline-offset-2 py-2">
+            Pay this month manually instead
+          </button>
+        ) : (
+          // One tap: pays the instalment and approves UPI Autopay in the UPI app.
+          <div className="flex-1 flex flex-col items-center gap-2">
+            <Button size="sm" variant="brand-solid" className="w-full" onClick={payWithAutopay} disabled={busy}>
+              <RiWallet3Line className="h-4 w-4 mr-2" />
+              {busy ? "Opening payment…" : "Pay Now"}
+            </Button>
+            <p className="text-[11px] text-muted-foreground text-center leading-snug">
+              Pays this month &amp; sets up UPI Autopay for the next months.{" "}
+              <button onClick={payNowHandler} className="underline underline-offset-2 font-semibold">
+                Pay once instead
+              </button>
+            </p>
+          </div>
         )}
       </div>
     </Card>
