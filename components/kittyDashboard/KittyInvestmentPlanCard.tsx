@@ -8,16 +8,20 @@ import { RiWallet3Line } from "react-icons/ri"
 import { InvestmentPlan } from "./InvestmentPlansSection"
 import { useRouter } from "next/navigation"
 import { formatDate } from "@/utils/formatDate"
+import { KittyAutopaySection } from "./KittyAutopaySection"
 
 interface KittyInvestmentPlanCardProps {
   plan: InvestmentPlan
+  onChanged?: () => void
 }
 
-export function KittyInvestmentPlanCard({ plan }: KittyInvestmentPlanCardProps) {
+export function KittyInvestmentPlanCard({ plan, onChanged = () => {} }: KittyInvestmentPlanCardProps) {
   const progressPercentage = (plan.noOfInstallmentsDone / plan.planDuration) * 100
   const allInstallmentsDone = plan.noOfInstallmentsDone >= plan.planDuration
   const formatCurrency = (amount: number) => `₹ ${amount.toLocaleString()}`
   const router = useRouter()
+  const autopayStatus = plan.autopayStatus || "OFF"
+  const showAutopay = plan?.status === "ACTIVE" && !allInstallmentsDone
 
 
   const payNowHandler = () => {
@@ -76,12 +80,14 @@ export function KittyInvestmentPlanCard({ plan }: KittyInvestmentPlanCardProps) 
         )}
       </div>
 
+      {showAutopay && <KittyAutopaySection plan={plan} onChanged={onChanged} />}
+
       <div className="flex gap-2 pt-2 w-full self-center ">
         {plan?.status === "COMPLETED" ? (
           <Button size="sm"
             variant="brand-solid"
             className="flex-1 "
-            onClick={() => router.push('/show/jewellery')}
+            onClick={() => router.push('/shop/jewellery')}
           >
             <FiShoppingCart className="h-4 w-4 mr-2" />
             Shop Now
@@ -90,12 +96,15 @@ export function KittyInvestmentPlanCard({ plan }: KittyInvestmentPlanCardProps) 
           <p className="flex-1 text-center text-sm text-green-600 font-medium py-2">
             All installments paid
           </p>
-        ) : (
-          <Button size="sm" className="flex-1 bg-[#1967FE] hover:bg-[#115cf3] "
+        ) : autopayStatus === "PENDING_AUTH" ? null : (
+          // With autopay ON this stays as a backup (e.g. if a debit failed).
+          <Button size="sm"
+            variant={autopayStatus === "ACTIVE" ? "brand-outline" : "brand-solid"}
+            className="flex-1"
             onClick={payNowHandler}
           >
             <RiWallet3Line className="h-4 w-4 mr-2" />
-            Pay Now
+            {autopayStatus === "ACTIVE" ? "Pay manually" : "Pay Now"}
           </Button>
         )}
       </div>

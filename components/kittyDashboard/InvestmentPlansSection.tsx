@@ -20,7 +20,11 @@ export interface InvestmentPlan {
   noOfInstallmentsDone: number
   planDuration: number
   nextDueDate: string
-  status: "ACTIVE" | "COMPLETED"
+  status: "ACTIVE" | "COMPLETED" | string
+  // UPI Autopay (from backend kitty-enrolled)
+  autopayEnabled?: boolean
+  autopayStatus?: "OFF" | "PENDING_AUTH" | "ACTIVE" | "PAUSED" | "CANCELLED" | "FAILED"
+  lastAutopayError?: string | null
 }
 
 interface InvestmentPlansSectionProps {
@@ -65,7 +69,7 @@ export function InvestmentPlansSection({ activeTab, setActiveTab }: InvestmentPl
         <TabsContent value="plans" className="space-y-4">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {kittyList.length > 0 ? kittyList.map((plan) => (
-              <KittyInvestmentPlanCard key={plan.id} plan={plan} />
+              <KittyInvestmentPlanCard key={plan.id} plan={plan} onChanged={() => fetchKitty(page)} />
             ))
               :
               <div>

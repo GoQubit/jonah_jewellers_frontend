@@ -80,3 +80,27 @@ export const kittyInvestmentDashboardAnalyticsApi = async () => {
     return
   }
 }
+
+// ===== Kitty UPI Autopay =====
+// Backend: POST kitty-enrolled/:id/autopay/enable
+//   -> { kitty, payment, keyId, razorpayOrder, customerId, recurring: "1" }
+// The customer pays the next instalment through Razorpay Checkout and approves
+// a UPI Autopay mandate at the same time; later instalments are debited by the
+// backend cron automatically.
+// These return the error response too, so the UI can show the backend message.
+export const enableKittyAutopayApi = async (kittyId: string | number) => {
+  try {
+    return await axiosInstance.post(`kitty-enrolled/${kittyId}/autopay/enable`)
+  } catch (error: any) {
+    return error?.response
+  }
+}
+
+// Backend: POST kitty-enrolled/:id/autopay/disable -> updated kitty
+export const disableKittyAutopayApi = async (kittyId: string | number) => {
+  try {
+    return await axiosInstance.post(`kitty-enrolled/${kittyId}/autopay/disable`)
+  } catch (error: any) {
+    return error?.response
+  }
+}

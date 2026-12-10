@@ -103,7 +103,7 @@ export default function PaymentGatewayPage() {
         contact: user?.mobileNumber,
       },
       notes: razorpayOrder.notes || {},
-      theme: { color: "#F37254" },
+      theme: { color: "#A8741F" },
       // Show UPI apps (GPay, PhonePe, Paytm, CRED, BHIM) inside the Android app WebView.
       // Ignored by Razorpay in normal mobile/desktop browsers.
       webview_intent: true,
