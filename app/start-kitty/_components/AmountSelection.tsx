@@ -7,8 +7,7 @@ interface AmountSelectorProps {
 
 export function AmountSelector({ monthlyAmount, setMonthlyAmount }: AmountSelectorProps) {
   const popularAmounts = [2000, 3000, 5000]
-  // TEMP for live autopay testing: set back to 2000 after the test.
-  const MIN_KITTY_AMOUNT = 1
+  const MIN_KITTY_AMOUNT = 2000
 
   // 🧠 Handle input with validation
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
