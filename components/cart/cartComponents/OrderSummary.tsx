@@ -59,11 +59,12 @@ export function OrderSummary({
     return appliedPromo ? Math.max(total - appliedPromo.discount, 0) : total
   }, [total, appliedPromo])
 
-  // 🔹 Apply wallet cash
-  const payableAmount = useMemo(() => {
-    if (!useWalletCash) return discountedTotal
-    return discountedTotal > walletCash ? discountedTotal - walletCash : 0
-  }, [discountedTotal, useWalletCash])
+  // 🔹 GST is on the jewellery price. The wallet is just a way to pay,
+  //    so it comes off the final total (same as the backend).
+  const gstAmount = useMemo(() => Math.round(discountedTotal * 0.03 * 100) / 100, [discountedTotal])
+  const orderTotal = discountedTotal + gstAmount
+  const walletApplied = useWalletCash ? Math.min(walletCash, orderTotal) : 0
+  const payableAmount = Math.max(0, Math.round((orderTotal - walletApplied) * 100) / 100)
 
   const formatPrice = (price: number) =>
     new Intl.NumberFormat("en-IN", {
@@ -157,27 +158,39 @@ export function OrderSummary({
             </div>
           }
 
-          {useWalletCash && (
-            <div className="flex items-center justify-between text-sm font-nunito text-green-600">
-              <span>Wallet Applied</span>
-              <span>- {formatPrice(Math.min(walletCash, discountedTotal))}</span>
-            </div>
-          )}
-
           {/* Payable rows */}
           <div className="border-t pt-4 font-nunito">
             <div className="flex items-center justify-between mb-4">
               <span className="text-base font-normal">Total Cart Amount</span>
-              <span className="text-lg font-medium">{formatPrice(payableAmount)}</span>
+              <span className="text-lg font-medium">{formatPrice(discountedTotal)}</span>
             </div>
             <div className="flex items-center justify-between mb-4">
               <span className="text-base font-normal">GST (3%):</span>
-              <span className="text-lg font-medium">₹{(payableAmount * 0.03).toFixed(2)}</span>
+              <span className="text-lg font-medium">₹{gstAmount.toFixed(2)}</span>
             </div>
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-base font-normal">Total Payable</span>
-              <span className="text-lg font-medium">₹{(payableAmount * 1.03).toFixed(2)}</span>
+            {useWalletCash && walletApplied > 0 && (
+              <>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-base font-normal">Order Total</span>
+                  <span className="text-lg font-medium">₹{orderTotal.toFixed(2)}</span>
+                </div>
+                <div className="flex items-center justify-between mb-4 text-green-700">
+                  <span className="text-base font-normal">Paid from wallet</span>
+                  <span className="text-lg font-medium">- ₹{walletApplied.toFixed(2)}</span>
+                </div>
+              </>
+            )}
+            <div className="flex items-center justify-between mb-4 border-t border-gold-100 pt-4">
+              <span className="text-base font-semibold">Total Payable</span>
+              <span className="text-lg font-semibold">₹{payableAmount.toFixed(2)}</span>
             </div>
+            {useWalletCash && walletApplied > 0 && (
+              <p className="-mt-2 mb-4 text-xs text-muted-foreground">
+                {payableAmount === 0
+                  ? "Fully paid from your kitty wallet. No online payment needed."
+                  : `₹${walletApplied.toFixed(2)} from your kitty wallet, the rest online.`}
+              </p>
+            )}
 
             <Button
               variant="brand-solid"

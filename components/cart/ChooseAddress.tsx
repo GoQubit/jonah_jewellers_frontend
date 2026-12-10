@@ -4,7 +4,8 @@ import { BiPlus } from "react-icons/bi"
 import { Button } from "../ui/buttons/Button"
 import { AddressList } from "./cartComponents/AddressList"
 import { IoLocationSharp } from "react-icons/io5"
-import { useSelector } from "react-redux"
+import { useDispatch, useSelector } from "react-redux"
+import { clearCart } from "@/redux/Features/cartSlice/cartSlice"
 import { RootState } from "@/redux/store"
 import { useEffect, useState } from "react"
 import Toast from "../Toast/Toast"
@@ -40,6 +41,7 @@ export default function ChooseAddressPage({ walletCashUsed, coupon, walletCash }
   const [isAddressModalOpen, setIsAddressModalOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const router = useRouter()
+  const dispatch = useDispatch()
 
   const fetchAddresses = async () => {
     const res = await getAllAddressesApi()
@@ -86,6 +88,15 @@ export default function ChooseAddressPage({ walletCashUsed, coupon, walletCash }
       }
 
       const res = await createOrderApi(payload)
+
+      // Fully paid from the kitty wallet: nothing to pay online.
+      if (res?.status === 201 && !res.data?.razorpayOrder && res.data?.order?.paymentStatus === "PAID") {
+        dispatch(clearCart())
+        Toast.success("Order placed! Paid from your kitty wallet.")
+        router.push(`/orders`)
+        return
+      }
+
       if (res?.status !== 201 || !res.data?.razorpayOrder) {
         Toast.error("Failed to create order. Try again.")
         setLoading(false)
@@ -109,7 +120,9 @@ export default function ChooseAddressPage({ walletCashUsed, coupon, walletCash }
         amount: razorpayOrder.amount, // already in paise
         currency: "INR",
         name: "Jonah Jewels",
-        description: `Order #${order?.id}`,
+        description: res.data?.walletAmountUsed > 0
+          ? `Order #${order?.id} (₹${res.data.walletAmountUsed} paid from wallet)`
+          : `Order #${order?.id}`,
         order_id: razorpayOrder.id,
         handler: async function (response: any) {
           try {
@@ -124,6 +137,7 @@ export default function ChooseAddressPage({ walletCashUsed, coupon, walletCash }
             console.log("verifyRes", verifyRes);
 
             if (verifyRes?.status === 200) {
+              dispatch(clearCart())
               Toast.success("Order placed successfully!")
               // navigate to success page if needed
               router.push(`/orders`)
@@ -142,7 +156,7 @@ export default function ChooseAddressPage({ walletCashUsed, coupon, walletCash }
           contact: selectedAddress.phone,
         },
         notes: razorpayOrder.notes || {},
-        theme: { color: "#F37254" },
+        theme: { color: "#A8741F" },
         // Show UPI apps (GPay, PhonePe, Paytm, CRED, BHIM) inside the Android app WebView.
         // Ignored by Razorpay in normal mobile/desktop browsers.
         webview_intent: true,

@@ -38,7 +38,7 @@ const CartPage = () => {
     const res = await getSellerDashboardInfoApi();
     if (res?.status === 200) {
       setSellerWallet(res?.data)
-      setAvailableWalletCash(res?.data?.availableToWithdraw)
+      // Seller balance is gold, not shopping money: not usable at checkout.
     }
   }
 
