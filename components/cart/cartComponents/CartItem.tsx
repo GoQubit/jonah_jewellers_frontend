@@ -3,15 +3,23 @@
 import { Button } from "@/components/ui/buttons/Button"
 import GenericDropdown from "@/components/ui/GenericDropdown"
 import { ringSizes } from "@/data/ringSizes"
-import { removeFromCart, updateQuantity, updateRingSize } from "@/redux/Features/cartSlice/cartSlice"
+import { cartQuantityOf, removeFromCart, updateQuantity, updateRingSize } from "@/redux/Features/cartSlice/cartSlice"
+import type { RootState } from "@/redux/store"
+import Toast from "@/components/Toast/Toast"
 import { useEffect, useState } from "react"
 import { BiTrash } from "react-icons/bi"
-import { useDispatch } from "react-redux"
+import { useDispatch, useSelector } from "react-redux"
 
 export function CartItem({ item }: any) {
   const [quantity, setQuantity] = useState(item.quantity.toString())
   const [ringSize, setRingSize] = useState(item.ringSize)
   const dispatch = useDispatch()
+  const items = useSelector((state: RootState) => state.cart.items)
+  const hasStock = typeof item.stock === "number"
+  const inCart = cartQuantityOf(items, item.id)
+  const soldOut = hasStock && item.stock <= 0
+  const tooMany = hasStock && !soldOut && inCart > item.stock
+  const atMax = hasStock && inCart >= item.stock
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("en-IN", {
@@ -37,6 +45,10 @@ export function CartItem({ item }: any) {
   }
 
   const increaseQty = () => {
+    if (atMax) {
+      Toast.error(soldOut ? "This piece is out of stock" : `Only ${item.stock} in stock`)
+      return
+    }
     dispatch(updateQuantity({ id: item.id, quantity: item.quantity + 1, ringSize: item.ringSize }))
   }
 
@@ -73,6 +85,20 @@ export function CartItem({ item }: any) {
               </span>
             </div>
 
+            {soldOut && (
+              <p className="-mt-2 mb-3 inline-flex rounded-full bg-red-50 border border-red-200 px-2.5 py-0.5 text-xs font-semibold text-red-600 font-nunito">
+                Out of stock - please remove
+              </p>
+            )}
+            {tooMany && (
+              <p className="-mt-2 mb-3 inline-flex rounded-full bg-red-50 border border-red-200 px-2.5 py-0.5 text-xs font-semibold text-red-600 font-nunito">
+                Only {item.stock} left - reduce quantity
+              </p>
+            )}
+            {hasStock && !soldOut && !tooMany && item.stock <= 3 && (
+              <p className="-mt-2 mb-3 text-xs font-semibold text-brand font-nunito">Only {item.stock} left</p>
+            )}
+
             <div className="flex flex-col items-start gap-4">
               {/* 🟡 Only show if item has ringSize */}
               {item.ringSize !== undefined && (
@@ -106,7 +132,9 @@ export function CartItem({ item }: any) {
                 <span className="w-8 text-center">{item.quantity}</span>
                 <button
                   onClick={increaseQty}
-                  className="w-8 h-8 grid place-items-center border border-gold-200 bg-white rounded-full text-ink hover:bg-gold-50"
+                  disabled={atMax}
+                  aria-disabled={atMax}
+                  className="w-8 h-8 grid place-items-center border border-gold-200 bg-white rounded-full text-ink hover:bg-gold-50 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   +
                 </button>

@@ -11,7 +11,7 @@ import useIsAuth from '@/hooks/useIsAuth'
 import { getUserKittyDashboardInfoApi } from '@/lib/api/kittyApis/kittyApis'
 import { getSellerDashboardInfoApi } from '@/lib/api/sellerApis/sellerInvestmentsApis'
 import { getSingleProductApi } from '@/lib/api/products/productsApis'
-import { updateItemPrice } from '@/redux/Features/cartSlice/cartSlice'
+import { updateItemPrice, updateItemStock } from '@/redux/Features/cartSlice/cartSlice'
 
 const CartPage = () => {
   const user = useSelector((state: RootState) => state.user)
@@ -51,7 +51,15 @@ const CartPage = () => {
         items.map(async (item) => {
           try {
             const res = await getSingleProductApi(item.id)
+            // Product removed from the shop -> treat as sold out
+            if (res?.status === 404) {
+              dispatch(updateItemStock({ id: item.id, stock: 0 }))
+              return
+            }
             if (res?.status === 200 && res.data) {
+              if (typeof res.data.stock === "number") {
+                dispatch(updateItemStock({ id: item.id, stock: res.data.archive ? 0 : res.data.stock }))
+              }
               const latestPrice = res.data.price
               const latestOriginalPrice = res.data.originalPrice ?? item.originalPrice
 

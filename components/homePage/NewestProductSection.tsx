@@ -71,6 +71,7 @@ const NewestProductSection = () => {
                 name={product.name}
                 price={product.price}
                 images={product.images}
+                stock={product?.stock}
                 badge={product?.badge}
                 isWishlisted={false}
                 onAddToCart={() => {}}

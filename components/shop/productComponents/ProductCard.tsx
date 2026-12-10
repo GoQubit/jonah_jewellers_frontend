@@ -8,8 +8,10 @@ import { AiFillTag } from "react-icons/ai"
 import { FaHeart, FaRegHeart } from "react-icons/fa"
 import { PiShoppingCartSimple } from "react-icons/pi"
 import AddToCartToast from "@/components/Toast/AddToCartToast";
-import { useDispatch } from "react-redux";
-import { addToCart } from "@/redux/Features/cartSlice/cartSlice";
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState } from "@/redux/store";
+import { addToCart, cartQuantityOf } from "@/redux/Features/cartSlice/cartSlice";
+import Toast from "@/components/Toast/Toast";
 import { useRouter } from "next/navigation";
 
 
@@ -24,6 +26,8 @@ interface ProductCardProps {
   onAddToCart?: (id: string) => void
   onToggleWishlist?: (id: string) => void,
   isShowAddToCartBtn?: boolean
+  /** Units in stock (from the products API). */
+  stock?: number
 }
 
 export default function ProductCard({
@@ -34,6 +38,7 @@ export default function ProductCard({
   images,
   badge,
   isWishlisted = false,
+  stock,
   onAddToCart,
   onToggleWishlist,
   isShowAddToCartBtn = true
@@ -43,7 +48,14 @@ export default function ProductCard({
   const router = useRouter()
   const dispatch = useDispatch()
 
+  const cartItems = useSelector((state: RootState) => state.cart.items)
   const handleAddToCart = () => {
+    if (typeof stock === "number") {
+      if (stock <= 0) return Toast.error("This piece is out of stock")
+      if (cartQuantityOf(cartItems, id) >= stock) {
+        return Toast.error(stock === 1 ? "Only 1 in stock - it's already in your cart" : `Only ${stock} in stock - all are in your cart`)
+      }
+    }
     dispatch(
       addToCart({
         id,
@@ -51,6 +63,7 @@ export default function ProductCard({
         price,
         originalPrice,
         image: images[0],
+        stock,
       })
     )
     setShowToast(true)

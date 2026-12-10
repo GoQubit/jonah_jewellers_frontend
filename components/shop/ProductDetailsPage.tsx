@@ -6,8 +6,10 @@ import ProductImageGallery from "./productComponents/ProductImageGallary"
 import ProductInfo from "./productComponents/ProductDetailsInfo"
 import ProductTabs from "./productComponents/ProductTabs"
 import { getSingleProductApi } from "@/lib/api/products/productsApis"
-import { addToCart } from "@/redux/Features/cartSlice/cartSlice"
-import { useDispatch } from "react-redux"
+import { addToCart, cartQuantityOf } from "@/redux/Features/cartSlice/cartSlice"
+import type { RootState } from "@/redux/store"
+import Toast from "../Toast/Toast"
+import { useDispatch, useSelector } from "react-redux"
 import AddToCartToast from "../Toast/AddToCartToast"
 
 const productData = {
@@ -58,7 +60,16 @@ export default function ProductDetailsPage({ productId }: { productId: string })
   }, [])
 
 
+  const cartItems = useSelector((state: RootState) => state.cart.items)
+  const stock: number | undefined = typeof productDetails?.stock === "number" ? productDetails.stock : undefined
+
   const addToCartHandler = (ringSize?: string) => {
+    if (typeof stock === "number") {
+      if (stock <= 0) return Toast.error("This piece is out of stock")
+      if (cartQuantityOf(cartItems, productDetails._id) >= stock) {
+        return Toast.error(stock === 1 ? "Only 1 in stock - it's already in your cart" : `Only ${stock} in stock - all are in your cart`)
+      }
+    }
     dispatch(
       addToCart({
         id: productDetails._id,
@@ -66,6 +77,7 @@ export default function ProductDetailsPage({ productId }: { productId: string })
         price: productDetails.price,
         image: productDetails.images[0],
         ringSize: ringSize ? Number(ringSize) : undefined, // 👈 added
+        stock,
       })
     )
     setShowToast(true)
@@ -92,6 +104,7 @@ export default function ProductDetailsPage({ productId }: { productId: string })
             productCategory={productDetails?.category}
             addToCartHandler={addToCartHandler}
             hasRingSize={productDetails?.hasRingSize}
+            stock={stock}
           />
         </div>
 

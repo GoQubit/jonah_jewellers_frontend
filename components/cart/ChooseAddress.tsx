@@ -98,7 +98,12 @@ export default function ChooseAddressPage({ walletCashUsed, coupon, walletCash }
       }
 
       if (res?.status !== 201 || !res.data?.razorpayOrder) {
-        Toast.error("Failed to create order. Try again.")
+        const msg: string = res?.data?.message || ""
+        Toast.error(
+          /out of stock|stock update failed/i.test(msg)
+            ? `${msg.replace(/^Stock update failed for:.*/i, "A piece in your cart just sold out")}. Please update your cart.`
+            : msg || "Failed to create order. Try again."
+        )
         setLoading(false)
         return
       }

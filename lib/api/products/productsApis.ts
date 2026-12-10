@@ -31,8 +31,9 @@ export const getSingleProductApi = async (product_id: string, params?: any) => {
       params: params
     })
     return response
-  } catch (error) {
-    return
+  } catch (error: any) {
+    // Return the response (e.g. 404) so callers can tell "gone" from "offline"
+    return error?.response
   }
 }
 

@@ -23,7 +23,7 @@ const CartItems = () => {
         ) : (
           items.map((item) => (
             <CartItem
-              key={item.id}
+              key={`${item.id}-${item.ringSize ?? ""}`}
               item={item}
               onRemove={() => dispatch(removeFromCart({ id: item.id, ringSize: item.ringSize }))}
               onQuantityChange={(q: any) => dispatch(updateQuantity({ id: item.id, quantity: q, ringSize: item.ringSize }))}

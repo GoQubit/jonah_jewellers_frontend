@@ -8,8 +8,9 @@ export const createOrderApi = async (payload: any) => {
   try {
     const response = await axiosInstance.post(`${order_url}`, payload)
     return response
-  } catch (error) {
-    return
+  } catch (error: any) {
+    // Return the error response so the UI can show the reason (e.g. out of stock)
+    return error?.response
   }
 }
 

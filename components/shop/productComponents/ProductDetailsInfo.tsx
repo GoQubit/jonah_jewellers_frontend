@@ -12,6 +12,7 @@ type ProductDetailsInfo = {
   productCategory: string
   addToCartHandler?: (ringSize?: string) => void
   hasRingSize?: boolean
+  stock?: number
 }
 export default function ProductInfo({
   name,
@@ -19,10 +20,12 @@ export default function ProductInfo({
   metalDetails,
   productCategory,
   addToCartHandler,
+  stock,
   hasRingSize = false, // 👈 default false
 }: ProductDetailsInfo) {
   const [pincode, setPincode] = useState("")
   const [ringSize, setRingSize] = useState("")
+  const soldOut = typeof stock === "number" && stock <= 0
 
   const metalQualityStr =
     productCategory === "GOLD"
@@ -100,13 +103,26 @@ export default function ProductInfo({
             className="fixed md:static bottom-0 left-0 right-0 z-30 bg-cream/95 md:bg-transparent backdrop-blur md:backdrop-blur-0 border-t md:border-0 border-gold-200 px-4 pt-3 md:p-0"
             style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}
           >
-            <Button
-              onClick={() => addToCartHandler?.(ringSize)} // 👈 pass ring size
-              variant="brand-solid"
-              className="!w-full md:!w-[240px] text-base md:text-lg !py-3.5"
-            >
-              Add To Cart
-            </Button>
+            {soldOut ? (
+              <Button
+                disabled
+                variant="brand-solid"
+                className="!w-full md:!w-[240px] text-base md:text-lg !py-3.5 opacity-50 cursor-not-allowed"
+              >
+                Out of Stock
+              </Button>
+            ) : (
+              <Button
+                onClick={() => addToCartHandler?.(ringSize)} // 👈 pass ring size
+                variant="brand-solid"
+                className="!w-full md:!w-[240px] text-base md:text-lg !py-3.5"
+              >
+                Add To Cart
+              </Button>
+            )}
+            {!soldOut && typeof stock === "number" && stock <= 3 && (
+              <p className="mt-2 text-center md:text-left text-xs font-semibold text-brand font-nunito">Only {stock} left</p>
+            )}
           </div>
 
 

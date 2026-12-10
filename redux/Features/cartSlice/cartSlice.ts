@@ -9,6 +9,8 @@ interface CartItem {
   specifications?: string;
   ringSize?: number;
   quantity: number;
+  /** Units the shop has (latest known). undefined = not checked yet. */
+  stock?: number;
 }
 
 interface CartState {
@@ -26,6 +28,12 @@ const cartSlice = createSlice({
   initialState,
   reducers: {
     addToCart: (state, action: PayloadAction<Omit<CartItem, 'quantity'>>) => {
+      // Never add more than the shop has (all ring sizes share one stock).
+      const stock = action.payload.stock
+      if (typeof stock === 'number') {
+        if (cartQuantityOf(state.items, action.payload.id) >= stock) return
+        state.items.forEach((i) => { if (i.id === action.payload.id) i.stock = stock })
+      }
 
       const existingItem = state.items.find(
         (item) => item.id === action.payload.id && item.ringSize === action.payload.ringSize // 👈 check ring size too
@@ -50,7 +58,12 @@ const cartSlice = createSlice({
         (item) => item.id === action.payload.id && item.ringSize === action.payload.ringSize // 👈 include ringSize
       );
       if (item) {
-        item.quantity = action.payload.quantity;
+        let quantity = action.payload.quantity;
+        if (typeof item.stock === 'number') {
+          const others = cartQuantityOf(state.items, item.id) - item.quantity;
+          quantity = Math.min(quantity, Math.max(item.stock - others, 0));
+        }
+        item.quantity = quantity;
         if (item.quantity <= 0) {
           state.items = state.items.filter((i) => i !== item);
         }
@@ -86,12 +99,29 @@ const cartSlice = createSlice({
         item.ringSize = action.payload.newRingSize;
       }
     },
+    // Latest stock from the server (cart page refresh). 0 = sold out / removed.
+    updateItemStock: (state, action: PayloadAction<{ id: string; stock: number }>) => {
+      state.items.forEach((i) => {
+        if (i.id === action.payload.id) i.stock = action.payload.stock
+      })
+    },
     clearCart: (state) => {
       state.items = [];
       state.total = 0;
     },
   },
 });
+
+/** Total units of a product in the cart (across ring sizes). */
+export function cartQuantityOf(items: CartItem[], id: string): number {
+  return items.filter((i) => i.id === id).reduce((n, i) => n + i.quantity, 0)
+}
+
+/** True when an item can't be bought as it is (sold out or more than stock). */
+export function isCartItemUnavailable(items: CartItem[], item: CartItem): boolean {
+  if (typeof item.stock !== 'number') return false
+  return item.stock <= 0 || cartQuantityOf(items, item.id) > item.stock
+}
 
 function calculateTotal(items: CartItem[]): number {
   return items.reduce((total, item) => total + item.price * item.quantity, 0);
@@ -102,6 +132,7 @@ export const {
   removeFromCart,
   updateQuantity,
   clearCart,
+  updateItemStock,
   updateRingSize,
   updateItemPrice,
 } = cartSlice.actions;

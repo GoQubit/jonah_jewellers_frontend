@@ -103,6 +103,7 @@ export default function ProductGrid() {
                 name={product.name}
                 price={product.price}
                 images={product.images}
+                stock={product?.stock}
                 badge={product?.badge}
                 isWishlisted={wishlistedItems.has(product.id)}
                 onAddToCart={handleAddToCart}

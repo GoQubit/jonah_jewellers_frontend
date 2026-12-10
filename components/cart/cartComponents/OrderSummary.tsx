@@ -1,4 +1,5 @@
 "use client"
+import { isCartItemUnavailable } from "@/redux/Features/cartSlice/cartSlice"
 
 import { Button } from "@/components/ui/buttons/Button"
 import Checkbox from "@/components/ui/Checkbox"
@@ -44,6 +45,7 @@ export function OrderSummary({
   // 🧠 Get user from Redux or any auth context
   const isAuth = useIsAuth()
   const { items } = useSelector((state: RootState) => state.cart)
+  const hasUnavailable = items.some((i) => isCartItemUnavailable(items, i))
 
   const [appliedPromo, setAppliedPromo] = useState<PromoCodeType | null>(null)
   const [isExpanded, setIsExpanded] = useState(false)
@@ -192,10 +194,16 @@ export function OrderSummary({
               </p>
             )}
 
+            {hasUnavailable && (
+              <p className="mb-3 rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-600">
+                Some pieces are out of stock or more than available. Update your cart to continue.
+              </p>
+            )}
             <Button
               variant="brand-solid"
-              className="w-full !text-lg !font-nunito !p-2 md:!p-3"
+              className="w-full !text-lg !font-nunito !p-2 md:!p-3 disabled:opacity-50"
               onClick={handlePlaceOrder}
+              disabled={hasUnavailable || items.length === 0}
             >
               {isAuth ? "Place Order" : "Login to Continue"}
             </Button>
