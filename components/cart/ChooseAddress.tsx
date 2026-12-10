@@ -157,6 +157,12 @@ export default function ChooseAddressPage({ walletCashUsed, coupon, walletCash }
         },
         notes: razorpayOrder.notes || {},
         theme: { color: "#A8741F" },
+        // Close checkout after 15 min. Unpaid orders are cancelled after 30
+        // min (stock + wallet released), so nobody pays an expired order.
+        timeout: 900,
+        modal: {
+          ondismiss: () => Toast.error("Payment not completed. Unpaid orders are cancelled after 30 minutes."),
+        },
         // Show UPI apps (GPay, PhonePe, Paytm, CRED, BHIM) inside the Android app WebView.
         // Ignored by Razorpay in normal mobile/desktop browsers.
         webview_intent: true,
