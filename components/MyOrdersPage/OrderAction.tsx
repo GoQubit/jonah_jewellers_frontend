@@ -29,7 +29,10 @@ export function OrderActions({ order, onChanged }: OrderActionsProps) {
   const isPaid = order.paymentStatus === "PAID"
   const isCancelled = order.orderStatus === "CANCELLED"
   const withinWindow = !order.createdAt || Date.now() - new Date(order.createdAt).getTime() < CANCEL_WINDOW_MS
-  const canCancel = ["PLACED", "CONFIRMED"].includes(order.orderStatus) && isPaid && withinWindow
+  // Cancel button is switched off for now (cancellations via support email).
+  // Set CANCEL_ENABLED = true to bring it back.
+  const CANCEL_ENABLED = false
+  const canCancel = CANCEL_ENABLED && ["PLACED", "CONFIRMED"].includes(order.orderStatus) && isPaid && withinWindow
   const wallet = Number(order.walletAmountUsed) || 0
   const online = isPaid ? Number(order.totalAmount) || 0 : 0
   const a: any = order.shippingAddress || {}
