@@ -1,184 +1,161 @@
-// import { Card } from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
+"use client"
 import { formatDate } from "@/utils/formatDate"
 
-interface OrderItem {
+// Shape of an order as the backend returns it (toJSON gives `id`, not `_id`).
+export interface InvoiceOrderItem {
   product: string
   name: string
   productPrice: number
   makingCharges: number
-  additionalCharges: number
+  additionalCharges?: number
   totalPrice: number
-  taxPercent: number
   taxAmount: number
   totalAmount: number
   quantity: number
-  primaryImage: string | null
 }
-
-interface ShippingAddress {
-  name: string
-  phone: string
-  email: string
-  addressLine1: string
-  city: string
-  state: string
-  pinCode: string
-  country: string
-}
-
-interface Order {
+export interface InvoiceOrder {
   id: string
-  createdBy: number
-  items: OrderItem[]
+  items: InvoiceOrderItem[]
   amount: number
   taxAmount: number
+  orderTotal?: number
+  walletAmountUsed?: number
   totalAmount: number
-  shippingAddress: ShippingAddress
+  shippingAddress: {
+    name?: string
+    phone?: string
+    email?: string
+    line1?: string
+    line2?: string
+    city?: string
+    state?: string
+    pinCode?: string | number
+    country?: string
+  }
   paymentMode: string
   paymentStatus: string
   orderStatus: string
-  couponCode: string | null
   createdAt: string
-  updatedAt: string
-  trackingLink: string
 }
 
-interface InvoiceComponentProps {
-  order: Order
+const inr = (n?: number) =>
+  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(Number(n) || 0)
+
+export const invoiceNumber = (order?: { id?: string }) =>
+  order?.id ? `JJ-${order.id.replace(/-/g, "").slice(0, 8).toUpperCase()}` : ""
+
+const STATUS: Record<string, string> = {
+  PAID: "Paid",
+  PENDING: "Payment pending",
+  FAILED: "Payment failed",
+  REFUNDED: "Refunded",
 }
 
-export default function InvoiceComponent({ order }: InvoiceComponentProps) {
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-    }).format(amount)
+/**
+ * The invoice sheet. Same markup is shown on screen and captured for the PDF,
+ * so it uses plain flex layouts that look right at phone and A4 width.
+ */
+export default function InvoiceComponent({ order }: { order: InvoiceOrder | null }) {
+  if (!order) {
+    return <div className="rounded-3xl bg-white border border-gold-100 shadow-card h-96 animate-pulse" />
   }
+  const a = order.shippingAddress || {}
+  const orderTotal = order.orderTotal ?? (Number(order.amount) || 0) + (Number(order.taxAmount) || 0)
+  const wallet = Number(order.walletAmountUsed) || 0
+  const online = Number(order.totalAmount) || 0
+  const paid = order.paymentStatus === "PAID"
 
   return (
-    <div className="p-8 bg-card border rounded-lg shadow-md ">
-      {/* Invoice Header */}
-      <div className="flex justify-between items-start mb-8">
-        <div>
-          <h2 className="text-2xl font-bold text-foreground">INVOICE</h2>
-          <p className="text-sm text-muted-foreground mt-1">Order ID: {order?.id}</p>
+    <div id="invoice-sheet" className="rounded-3xl bg-white border border-gold-100 shadow-card overflow-hidden text-ink font-nunito">
+      {/* Header band */}
+      <div className="bg-gradient-wine text-white px-5 py-5 sm:px-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/logo2.png" alt="Jonah Jewels" className="h-12 w-auto rounded-lg bg-white/95 px-2 py-1" />
+          <div>
+            <p className="font-besley text-xl font-semibold leading-tight">Invoice</p>
+            <p className="text-xs text-white/70">Jonah Jewels · support@jonahjewels.com</p>
+          </div>
         </div>
-        <div className="text-right">
-          <p className="text-sm font-semibold text-foreground">Invoice Date</p>
-          <p className="text-sm text-muted-foreground">{formatDate(order?.createdAt || '')}</p>
+        <div className="text-right text-sm">
+          <p className="text-gold-200 font-semibold">{invoiceNumber(order)}</p>
+          <p className="text-white/75">{formatDate(order.createdAt)}</p>
         </div>
       </div>
 
-      <Separator className="mb-8" />
-
-      {/* Customer & Order Info */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-        {/* Billing Address */}
-        <div>
-          <p className="text-sm font-semibold text-foreground mb-3">Bill To</p>
-          <div className="text-sm text-muted-foreground space-y-1">
-            <p className="font-medium text-foreground">{order?.shippingAddress.name}</p>
-            <p>{order?.shippingAddress.addressLine1}</p>
-            <p>
-              {order?.shippingAddress.city}, {order?.shippingAddress.state} {order?.shippingAddress.pinCode}
+      <div className="px-5 py-6 sm:px-8 space-y-6">
+        {/* Bill to + status */}
+        <div className="flex flex-wrap gap-6 justify-between">
+          <div className="min-w-[200px] flex-1">
+            <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">Billed & shipped to</p>
+            <p className="font-semibold">{a.name || "Customer"}</p>
+            <div className="text-sm text-muted-foreground leading-relaxed">
+              {a.line1 && <p>{a.line1}</p>}
+              {a.line2 && <p>{a.line2}</p>}
+              <p>{[a.city, a.state].filter(Boolean).join(", ")}{a.pinCode ? ` - ${a.pinCode}` : ""}</p>
+              {a.country && <p>{a.country}</p>}
+              {a.phone && <p>Phone: +91 {a.phone}</p>}
+              {a.email && <p>Email: {a.email}</p>}
+            </div>
+          </div>
+          <div className="min-w-[180px] text-sm space-y-1.5">
+            <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">Order details</p>
+            <p><span className="text-muted-foreground">Order ID: </span><span className="break-all">{order.id}</span></p>
+            <p><span className="text-muted-foreground">Payment: </span>
+              <span className={paid ? "text-emerald-700 font-semibold" : "text-red-600 font-semibold"}>{STATUS[order.paymentStatus] || order.paymentStatus}</span>
             </p>
-            <p>{order?.shippingAddress.country}</p>
-            <p className="pt-2">
-              <span className="font-medium">Phone:</span> {order?.shippingAddress.phone}
-            </p>
-            <p>
-              <span className="font-medium">Email:</span> {order?.shippingAddress.email}
-            </p>
+            <p><span className="text-muted-foreground">Paid via: </span>{order.paymentMode === "WALLET" ? "Kitty wallet" : wallet > 0 ? "Kitty wallet + online" : "Online"}</p>
           </div>
         </div>
 
-        {/* Order Details */}
-        <div>
-          <div className="space-y-3">
-            <div className="flex justify-between text-sm">
-              <span className="text-muted-foreground">Order Status:</span>
-              <span className="font-medium text-foreground">{order?.orderStatus}</span>
-            </div>
-            <div className="flex justify-between text-sm">
-              <span className="text-muted-foreground">Payment Mode:</span>
-              <span className="font-medium text-foreground">{order?.paymentMode}</span>
-            </div>
-            <div className="flex justify-between text-sm">
-              <span className="text-muted-foreground">Payment Status:</span>
-              <span
-                className={`font-medium ${order?.paymentStatus === "PENDING" ? "text-orange-600" : "text-green-600"}`}
-              >
-                {order?.paymentStatus}
-              </span>
-            </div>
-            {order?.trackingLink && (
-              <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">Tracking:</span>
-                <span className="font-medium text-foreground">{order?.trackingLink}</span>
+        {/* Items */}
+        <div className="rounded-2xl border border-gold-100 overflow-hidden">
+          <div className="flex bg-gold-50 text-[11px] uppercase tracking-wide text-muted-foreground px-4 py-2.5">
+            <span className="flex-1">Item</span>
+            <span className="w-10 text-center">Qty</span>
+            <span className="w-24 text-right">Amount</span>
+          </div>
+          {order.items.map((it, i) => (
+            <div key={i} className="flex px-4 py-3 border-t border-gold-100 text-sm">
+              <div className="flex-1 min-w-0 pr-2">
+                <p className="font-semibold">{it.name}</p>
+                <p className="text-xs text-muted-foreground">
+                  Metal {inr(it.productPrice)} · Making {inr(it.makingCharges)}
+                  {it.additionalCharges ? ` · Other ${inr(it.additionalCharges)}` : ""}
+                </p>
               </div>
-            )}
-          </div>
+              <span className="w-10 text-center">{it.quantity}</span>
+              <span className="w-24 text-right font-semibold">{inr(it.totalPrice)}</span>
+            </div>
+          ))}
         </div>
-      </div>
 
-      <Separator className="mb-8" />
-
-      {/* Items Table */}
-      <div className="mb-8 overflow-x-auto">
-        <table className="w-full min-w-[500px] text-sm">
-          <thead>
-            <tr className="border-b border-border">
-              <th className="text-left py-3 px-2 font-semibold text-foreground">Product</th>
-              <th className="text-center py-3 px-2 font-semibold text-foreground">Qty</th>
-              <th className="text-right py-3 px-2 font-semibold text-foreground">Unit Price</th>
-              <th className="text-right py-3 px-2 font-semibold text-foreground">Making Charges</th>
-              <th className="text-right py-3 px-2 font-semibold text-foreground">Total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {order?.items.map((item, index) => (
-              <tr key={index} className="border-b border-border hover:bg-muted/50">
-                <td className="py-4 px-2">
-                  <p className="font-medium text-foreground">{item.name}</p>
-                  <p className="text-xs text-muted-foreground">{item.product}</p>
-                </td>
-                <td className="text-center py-4 px-2 text-foreground">{item.quantity}</td>
-                <td className="text-right py-4 px-2 text-foreground">{formatCurrency(item.productPrice)}</td>
-                <td className="text-right py-4 px-2 text-foreground">{formatCurrency(item.makingCharges)}</td>
-                <td className="text-right py-4 px-2 font-medium text-foreground">{formatCurrency(item.totalPrice)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <Separator className="mb-8" />
-
-      {/* Summary */}
-      <div className="flex justify-end mb-8">
-        <div className="w-full md:w-80 space-y-3">
-          <div className="flex justify-between text-sm">
-            <span className="text-muted-foreground">Subtotal:</span>
-            <span className="text-foreground">{formatCurrency(order?.amount)}</span>
+        {/* Totals */}
+        <div className="ml-auto w-full max-w-sm text-sm space-y-2">
+          <Row label="Subtotal" value={inr(order.amount)} />
+          <Row label="GST (3%)" value={inr(order.taxAmount)} />
+          <div className="border-t border-gold-100 pt-2">
+            <Row label="Order total" value={inr(orderTotal)} bold />
           </div>
-          <div className="flex justify-between text-sm">
-            <span className="text-muted-foreground">Tax (3%):</span>
-            <span className="text-foreground">{formatCurrency(order?.taxAmount)}</span>
-          </div>
-          <div className="border-t border-border pt-3 flex justify-between">
-            <span className="font-semibold text-foreground">Total Amount:</span>
-            <span className="font-bold text-lg text-foreground">{formatCurrency(order?.totalAmount)}</span>
-          </div>
+          {wallet > 0 && <Row label="Paid from kitty wallet" value={`- ${inr(wallet)}`} green />}
+          {(wallet === 0 || online > 0) && (
+            <Row label={paid ? "Paid online" : "Amount due"} value={inr(online)} />
+          )}
         </div>
-      </div>
 
-      {/* Footer */}
-      <Separator className="mb-6" />
-      <div className="text-center text-xs text-muted-foreground">
-        <p>Thank you for your business!</p>
-        <p className="mt-2">For any queries, please contact us at support@jonahjewels.com</p>
+        <p className="text-center text-xs text-muted-foreground pt-2 border-t border-gold-100">
+          Thank you for shopping with Jonah Jewels. For any queries, email support@jonahjewels.com
+        </p>
       </div>
+    </div>
+  )
+}
+
+function Row({ label, value, bold, green }: { label: string; value: string; bold?: boolean; green?: boolean }) {
+  return (
+    <div className={`flex justify-between ${bold ? "font-semibold text-base" : ""} ${green ? "text-emerald-700" : ""}`}>
+      <span className={bold || green ? "" : "text-muted-foreground"}>{label}</span>
+      <span>{value}</span>
     </div>
   )
 }

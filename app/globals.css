@@ -297,3 +297,9 @@ body::-webkit-scrollbar {
 /* Horizontal scroll rows without a visible scrollbar */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Printing an invoice: only the invoice sheet, no site chrome */
+@media print {
+  header, nav, footer { display: none !important; }
+  body { background: #fff !important; }
+}

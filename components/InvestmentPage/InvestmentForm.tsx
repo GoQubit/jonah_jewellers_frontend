@@ -144,10 +144,11 @@ export function InvestmentForm() {
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-wine/15 bg-wine/5 px-4 py-3">
-          <p className="text-red-600 font-medium text-sm">*Limited Time Opportunity!</p>
-          <p className="text-red-600 text-sm">
-            Gold prices are surging. Analysts predict 20%+ growth in next 12 months. Lock in today's rate!
+        <div className="mt-4 rounded-2xl border border-gold-200 bg-gold-50 px-4 py-3">
+          <p className="text-ink font-semibold text-sm">Buy at today&apos;s gold rate</p>
+          <p className="text-muted-foreground text-xs mt-0.5 leading-relaxed">
+            Your gold is booked at the current rate. Gold prices can go up or down; returns
+            and lock-in follow the terms of your plan.
           </p>
         </div>
       </div>

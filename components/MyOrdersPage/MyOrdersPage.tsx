@@ -53,23 +53,31 @@ export default function MyOrdersPage() {
   const [ordersList, setOrdersList] = useState<Order[]>([])
   const [page, setPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
+  const [filter, setFilter] = useState("")
+  const [loaded, setLoaded] = useState(false)
 
   const fetchOrders = async (pageNumber: number) => {
-    const params = { limit: 5, page: pageNumber, sortBy: '-createdAt' }
+    const params: any = { limit: 5, page: pageNumber, sortBy: '-createdAt' }
+    if (filter) params.orderStatus = filter
     const res = await getAllOrdersApi(params)
     if (res?.status === 200) {
       setOrdersList(res.data.results)
       setTotalPages(res.data.totalPages)
     }
+    setLoaded(true)
   }
 
   useEffect(() => {
     fetchOrders(page)
-  }, [page])
+  }, [page, filter])
 
+  const changeFilter = (id: string) => {
+    setFilter(id)
+    setPage(1)
+  }
 
-  // ✅ If no items in cart, show empty cart UI
-  if (!ordersList || ordersList.length === 0) {
+  // No orders at all (not just none in this filter)
+  if (loaded && !filter && (!ordersList || ordersList.length === 0)) {
     return (
       <div className="wrapper py-8">
         <EmptyOrder />
@@ -81,6 +89,7 @@ export default function MyOrdersPage() {
     <div className="min-h-screen bg-background p-4 md:p-6">
       <div className="max-w-6xl mx-auto space-y-6">
         <h1 className=" text-2xl ">My Orders</h1>
+        <OrderFilters activeFilter={filter} setActiveFilter={changeFilter} />
         {/* Header with Search and Filters */}
 
         {/* <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
@@ -97,8 +106,12 @@ export default function MyOrdersPage() {
             <OrderCard
               key={`${order.id}-${index}`}
               order={order}
+              onChanged={() => fetchOrders(page)}
             />
           ))}
+          {loaded && ordersList.length === 0 && (
+            <p className="py-12 text-center text-muted-foreground">No orders here yet.</p>
+          )}
         </div>
 
 

@@ -63,10 +63,10 @@ export function KittyInvestmentPlanCard({ plan, onChanged = () => {} }: KittyInv
           <p className="font-semibold">{formatCurrency(plan.amountPaid)}</p>
         </div>
         {
-          plan.bonus &&
-          <div className="flex justify-between items-center text-green-500">
+          Number(plan.bonus) > 0 &&
+          <div className="flex justify-between items-center text-emerald-600">
             <p className="">Bonus</p>
-            <p className="font-semibold">{plan.bonus}</p>
+            <p className="font-semibold">{formatCurrency(Number(plan.bonus))}</p>
           </div>
         }
         <div className="flex justify-between items-center">

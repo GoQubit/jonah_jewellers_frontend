@@ -1,16 +1,12 @@
 "use client"
-import { BiSolidDiscount } from "react-icons/bi"
 import { CiShop } from "react-icons/ci"
 import { FiPlus } from "react-icons/fi"
 import { Card } from "../ui/Card"
 import { useRouter } from "next/navigation"
-import { useState } from "react"
-import { CouponModal } from "./CouponModal"
 
 
 export function ActionButtons() {
   const router = useRouter()
-  const [isCouponModalOpen, setIsCouponModalOpen] = useState(false)
 
   const actionItems = [
     {
@@ -31,19 +27,10 @@ export function ActionButtons() {
       borderColor: "border-gold-100",
       onClick: () => router.push('/shop/jewellery')
     },
-    {
-      title: "My Coupons",
-      subtitle: "3 Available",
-      icon: BiSolidDiscount,
-      bgColor: "bg-gold-100",
-      iconColor: "text-brand",
-      borderColor: "border-gold-100",
-      onClick: () => setIsCouponModalOpen(true),
-    },
   ]
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-8">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
       {actionItems.map((item, index) => {
         const Icon = item.icon
         return (
@@ -65,7 +52,6 @@ export function ActionButtons() {
         )
       })}
 
-      <CouponModal isOpen={isCouponModalOpen} onClose={() => setIsCouponModalOpen(false)} />
     </div>
   )
 }

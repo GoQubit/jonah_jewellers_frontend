@@ -92,3 +92,12 @@ export const getOrdersAnalyticsAdminApi = async (params?: any) => {
     throw new Error(error?.response?.data?.message || error?.message)
   }
 }
+
+// Customer cancels their own order (before it ships)
+export const cancelOrderApi = async (orderId: string, reason = "") => {
+  try {
+    return await axiosInstance.put(`${order_url}/cancel/${orderId}`, { reason })
+  } catch (error: any) {
+    return error?.response
+  }
+}

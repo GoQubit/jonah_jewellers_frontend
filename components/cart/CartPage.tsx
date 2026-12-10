@@ -22,7 +22,6 @@ const CartPage = () => {
   const [availableWalletCash, setAvailableWalletCash] = useState(0)
   const [buyerWallet, setBuyerWallet] = useState(null);
   const [sellerWallet, setSellerWallet] = useState(null);
-  const [promoCode, setPromoCode] = useState("")
   const isAuth = useIsAuth()
   
 
@@ -116,7 +115,6 @@ const CartPage = () => {
         cartStep === 'chooseAddress' &&
         <ChooseAddress
           walletCashUsed={useWalletCash}
-          coupon={promoCode}
           walletCash={availableWalletCash}
         />
       }
@@ -131,8 +129,6 @@ const CartPage = () => {
               nextStep={() => { setCartStep('chooseAddress') }}
               setUseWalletCash={setUseWalletCash}
               useWalletCash={useWalletCash}
-              promoCode={promoCode}
-              setPromoCode={setPromoCode}
               walletCash={availableWalletCash}
             />
           </div>

@@ -1,29 +1,25 @@
 "use client"
 
 import { cn } from "@/utils/cn"
-import { useState } from "react"
 
-const filters = [
-  { id: "all", label: "All Orders" },
-  { id: "shipped", label: "Shipped" },
-  { id: "delivered", label: "Delivered" },
+// id = backend orderStatus ("" = all)
+export const ORDER_FILTERS = [
+  { id: "", label: "All" },
+  { id: "PLACED", label: "Placed" },
+  { id: "SHIPPED", label: "Shipped" },
+  { id: "DELIVERED", label: "Delivered" },
+  { id: "CANCELLED", label: "Cancelled" },
 ]
 
-export function OrderFilters() {
-  const [activeFilter, setActiveFilter] = useState("all")
-
+export function OrderFilters({ activeFilter, setActiveFilter }: { activeFilter: string; setActiveFilter: (id: string) => void }) {
+  const filters = ORDER_FILTERS
   return (
-    <div className="flex gap-1 bg-muted p-1 rounded-lg">
+    <div className="flex gap-2 overflow-x-auto no-scrollbar py-1 -mx-1 px-1">
       {filters.map((filter) => (
         <button
           key={filter.id}
           onClick={() => setActiveFilter(filter.id)}
-          className={cn(
-            "px-4 py-2 text-sm font-medium rounded-md transition-colors",
-            activeFilter === filter.id
-              ? "bg-background text-foreground shadow-sm"
-              : "text-muted-foreground hover:text-foreground",
-          )}
+          className={cn("jj-chip shrink-0", activeFilter === filter.id && "jj-chip-active")}
         >
           {filter.label}
         </button>

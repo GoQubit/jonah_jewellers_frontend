@@ -44,9 +44,9 @@ const features = [
   },
   {
     icon: FaArrowTrendUp,
-    title: "Guaranteed",
-    subtitle: "Fixed Profit",
-    description: "As per our investment plans",
+    title: "Planned",
+    subtitle: "Returns",
+    description: "As per your plan terms",
     bgColor: "bg-gradient-gold shadow-[0_10px_24px_-10px_rgba(201,151,58,0.9)]",
     iconColor: "text-wine",
   },

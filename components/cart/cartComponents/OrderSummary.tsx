@@ -3,31 +3,17 @@ import { isCartItemUnavailable } from "@/redux/Features/cartSlice/cartSlice"
 
 import { Button } from "@/components/ui/buttons/Button"
 import Checkbox from "@/components/ui/Checkbox"
-import { Input } from "@/components/ui/Input"
 import { useState, useMemo } from "react"
 import { RootState } from "@/redux/store"
 import { useSelector } from "react-redux"
-import { IoMdPricetag } from "react-icons/io"
 import { useRouter, usePathname } from "next/navigation"
 import useIsAuth from "@/hooks/useIsAuth"
 
-type PromoCodeType = {
-  code: string
-  discount: number // flat discount in INR
-}
-
-const PROMO_CODES: PromoCodeType[] = [
-  { code: "SAVE100", discount: 100 },
-  { code: "WELCOME250", discount: 250 },
-  { code: "FESTIVE500", discount: 500 },
-]
 
 type OrderSummaryProps = {
   nextStep?: () => void
   setUseWalletCash: Function
   useWalletCash: boolean
-  setPromoCode: Function
-  promoCode: string
   walletCash?: number
 }
 
@@ -35,8 +21,6 @@ export function OrderSummary({
   nextStep,
   setUseWalletCash,
   useWalletCash,
-  setPromoCode,
-  promoCode,
   walletCash = 0
 }: OrderSummaryProps) {
   const router = useRouter()
@@ -47,19 +31,16 @@ export function OrderSummary({
   const { items } = useSelector((state: RootState) => state.cart)
   const hasUnavailable = items.some((i) => isCartItemUnavailable(items, i))
 
-  const [appliedPromo, setAppliedPromo] = useState<PromoCodeType | null>(null)
-  const [isExpanded, setIsExpanded] = useState(false)
-  const [promoCodeInvalid, setPromoCodeInvalid] = useState(false)
 
   // 🔹 Calculate cart total
   const total = useMemo(() => {
     return items.reduce((acc, item) => acc + (item.price ?? 0) * (item.quantity ?? 1), 0)
   }, [items])
 
-  // 🔹 Deduct promo first
+  // 🔹 Cart total (no promo codes for now)
   const discountedTotal = useMemo(() => {
-    return appliedPromo ? Math.max(total - appliedPromo.discount, 0) : total
-  }, [total, appliedPromo])
+    return total
+  }, [total])
 
   // 🔹 GST is on the jewellery price. The wallet is just a way to pay,
   //    so it comes off the final total (same as the backend).
@@ -90,24 +71,8 @@ export function OrderSummary({
 
     // 🛒 Proceed to next step if logged in
     if (nextStep) nextStep()
-    console.log("Placing order with payable:", payableAmount, "Applied promo:", appliedPromo)
   }
 
-  // ✅ Handle promo apply
-  const handleApply = () => {
-    const found = PROMO_CODES.find(
-      (promo) => promo.code.toLowerCase() === promoCode.trim().toLowerCase()
-    )
-    if (found) {
-      setAppliedPromo(found)
-      setPromoCode("")
-      setPromoCodeInvalid(false)
-    } else {
-      setPromoCodeInvalid(true)
-    }
-  }
-
-  const handleRemovePromo = () => setAppliedPromo(null)
 
   return (
     <>
@@ -128,19 +93,6 @@ export function OrderSummary({
             Tax included and shipping calculated at checkout
           </p>
 
-          {appliedPromo && (
-            <div className="flex items-center justify-between text-sm font-nunito text-brand">
-              <span>
-                Promo Applied (<strong>{appliedPromo.code}</strong>)
-              </span>
-              <div className="flex items-center gap-2">
-                <span>- {formatPrice(appliedPromo.discount)}</span>
-                <button onClick={handleRemovePromo} className="text-xs text-red-500 underline">
-                  Remove
-                </button>
-              </div>
-            </div>
-          )}
 
           {/* Wallet Checkbox */}
           {
@@ -215,40 +167,6 @@ export function OrderSummary({
         </div>
       </div>
 
-      {/* Promo section */}
-      <div className="pt-4">
-        {!appliedPromo && (
-          <>
-            <button
-              onClick={() => setIsExpanded(!isExpanded)}
-              className="flex items-center gap-2 text-sm text-brand transition-colors underline cursor-pointer "
-            >
-              <IoMdPricetag className="w-4 h-4" />
-              <span>Enter a Gift Card or Promo Code</span>
-            </button>
-
-            {isExpanded && (
-              <div className="mt-3 flex gap-2">
-                <Input
-                  placeholder="Enter promo code"
-                  value={promoCode}
-                  onChange={(e) => setPromoCode(e.target.value)}
-                  className="flex-1"
-                />
-                <Button variant="brand-solid" onClick={handleApply}>
-                  Apply
-                </Button>
-              </div>
-            )}
-
-            {promoCodeInvalid && (
-              <span className="text-sm text-red-500 self-center">
-                The coupon code entered is not valid.
-              </span>
-            )}
-          </>
-        )}
-      </div>
     </>
   )
 }

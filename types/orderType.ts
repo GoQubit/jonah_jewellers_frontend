@@ -5,6 +5,11 @@ export interface Order {
   amount: number
   taxAmount: number
   totalAmount: number
+  /** Full order value incl. GST (totalAmount is what was left to pay online) */
+  orderTotal?: number
+  walletAmountUsed?: number
+  createdAt?: string
+  cancellationReason?: string
   paymentMode: string
   paymentStatus: string
   orderStatus: string
@@ -17,7 +22,9 @@ export interface ShippingAddressType {
   name: string
   phone: string
   email: string
-  addressLine1: string
+  line1?: string
+  line2?: string
+  addressLine1?: string
   city: string
   state: string
   pinCode: string

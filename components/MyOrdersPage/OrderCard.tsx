@@ -11,9 +11,10 @@ import { Order } from "@/types/orderType"
 
 interface OrderCardProps {
   order: Order
+  onChanged?: () => void
 }
 
-export function OrderCard({ order }: OrderCardProps) {
+export function OrderCard({ order, onChanged }: OrderCardProps) {
   const [showAddress, setShowAddress] = useState(false)
 
   return (
@@ -29,7 +30,7 @@ export function OrderCard({ order }: OrderCardProps) {
       </div>
 
       {/* Actions */}
-      <OrderActions order={order} />
+      <OrderActions order={order} onChanged={onChanged} />
     </Card>
   )
 }

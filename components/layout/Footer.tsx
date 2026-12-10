@@ -5,6 +5,13 @@ import { BsInstagram, BsMailbox, BsWhatsapp, BsYoutube } from "react-icons/bs";
 import { FaFacebook } from "react-icons/fa";
 import { IoMailOutline } from "react-icons/io5";
 
+// Add your profile URLs here; empty ones are hidden.
+const SOCIAL_LINKS = [
+  { label: "Instagram", href: "", Icon: BsInstagram },
+  { label: "Facebook", href: "", Icon: FaFacebook },
+  { label: "YouTube", href: "", Icon: BsYoutube },
+]
+
 export default function Footer() {
   return (
     <div>
@@ -130,17 +137,17 @@ export default function Footer() {
               © {new Date().getFullYear()} Jonah Jewels. All Rights Reserved.
             </p>
 
-            <div className="flex gap-4">
-              <a href="#" className="text-white/60 hover:text-white transition-colors">
-                <BsInstagram className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-white/60 hover:text-white transition-colors">
-                <FaFacebook className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-white/60 hover:text-white transition-colors">
-                <BsYoutube className="w-5 h-5" />
-              </a>
-            </div>
+            {/* Icons appear once a real link is added in SOCIAL_LINKS */}
+            {SOCIAL_LINKS.some((s) => s.href) && (
+              <div className="flex gap-4">
+                {SOCIAL_LINKS.filter((s) => s.href).map(({ href, label, Icon }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
+                    className="text-white/60 hover:text-white transition-colors">
+                    <Icon className="w-5 h-5" />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </footer>

@@ -11,7 +11,7 @@ export function HeroSection() {
       eyebrow="Jonah Seller"
       title="Invest in Gold & Become a"
       highlight="JONAH SELLER (मैं भी सुनार)"
-      description="Start your gold investment journey with just ₹10,000. Enjoy fixed profits, secure investments, and the flexibility to withdraw cash or purchase gold at wholesale rates."
+      description="Start your gold investment journey with just ₹10,000. Backed by physical gold, with the flexibility to withdraw cash or buy jewellery at wholesale rates."
       chips={[
         { icon: <FaRupeeSign />, label: "Start with ₹10,000" },
         { icon: <AiFillGold />, label: "Wholesale gold rates" },

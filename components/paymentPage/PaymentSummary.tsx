@@ -50,7 +50,7 @@ export function PaymentSummary({ paymentData }: PaymentSummaryProps) {
               </div>
 
               <div className="flex justify-between" >
-                <span className="text-sm font-bold">Total Payable:</span>
+                <span className="text-sm font-bold">Plan Total:</span>
                 <span className="font-bold">₹{(paymentData.totalValue - paymentData.savings).toLocaleString()}</span>
               </div>
 

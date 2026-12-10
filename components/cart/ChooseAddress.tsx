@@ -83,7 +83,6 @@ export default function ChooseAddressPage({ walletCashUsed, coupon, walletCash }
           ringSize: item.ringSize,
         })),
         walletCashUsed: walletCashUsed || false,
-        coupon: coupon || null,
         shippingAddress: restAddress,
       }
 
