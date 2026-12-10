@@ -105,6 +105,7 @@ export default function ProductDetailsPage({ productId }: { productId: string })
             addToCartHandler={addToCartHandler}
             hasRingSize={productDetails?.hasRingSize}
             stock={stock}
+            productId={productDetails?._id}
           />
         </div>
 

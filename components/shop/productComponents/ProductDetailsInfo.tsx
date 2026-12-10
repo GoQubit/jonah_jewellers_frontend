@@ -4,6 +4,10 @@ import { useState } from "react"
 import { Input } from "@/components/ui/Input"
 import { Button } from "@/components/ui/buttons/Button"
 import { ringSizes } from "@/data/ringSizes"
+import Link from "next/link"
+import { useSelector } from "react-redux"
+import type { RootState } from "@/redux/store"
+import CartQuantityStepper from "@/components/cart/CartQuantityStepper"
 
 type ProductDetailsInfo = {
   name: string
@@ -13,6 +17,7 @@ type ProductDetailsInfo = {
   addToCartHandler?: (ringSize?: string) => void
   hasRingSize?: boolean
   stock?: number
+  productId?: string
 }
 export default function ProductInfo({
   name,
@@ -21,11 +26,15 @@ export default function ProductInfo({
   productCategory,
   addToCartHandler,
   stock,
+  productId,
   hasRingSize = false, // 👈 default false
 }: ProductDetailsInfo) {
   const [pincode, setPincode] = useState("")
   const [ringSize, setRingSize] = useState("")
   const soldOut = typeof stock === "number" && stock <= 0
+  const cartItems = useSelector((state: RootState) => state.cart.items)
+  const selectedRing = ringSize ? Number(ringSize) : undefined
+  const inCart = !!productId && cartItems.some((i) => i.id === productId && i.ringSize === selectedRing)
 
   const metalQualityStr =
     productCategory === "GOLD"
@@ -103,7 +112,14 @@ export default function ProductInfo({
             className="fixed md:static bottom-0 left-0 right-0 z-30 bg-cream/95 md:bg-transparent backdrop-blur md:backdrop-blur-0 border-t md:border-0 border-gold-200 px-4 pt-3 md:p-0"
             style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}
           >
-            {soldOut ? (
+            {inCart && productId ? (
+              <div className="flex items-center gap-3 md:max-w-[360px]">
+                <CartQuantityStepper id={productId} ringSize={selectedRing} stock={stock} size="lg" className="flex-1 md:flex-none md:w-[200px]" />
+                <Link href="/cart" className="shrink-0 rounded-xl border-[1.5px] border-brand text-brand font-semibold font-nunito px-4 py-3 text-sm">
+                  Go to Cart
+                </Link>
+              </div>
+            ) : soldOut ? (
               <Button
                 disabled
                 variant="brand-solid"

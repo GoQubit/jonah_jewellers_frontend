@@ -12,6 +12,7 @@ import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "@/redux/store";
 import { addToCart, cartQuantityOf } from "@/redux/Features/cartSlice/cartSlice";
 import Toast from "@/components/Toast/Toast";
+import CartQuantityStepper from "@/components/cart/CartQuantityStepper";
 import { useRouter } from "next/navigation";
 
 
@@ -155,7 +156,21 @@ export default function ProductCard({
           </div>
           
           {
-            isShowAddToCartBtn &&
+            isShowAddToCartBtn && cartItems.some((i) => i.id === id && i.ringSize === undefined) &&
+            <CartQuantityStepper id={id} stock={stock} className="mt-auto w-full" />
+          }
+          {
+            isShowAddToCartBtn && !cartItems.some((i) => i.id === id && i.ringSize === undefined) &&
+            cartItems.some((i) => i.id === id) &&
+            <button
+              onClick={(e) => { e.stopPropagation(); router.push("/cart") }}
+              className="mt-auto w-full flex items-center justify-center gap-1.5 bg-gold-50 border-[1.5px] border-brand text-brand text-xs md:text-sm font-semibold py-2 md:py-2.5 px-3 rounded-xl font-nunito"
+            >
+              <PiShoppingCartSimple className="w-4 h-4" /> In cart ({cartQuantityOf(cartItems, id)}) · View
+            </button>
+          }
+          {
+            isShowAddToCartBtn && !cartItems.some((i) => i.id === id) &&
             <button
               onClick={handleAddToCart}
               className="mt-auto w-full flex items-center justify-center gap-1.5 bg-white border-[1.5px] border-brand text-brand hover:bg-gradient-button hover:text-white hover:border-transparent text-xs md:text-sm font-semibold py-2 md:py-2.5 px-3 rounded-xl transition-all duration-300 font-nunito active:scale-[0.97]"
