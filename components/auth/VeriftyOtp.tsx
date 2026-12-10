@@ -61,7 +61,7 @@ const VerifyOTP = ({ nextStep, backStep }: { nextStep: Function, backStep: Funct
         // Redirect after login
         if (res.data.isNewUser) {
           // Pass original redirect to profile
-          router.push(`/profile?redirect=${encodeURIComponent(redirect)}`)
+          router.push(`/profile/complete?redirect=${encodeURIComponent(redirect)}`)
         }
         else if (res.data.user.role === 'ADMIN') {
           router.push(`/admin`)

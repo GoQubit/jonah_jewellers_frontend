@@ -2,6 +2,7 @@
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import BottomNav from '@/components/layout/BottomNav';
+import ProfileCompletionGuard from '@/components/auth/ProfileCompletionGuard';
 import { usePathname } from 'next/navigation';
 import React from 'react'
 import { ToastContainer } from 'react-toastify'
@@ -10,7 +11,7 @@ const excludeHeaderPathRegex = [
   /^\/cart?$/,
   /^\/admin.*?$/,
   /^\/orders.*?$/,
-  /^\/profile?$/,
+  /^\/profile(\/.*)?$/,
   /^\/payment?$/,
   /^\/login?$/,
   /^\/help-and-support?$/,
@@ -29,6 +30,7 @@ const excludeBottomNavPathRegex = [
   /^\/checkout.*?$/,
   /^\/payment.*?$/,
   /^\/shop\/product.*?$/,
+  /^\/profile\/(complete|edit).*$/,
 ]
 
 const MainLayoutWrapper = ({ children }: { children: any }) => {
@@ -70,7 +72,7 @@ const MainLayoutWrapper = ({ children }: { children: any }) => {
         }}
       >
         <ToastContainer style={{ zIndex: "9999999" }} />
-        {children}
+        <ProfileCompletionGuard>{children}</ProfileCompletionGuard>
       </main>
 
       {

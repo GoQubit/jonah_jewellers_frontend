@@ -107,10 +107,10 @@ export function Sidebar({ isOpen, onClose }: UserAccountSidebarProps) {
       id: "profile",
       icon: <HiOutlineUser className="w-5 h-5" />,
       iconStyle: " bg-gold-100 text-brand",
-      title: "Edit My Profile",
-      description: "Edit profile & address",
+      title: "My Profile",
+      description: "View & edit your details",
       onClick: () => {
-        router.push("/profile?profile=edit")
+        router.push("/profile")
         onClose()
       },
     },

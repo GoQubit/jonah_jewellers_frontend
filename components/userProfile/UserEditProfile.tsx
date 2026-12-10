@@ -18,6 +18,7 @@ import { useRouter, useSearchParams } from "next/navigation"
 import { RootState } from "@/redux/store"
 import RadioButton from "../ui/RadioButton"
 import Checkbox from "../ui/Checkbox"
+import useLogout from "@/hooks/useLogout"
 
 
 type FormData = {
@@ -58,9 +59,10 @@ const isEmail = (v: string) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "Ent
 const isPhoneIN = (v: string) => (/^\d{10}$/.test(v) ? "" : "Enter 10-digit mobile number")
 const isPinIN = (v: string) => (/^\d{6}$/.test(v) ? "" : "Enter 6-digit PIN code")
 
-export default function CreateAccountForm() {
+export default function CreateAccountForm({ mode }: { mode?: "edit" | "complete" } = {}) {
   const user = useSelector((state: RootState) => state.user)
-  const phonenumber = localStorage.getItem('phonenumber') || ''
+  const phonenumber = (typeof window !== "undefined" && localStorage.getItem('phonenumber')) || ''
+  const logout = useLogout()
   const [form, setForm] = useState<FormData>({
     firstName: user.firstName || "",
     lastName: user.lastName || "",
@@ -77,7 +79,7 @@ export default function CreateAccountForm() {
   const [touched, setTouched] = useState<Record<string, boolean>>({})
   const [submitting, setSubmitting] = useState(false)
   const searchParams = useSearchParams()
-  const isEdit = searchParams.get('profile') === 'edit' ? true : false
+  const isEdit = mode === "edit" || (mode !== "complete" && searchParams.get('profile') === 'edit')
   const dispatch = useDispatch()
   const router = useRouter()
 
@@ -160,9 +162,14 @@ export default function CreateAccountForm() {
       const res = await registerUserApi(payload)
 
       if (res?.status === 200) {
-        Toast.success('Account created successfully!')
         dispatch(setUserProfile(res.data.user)) // store user in redux
-        router.push(redirect) //  redirect user to original page
+        if (isEdit) {
+          Toast.success('Profile updated')
+          router.push('/profile')
+        } else {
+          Toast.success('Welcome to Jonah Jewels!')
+          router.replace(redirect) //  back to where the user was going
+        }
       }
     } catch {
       Toast.error('Something went wrong. Please try again.')
@@ -177,13 +184,29 @@ export default function CreateAccountForm() {
   const helpCls = "mt-1 text-xs text-red-600"
 
   return (
-    <form noValidate onSubmit={onSubmit} className="  max-w-[600px] mx-auto flex flex-col gap-6 py-16 px-4 ">
+    <form noValidate onSubmit={onSubmit} className="max-w-[600px] mx-auto flex flex-col gap-6 pt-6 pb-10 md:py-12 px-4">
 
-      <div className="flex flex-col gap-1 text-center mb-10">
-        <h1 className="text-2xl ">{isEdit ? "Edit Your Personal Details" : "Create Your Account"}</h1>
-        <p className="font-nunito text-brand font-normal text-lg ">{
-          isEdit ? "" : 'Create your account to get exclusive Jonah privileges'}</p>
-      </div>
+      {isEdit ? (
+        <div className="flex flex-col gap-1 text-center mb-2">
+          <h1 className="text-2xl font-besley font-semibold text-ink">Edit your details</h1>
+          <p className="font-nunito text-muted-foreground text-sm">Keep your details up to date for orders, kitty and gold.</p>
+        </div>
+      ) : (
+        <div className="rounded-3xl bg-gradient-wine text-white p-5 md:p-6 shadow-card relative overflow-hidden">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-[11px] font-semibold tracking-wide text-gold-200 font-nunito">
+            ONE LAST STEP
+          </span>
+          <h1 className="mt-3 text-2xl md:text-3xl font-besley font-semibold">Complete your profile</h1>
+          <p className="mt-1 font-nunito text-sm text-white/75 leading-relaxed">
+            Add your name and city to finish setting up your Jonah account. It takes less than a minute.
+          </p>
+          <div className="mt-4 flex items-center gap-2 text-xs font-nunito text-white/70">
+            <span className="h-1.5 w-8 rounded-full bg-gold-300" />
+            <span className="h-1.5 w-8 rounded-full bg-gold-300" />
+            <span>Phone verified · Details</span>
+          </div>
+        </div>
+      )}
 
       {/* Personal Information */}
       <section aria-labelledby="pi" className="flex flex-col gap-4">
@@ -454,8 +477,21 @@ export default function CreateAccountForm() {
           aria-busy={submitting}
           className=" w-full disabled:opacity-60"
         >
-          {submitting ? "submitting..." : "Submit Details"}
+          {submitting ? "Saving..." : isEdit ? "Save changes" : "Continue"}
         </Button>
+        {isEdit ? (
+          <button type="button" onClick={() => router.push('/profile')}
+            className="mt-3 w-full py-2 text-sm font-semibold text-muted-foreground font-nunito">
+            Cancel
+          </button>
+        ) : (
+          <p className="mt-4 text-center text-xs text-muted-foreground font-nunito">
+            Not your number?{" "}
+            <button type="button" onClick={() => logout('/login')} className="font-semibold text-wine underline underline-offset-2">
+              Log out
+            </button>
+          </p>
+        )}
       </div>
     </form>
   )
