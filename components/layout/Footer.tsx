@@ -82,7 +82,7 @@ export default function Footer() {
                   <div>
                     <p className="text-white/75 text-sm">Reach out to us Mon - Sat (10 AM - 7 PM)</p>
                     <a
-                      href="tel:+919391008801"
+                      href="tel:+917668864212"
                       className="text-lg font-medium text-brand hover:text-brandDark transition-colors"
                     >
                       +91 766 886 4212
@@ -112,7 +112,7 @@ export default function Footer() {
                   <div>
                     <p className="text-white/75 text-sm">Email Us at</p>
                     <a
-                      href="mailto:support@jonah.com"
+                      href="mailto:support@jonahjewels.com"
                       className="text-lg font-medium text-brand hover:text-brandDark transition-colors"
                     >
                       support@jonahjewels.com

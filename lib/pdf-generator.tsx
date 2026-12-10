@@ -163,7 +163,7 @@ export async function generatePDF(order: Order) {
 
         <div style="border-top: 1px solid #e5e7eb; padding-top: 24px; text-align: center; font-size: 11px; color: #6b7280;">
           <p style="margin: 0;">Thank you for your business!</p>
-          <p style="margin: 8px 0 0 0;">For any queries, please contact us at support@example.com or call +91-XXXXXXXXXX</p>
+          <p style="margin: 8px 0 0 0;">For any queries, please contact us at support@jonahjewels.com</p>
         </div>
       </div>
     `

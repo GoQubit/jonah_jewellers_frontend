@@ -127,8 +127,8 @@ export default function ProductInfo({
 
 
           <p className="text-sm md:text-base font-nunito text-muted-foreground mt-4">
-            Any Questions? Please feel free to reach us at{" "}
-            <span className="text-brand font-semibold">1800413006</span>
+            Any questions? Email us at{" "}
+            <a href="mailto:support@jonahjewels.com" className="text-brand font-semibold underline underline-offset-2 break-all">support@jonahjewels.com</a>
           </p>
         </div>
       </div>

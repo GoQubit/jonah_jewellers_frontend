@@ -210,7 +210,7 @@ export function OrderSummary({
           </div>
 
           <div className="text-sm text-[#585858] font-nunito">
-            <p>Any Questions? Please feel free to reach us at: 18004190066</p>
+            <p>Any questions? Email us at <a href="mailto:support@jonahjewels.com" className="text-brand font-semibold underline underline-offset-2 break-all">support@jonahjewels.com</a></p>
           </div>
         </div>
       </div>

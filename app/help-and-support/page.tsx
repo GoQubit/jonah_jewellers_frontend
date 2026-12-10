@@ -18,8 +18,8 @@ export default function HelpSupportPage() {
                   <h2 className="text-xl font-semibold mb-1">Call Us</h2>
                   <p className="text-muted-foreground mb-3">Mon - Sat (10-7pm)</p>
                   <a
-                    href="tel:+919391008801"
-                    className="text-lg font-medium text-orange-500 hover:text-orange-600 transition-colors"
+                    href="tel:+917668864212"
+                    className="text-lg font-medium text-brand hover:text-brandDark transition-colors"
                   >
                     +91 766 886 4212
                   </a>
@@ -39,8 +39,8 @@ export default function HelpSupportPage() {
                   <h2 className="text-xl font-semibold mb-1">Email Support</h2>
                   <p className="text-muted-foreground mb-3">24/7 Email Support</p>
                   <a
-                    href="mailto:support@jonah.com"
-                    className="text-lg font-medium text-orange-500 hover:text-orange-600 transition-colors"
+                    href="mailto:support@jonahjewels.com"
+                    className="text-lg font-medium text-brand hover:text-brandDark transition-colors"
                   >
                     support@jonahjewels.com
                   </a>
