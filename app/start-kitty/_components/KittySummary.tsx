@@ -8,6 +8,8 @@ interface KittySummaryProps {
   totalValue: number
   directSavings: number
   totalSavings: number
+  /** Benefit text for plans without a free month (3 / 6 months) */
+  benefit?: string
 }
 
 export function KittySummary({
@@ -18,6 +20,7 @@ export function KittySummary({
   totalValue,
   directSavings,
   totalSavings,
+  benefit,
 }: KittySummaryProps) {
   return (
     <div className="bg-white rounded-lg border border-gold-100 p-6 h-auto ">
@@ -65,6 +68,16 @@ export function KittySummary({
         </div>
       </div>
 
+      {
+        payMonths !== 11 && benefit &&
+        <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-0.5 sm:gap-3">
+            <span className="text-green-800 text-sm font-medium">Your benefit</span>
+            <span className="text-green-700 font-bold text-lg sm:text-right">{benefit}</span>
+          </div>
+          <p className="text-xs text-green-800/70 mt-1">On jewellery you buy with this kitty</p>
+        </div>
+      }
       {
         payMonths === 11 &&
         <div className="bg-green-50 border border-green-200 rounded-lg p-4">

@@ -11,7 +11,8 @@ export default function KittyPlanPage() {
   const searchparams = useSearchParams()
   const plan = searchparams.get("plan")
   const [monthlyAmount, setMonthlyAmount] = useState(5000)
-  const [selectedPlan, setSelectedPlan] = useState(plan || "12-month")
+  const validPlans = ["3-month", "6-month", "12-month"]
+  const [selectedPlan, setSelectedPlan] = useState(plan && validPlans.includes(plan) ? plan : "12-month")
   const [investmentGoal, setInvestmentGoal] = useState("")
   const [termsAccepted, setTermsAccepted] = useState(false)
 
@@ -56,6 +57,7 @@ export default function KittyPlanPage() {
             totalValue={totalValue}
             directSavings={directSavings}
             totalSavings={totalSavings}
+            benefit={selectedPlan === "3-month" ? "20% off making charges" : selectedPlan === "6-month" ? "30% off making charges" : ""}
           />
         </div>
       </div>
