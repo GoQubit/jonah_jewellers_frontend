@@ -4,11 +4,9 @@ import Link from "next/link";
 import { AiOutlineSearch } from "react-icons/ai";
 import { AiFillGold } from "react-icons/ai";
 import { IoClose } from "react-icons/io5";
-import { IoArrowBackOutline } from "react-icons/io5";
 import { PiShoppingCartSimple } from "react-icons/pi";
 import { HiOutlineUser } from "react-icons/hi2";
 import { useEffect, useState } from "react";
-import useIsNativePlatform from "@/hooks/useIsNativePlatform";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { useCookies } from "react-cookie";
@@ -33,13 +31,6 @@ const Header = () => {
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [showSearchBar, setShowSearchBar] = useState(false);
-  const isNativeApp = useIsNativePlatform();
-  const [canGoBack, setCanGoBack] = useState(false);
-
-  useEffect(() => {
-    setCanGoBack(window.history.length > 1);
-  }, []);
-
   const nameInitials = user.firstName && user.lastName ? `${user.firstName.charAt(0).toLocaleUpperCase()}${user.lastName.charAt(0).toLocaleUpperCase()}` : "NA"
 
   useEffect(() => {
@@ -73,19 +64,6 @@ const Header = () => {
       <div className="w-full h-[80px] px-0 md:px-4">
         <div className="wrapper flex items-center h-full justify-between gap-4">
           <div className="flex items-center gap-2">
-            {/* Back button - only inside the native app (Android/iOS shell),
-                matching the back-button expectation of a mobile app. Hidden
-                when there's nothing to go back to. */}
-            {isNativeApp && canGoBack && (
-              <button
-                onClick={() => router.back()}
-                aria-label="Go back"
-                className="w-9 h-9 -ml-1 grid place-items-center rounded-full bg-white shadow-soft text-ink hover:text-brand shrink-0"
-              >
-                <IoArrowBackOutline className="w-5 h-5" />
-              </button>
-            )}
-
             {/* Logo - always visible */}
             <Link href={"/"}>
               <Image src={"/images/logo2.png"} alt="logo" width={100} height={80} />
