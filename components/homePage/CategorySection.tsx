@@ -46,7 +46,8 @@ const CategorySection = () => {
         size='md'
       />
 
-      <div className='flex gap-[30px] justify-start md:justify-between overflow-x-auto '>
+      {/* py/px padding leaves room for the gold ring, which sits outside each circle and was clipped by the scroll area */}
+      <div className='flex gap-[30px] justify-start md:justify-between overflow-x-auto no-scrollbar py-2 px-2 -mx-2'>
         {
           subCategories.length > 0 && subCategories.map((subCategory: any) => (
             <div
