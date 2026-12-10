@@ -11,6 +11,7 @@ const nextConfig = {
       "www.dressyzone.com",
       "img.kwcdn.com",
       "jonahblob.blob.core.windows.net",
+      "jonahuploads.blob.core.windows.net",
     ],
   },
 };
